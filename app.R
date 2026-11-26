@@ -403,35 +403,44 @@ tree_layout <- function(tree) {
 
 # ── Theme / UI ────────────────────────────────────────────────────────────────
 
+# Palette, fonts and components follow the documentation website
+# (https://taxodist.github.io, styles.css): Lato, warm paper colours in light
+# mode, dark brown surfaces in dark mode, and a solid brown navbar.
 app_theme <- bs_theme(
   version = 5,
   bg            = "#faf6ee",
-  fg            = "#3d2510",
-  primary       = "#5c3d1e",
+  fg            = "#342416",
+  primary       = "#69431f",
   secondary     = "#8b5e3c",
   success       = "#6b7c3a",
-  info          = "#6b4c30",
+  info          = "#6d5948",
   font_scale    = 0.95,
-  base_font     = font_google("Lora"),
-  heading_font  = font_google("Playfair Display"),
-  code_font     = font_google("DM Mono")
+  base_font     = font_google("Lato", wght = c(400, 700)),
+  heading_font  = font_google("Lato", wght = c(400, 700)),
+  code_font     = font_google("DM Mono", wght = c(400, 500))
 ) |>
   bs_add_rules("
-    :root, [data-bs-theme='light'] {
-      --bg:      #faf6ee;
-      --border:  #5c3d1e;
+    :root, html[data-bs-theme='light'] {
+      --bg:       #faf6ee;
+      --ink:      #342416;
+      --muted:    #6d5948;
+      --accent:   #69431f;
+      --accent-2: #8b5e3c;
+      --rule:     #d9c9b0;
+      --surface:  #f3ede0;
+      --code-bg:  #ede5d0;
+      --nav-bg:     #5c3d1e;
+      --nav-border: #8b5e3c;
+      /* Older names used throughout the app */
+      --border:  #69431f;
       --branch:  #8b5e3c;
       --tip:     #b8865a;
-      --ink:     #3d2510;
-      --muted:   #6b4c30;
-      --rule:    #d9c9b0;
       --card-bg: #f3ede0;
-      --code-bg: #ede5d0;
       --lineage-bg:          #fbf8f2;
-      --lineage-text:        #3d2510;
+      --lineage-text:        #342416;
       --lineage-shared-bg:   #e5d5bc;
       --lineage-shared-text: #40270f;
-      --lineage-mrca-bg:     #5c3d1e;
+      --lineage-mrca-bg:     #69431f;
       --lineage-mrca-text:   #fffaf3;
       --lineage-desc-bg:     #f0e4d0;
       --lineage-desc-text:   #5b3b20;
@@ -443,27 +452,40 @@ app_theme <- bs_theme(
       --notice-text:         #5a462f;
       --overlay-bg:          rgba(250,246,238,0.72);
       --primary-text:        #fffaf3;
-      --primary-hover-bg:    #3a2410;
+      --primary-hover-bg:    #8b5e3c;
       --primary-hover-text:  #fffaf3;
+      --shadow:              0 1px 3px rgba(52,36,22,0.08);
       --bs-body-bg:       var(--bg);
       --bs-body-color:    var(--ink);
+      --bs-emphasis-color: var(--ink);
+      --bs-secondary-color: var(--muted);
+      --bs-tertiary-bg:   var(--surface);
       --bs-card-bg:       var(--card-bg);
       --bs-border-color:  var(--rule);
-      --bs-primary:       var(--border);
+      --bs-primary:       var(--accent);
+      --bs-link-color:    var(--accent);
+      --bs-link-color-rgb: 105,67,31;
+      --bs-link-hover-color: var(--accent-2);
+      --bs-link-hover-color-rgb: 139,94,60;
     }
 
-    [data-bs-theme='dark'] {
-      --bg:      #1a1a1a;
+    html[data-bs-theme='dark'] {
+      --bg:       #1a1a1a;
+      --ink:      #f2eee7;
+      --muted:    #b9ac9d;
+      --accent:   #e5c19d;
+      --accent-2: #c2946d;
+      --rule:     #453d35;
+      --surface:  #26211c;
+      --code-bg:  #2d2620;
+      --nav-bg:     #2a231d;
+      --nav-border: #453d35;
       --border:  #e5c19d;
       --branch:  #c2946d;
       --tip:     #ede5d0;
-      --ink:     #f4f1ea;
-      --muted:   #b0a290;
-      --rule:    #3d362e;
       --card-bg: #26211c;
-      --code-bg: #2d2620;
       --lineage-bg:          #211d18;
-      --lineage-text:        #f4f1ea;
+      --lineage-text:        #f2eee7;
       --lineage-shared-bg:   #493726;
       --lineage-shared-text: #f6eadc;
       --lineage-mrca-bg:     #d8b38c;
@@ -480,143 +502,159 @@ app_theme <- bs_theme(
       --primary-text:        #24160a;
       --primary-hover-bg:    #c2946d;
       --primary-hover-text:  #1a120b;
-
+      --shadow:              0 1px 3px rgba(0,0,0,0.35);
       --bs-body-bg:       var(--bg);
       --bs-body-color:    var(--ink);
+      --bs-emphasis-color: var(--ink);
+      --bs-secondary-color: var(--muted);
+      --bs-tertiary-bg:   var(--surface);
       --bs-card-bg:       var(--card-bg);
       --bs-border-color:  var(--rule);
-      --bs-primary:       var(--border);
+      --bs-primary:       var(--accent);
+      --bs-link-color:    var(--accent);
+      --bs-link-color-rgb: 229,193,157;
+      --bs-link-hover-color: var(--accent-2);
+      --bs-link-hover-color-rgb: 194,148,109;
     }
 
     body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse at 20% 10%, rgba(92,61,30,0.05) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 90%, rgba(139,94,60,0.06) 0%, transparent 55%);
-      font-family: 'Lora', Georgia, serif;
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
     }
-
-    /* ── Header ── */
-    .app-header {
-      background: var(--border);
-      background-image: linear-gradient(135deg, #3a2410 0%, #5c3d1e 50%, #6e4a25 100%);
-      color: #faf6ee;
-      padding: 2rem 2.5rem 1.6rem;
-      border-bottom: 3px solid var(--tip);
-      position: relative;
-    }
-    .app-header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: repeating-linear-gradient(
-        90deg, transparent, transparent 60px,
-        rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px
-      );
-    }
-    .app-header h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.1rem;
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--ink);
       font-weight: 700;
-      letter-spacing: 0.01em;
-      margin: 0;
-      color: #faf6ee;
-      position: relative;
+      letter-spacing: -0.012em;
     }
-    .app-header .subtitle {
-      font-size: 0.85rem;
-      color: rgba(250,246,238,0.72);
-      margin-top: 0.3rem;
-      letter-spacing: 0.05em;
-      font-style: italic;
-      position: relative;
+    a { color: var(--accent); text-underline-offset: 0.16em; }
+    a:hover { color: var(--accent-2); }
+    code, .mono { font-family: 'DM Mono', SFMono-Regular, Menlo, monospace; }
+
+    /* ── Navbar (same bar as the website) ── */
+    .navbar {
+      background-color: var(--nav-bg) !important;
+      border-bottom: 1px solid var(--nav-border);
+      box-shadow: 0 5px 18px rgba(27,18,10,0.12);
+      padding-top: 0.3rem;
+      padding-bottom: 0.3rem;
     }
-    .app-header .badge-pkg {
+    .navbar .navbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #faf6ee !important;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      padding: 0;
+      margin-right: 1.5rem;
+    }
+    .brand-logo { height: 40px; width: auto; display: block; }
+    .brand-logo.logo-dark { display: none; }
+    html[data-bs-theme='dark'] .brand-logo.logo-light { display: none; }
+    html[data-bs-theme='dark'] .brand-logo.logo-dark { display: block; }
+    .badge-pkg {
       display: inline-block;
-      background: var(--tip);
-      color: #3d2510;
-      font-size: 0.72rem;
       font-family: 'DM Mono', monospace;
-      font-style: normal;
-      padding: 0.15rem 0.55rem;
-      border-radius: 2px;
-      margin-left: 0.5rem;
-      vertical-align: middle;
-      position: relative;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: #f3e6d6;
+      background: rgba(250,246,238,0.12);
+      border: 1px solid rgba(250,246,238,0.28);
+      border-radius: 999px;
+      padding: 0.08rem 0.5rem;
     }
-    .header-controls {
-      position: absolute;
-      right: 25px;
-      top: 25px;
-      z-index: 1000;
-      display: flex;
-      gap: 0.8rem;
-      align-items: flex-start;
-      height: 38px;
+    .navbar .nav-link {
+      color: rgba(250,246,238,0.88) !important;
+      font-size: 0.95rem;
+      padding-left: 0.8rem !important;
+      padding-right: 0.8rem !important;
+      border-radius: 0.4rem;
     }
-    .theme-control,
-    .language-control {
-      height: 38px;
-      min-height: 38px;
+    .navbar .nav-link:hover,
+    .navbar .nav-link:focus { color: #ffffff !important; background: rgba(250,246,238,0.08); }
+    .navbar .nav-link.active,
+    .navbar .nav-item.show > .nav-link {
+      color: #ffffff !important;
+      background: rgba(250,246,238,0.12);
+      box-shadow: inset 0 -2px 0 #e5c19d;
     }
-    .theme-control {
+    .navbar .navbar-toggler { border-color: rgba(250,246,238,0.35); }
+    .navbar .dropdown-menu {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 28px rgba(27,18,10,0.18);
+      padding: 0.35rem;
+      min-width: 13rem;
+    }
+    .navbar .dropdown-item {
+      color: var(--ink);
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.93rem;
+    }
+    .navbar .dropdown-item:hover,
+    .navbar .dropdown-item:focus { background: var(--surface); color: var(--accent); }
+    .navbar .dropdown-item.active,
+    .navbar .dropdown-item:active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--accent-2);
+    }
+    .navbar-tools {
       display: flex;
       align-items: center;
-      flex: 0 0 auto;
+      gap: 0.5rem;
     }
-    .language-control {
-      width: 150px;
-      flex: 0 0 150px;
+    .navbar-tools .fa,
+    .navbar-tools svg.svg-inline--fa,
+    .navbar-tools > svg { color: rgba(250,246,238,0.75); }
+    .navbar-tools .shiny-input-container,
+    .navbar-tools .form-group { margin: 0 !important; width: auto !important; }
+    .navbar-tools select.lang-select {
+      width: auto;
+      min-width: 0;
+      height: 32px;
+      padding: 0.15rem 1.9rem 0.15rem 0.6rem;
+      font-size: 0.85rem;
+      color: #faf6ee;
+      background-color: rgba(250,246,238,0.08);
+      background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23faf6ee' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e\");
+      border: 1px solid rgba(250,246,238,0.3);
+      border-radius: 0.4rem;
     }
-    .header-controls .shiny-input-container,
-    .header-controls .form-group,
-    .header-controls .form-check,
-    .header-controls .selectize-control {
-      margin-top: 0 !important;
-      margin-bottom: 0 !important;
+    .navbar-tools select.lang-select option { color: #342416; background: #faf6ee; }
+    .navbar-tools bslib-input-dark-mode {
+      --text-1: #faf6ee;
+      --text-2: #e5d6c5;
+      display: inline-flex;
     }
-    .header-controls .bslib-input-dark-mode,
-    .header-controls .form-check {
+    .navbar-tools .container-fluid { padding: 0; }
+
+    /* ── Page heading of each tool ── */
+    .tab-page { padding-top: 1.1rem; padding-bottom: 1.5rem; }
+    .tab-heading {
       display: flex;
-      align-items: center;
-      min-height: 38px;
-    }
-    .header-controls .selectize-input {
-      display: flex;
-      align-items: center;
-      min-height: 38px;
-      padding-top: 0.45rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.5rem;
+      margin: 0 0 1rem;
       padding-bottom: 0.45rem;
-      background: var(--bg) !important;
-      color: var(--ink) !important;
-      border-color: var(--rule) !important;
+      border-bottom: 1px solid var(--rule);
     }
-    .header-controls .selectize-control,
-    .header-controls .selectize-input {
-      height: 38px;
+    .tab-heading .tab-group {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
-    .header-controls .selectize-input > *,
-    .header-controls .selectize-input input {
-      color: var(--ink) !important;
-    }
-    .header-controls .selectize-dropdown,
-    .settings-bar .selectize-dropdown {
-      background: var(--card-bg) !important;
-      color: var(--ink) !important;
-      border-color: var(--rule) !important;
-    }
-    .header-controls .selectize-dropdown .option,
-    .settings-bar .selectize-dropdown .option {
-      background: transparent;
-      color: var(--ink) !important;
-    }
-    .header-controls .selectize-dropdown .option.active,
-    .header-controls .selectize-dropdown .option.selected,
-    .settings-bar .selectize-dropdown .option.active,
-    .settings-bar .selectize-dropdown .option.selected {
-      background: var(--lineage-shared-bg) !important;
-      color: var(--lineage-shared-text) !important;
-    }
+    .tab-heading .tab-sep { color: var(--rule); }
+    .tab-heading h2 { font-size: 1.35rem; margin: 0; }
 
     /* ── Global settings bar ── */
     .settings-bar {
@@ -625,7 +663,8 @@ app_theme <- bs_theme(
       align-items: flex-end;
       gap: 0.4rem 1.2rem;
       padding: 0.8rem 1.5rem 0.2rem;
-      background: var(--card-bg);
+      margin: 0 calc(-1 * var(--bs-gutter-x, 1.5rem) * 0.5);
+      background: var(--surface);
       border-bottom: 1px solid var(--rule);
     }
     .settings-bar .settings-item { min-width: 0; }
@@ -637,17 +676,39 @@ app_theme <- bs_theme(
       padding-bottom: 0.6rem;
       font-size: 0.76rem;
       color: var(--muted);
+      overflow-wrap: anywhere;
     }
     .settings-bar .citation-item a { color: var(--muted); }
+    .settings-bar .fallback-item { flex: 1 1 100%; }
+    .settings-bar .fallback-item:empty { display: none; }
     .source-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.5rem; }
     .settings-bar .formula-item { flex: 1 1 320px; padding-bottom: 1rem; }
     .settings-bar .status-item { flex: 0 0 auto; padding-bottom: 1rem; }
     .settings-bar .selectize-input,
-    .settings-bar .form-control {
+    .settings-bar .form-control,
+    .settings-bar .form-select {
+      background-color: var(--bg) !important;
+      color: var(--ink) !important;
+      border-color: var(--rule) !important;
+    }
+    .selectize-dropdown {
       background: var(--bg) !important;
       color: var(--ink) !important;
       border-color: var(--rule) !important;
     }
+    .selectize-dropdown .option { background: transparent; color: var(--ink) !important; }
+    .selectize-dropdown .option.active,
+    .selectize-dropdown .option.selected {
+      background: var(--lineage-shared-bg) !important;
+      color: var(--lineage-shared-text) !important;
+    }
+    .selectize-input {
+      background-color: var(--bg) !important;
+      color: var(--ink) !important;
+      border-color: var(--rule) !important;
+      box-shadow: none !important;
+    }
+    .selectize-input > input { color: var(--ink) !important; }
     .metric-formula {
       font-family: 'DM Mono', monospace;
       font-size: 0.76rem;
@@ -658,6 +719,7 @@ app_theme <- bs_theme(
       border-radius: 3px;
       padding: 0.4rem 0.7rem;
     }
+    .metric-formula:empty { display: none; }
     .server-status {
       display: inline-flex;
       align-items: center;
@@ -685,82 +747,115 @@ app_theme <- bs_theme(
     }
     .server-status.offline .status-dot { background: var(--danger-text); }
 
-    /* ── Nav tabs ── */
-    .nav-tabs {
-      border-bottom: 2px solid var(--rule);
-      background: var(--card-bg);
-      padding: 0 1.5rem;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: thin;
+    /* Notice with one-click alternatives when the selected source is down */
+    .source-fallback {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      margin: 0.1rem 0 0.7rem;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--danger-text);
+      border-radius: 0.4rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.86rem;
     }
+    .source-fallback .fallback-text { flex: 1 1 320px; min-width: 0; }
+    .source-fallback .fallback-text .fa,
+    .source-fallback .fallback-text svg { color: var(--danger-text); margin-right: 0.35rem; }
+    .source-fallback .fallback-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* ── Tabsets inside results (same as the website tabsets) ── */
+    .nav-tabs { border-bottom: 1px solid var(--rule); }
     .nav-tabs .nav-link {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 0.92rem;
       color: var(--muted);
       border: none;
-      border-bottom: 3px solid transparent;
-      padding: 0.75rem 1.1rem;
+      border-bottom: 2px solid transparent;
       border-radius: 0;
-      transition: all 0.2s;
-      white-space: nowrap;
     }
-    .nav-tabs .nav-link:hover { color: var(--border); }
+    .nav-tabs .nav-link:hover { color: var(--accent); }
     .nav-tabs .nav-link.active {
-      color: var(--border);
-      border-bottom-color: var(--border);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
       background: transparent;
-      font-weight: 600;
     }
 
     /* ── Cards ── */
     .card {
+      --bs-card-bg: var(--surface);
+      --bs-card-color: var(--ink);
       border: 1px solid var(--rule);
-      border-radius: 4px;
-      background: var(--card-bg);
-      box-shadow: 0 1px 4px rgba(61,37,16,0.07);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
     }
+    .tab-page .card .shiny-input-container:not(.shiny-input-container-inline) { width: 100%; }
+    /* Run + example buttons share a row while they fit, else wrap. */
+    .tab-page .d-flex.gap-2 { flex-wrap: wrap; }
+    .tab-page .d-flex.gap-2 > .btn { flex: 1 1 auto; white-space: nowrap; }
+    /* Input cards hold a padded div inside the padded card body. */
+    .card > .card-body > .p-3:first-child { padding: 0.25rem !important; }
     .card-header {
       background: transparent;
       border-bottom: 1px solid var(--rule);
-      font-family: 'Playfair Display', serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--border);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
       padding: 0.7rem 1.1rem;
-      letter-spacing: 0.02em;
     }
 
     /* ── Inputs ── */
     .form-control, .form-select {
-      background: var(--bg);
+      background-color: var(--bg);
       border: 1px solid var(--rule);
-      border-radius: 3px;
-      font-family: 'Lora', Georgia, serif;
-      font-size: 0.88rem;
+      border-radius: 0.4rem;
+      font-size: 0.92rem;
       color: var(--ink);
     }
+    .form-control::placeholder { color: var(--muted); opacity: 0.75; }
     .form-control:focus, .form-select:focus {
-      border-color: var(--border);
-      box-shadow: 0 0 0 2px rgba(92,61,30,0.15);
+      background-color: var(--bg);
+      color: var(--ink);
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 3px rgba(139,94,60,0.2);
     }
     .form-label, .control-label {
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 0.3rem;
     }
+    .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+    .input-group .btn-file,
+    .input-group .btn-default {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    .progress { background-color: var(--rule); }
+    .progress-bar { background-color: var(--accent-2); }
 
-    /* ── Buttons ── */
+    /* ── Buttons (as on the website) ── */
+    .btn {
+      border-radius: 0.5rem;
+      font-weight: 700;
+    }
     .btn-primary {
-      background: var(--border);
-      border-color: var(--border);
+      --bs-btn-bg: var(--accent);
+      --bs-btn-border-color: var(--accent);
+      --bs-btn-color: var(--primary-text);
+      --bs-btn-hover-bg: var(--accent-2);
+      --bs-btn-hover-border-color: var(--accent-2);
+      --bs-btn-hover-color: var(--primary-hover-text);
+      --bs-btn-active-bg: var(--accent-2);
+      --bs-btn-active-border-color: var(--accent-2);
+      --bs-btn-active-color: var(--primary-hover-text);
+      background: var(--accent);
+      border-color: var(--accent);
       color: var(--primary-text);
-      font-family: 'Lora', serif;
-      letter-spacing: 0.04em;
-      border-radius: 3px;
     }
     .btn-primary:hover,
     .btn-primary:focus {
@@ -768,10 +863,86 @@ app_theme <- bs_theme(
       border-color: var(--primary-hover-bg);
       color: var(--primary-hover-text);
     }
-    .btn-outline-secondary {
+    .btn-outline-secondary,
+    .btn-default:not(.btn-primary) {
       border-color: var(--rule);
       color: var(--muted);
-      font-size: 0.82rem;
+      background: transparent;
+      font-size: 0.85rem;
+    }
+    .btn-outline-secondary:hover,
+    .btn-outline-secondary:focus,
+    .btn-default:not(.btn-primary):hover {
+      background: var(--surface);
+      border-color: var(--accent-2);
+      color: var(--accent);
+    }
+    .modal-content {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+
+    /* ── Tables (DT and plain) ── */
+    .table {
+      --bs-table-bg: transparent;
+      --bs-table-color: var(--ink);
+      --bs-table-border-color: var(--rule);
+      --bs-table-striped-bg: rgba(139,94,60,0.05);
+      --bs-table-striped-color: var(--ink);
+      --bs-table-hover-bg: rgba(139,94,60,0.1);
+      --bs-table-hover-color: var(--ink);
+      color: var(--ink);
+      border-color: var(--rule);
+    }
+    .table > thead > tr > th,
+    table.dataTable > thead > tr > th {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule) !important;
+    }
+    table.dataTable td, table.dataTable th { border-color: var(--rule) !important; }
+    .dataTables_wrapper {
+      font-size: 0.85rem;
+      max-width: 100%;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+    .dataTables_wrapper .dataTables_info { color: var(--muted); }
+    .dataTables_wrapper .page-link,
+    .dataTables_wrapper .paginate_button {
+      color: var(--accent) !important;
+      background: var(--bg);
+      border-color: var(--rule);
+    }
+    .dataTables_wrapper .page-item.active .page-link,
+    .dataTables_wrapper .paginate_button.current {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: var(--primary-text) !important;
+    }
+    .dataTables_wrapper .page-item.disabled .page-link { color: var(--muted) !important; background: var(--bg); }
+    .dataTables_wrapper .form-control,
+    .dataTables_wrapper .form-select { background-color: var(--bg); color: var(--ink); border-color: var(--rule); }
+
+    /* ── Empty state of a results column ── */
+    .empty-state {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      padding: 1rem 1.2rem;
+      border: 1px dashed var(--rule);
+      border-radius: 0.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .empty-state .empty-icon {
+      flex: 0 0 auto;
+      color: var(--accent-2);
+      font-size: 1.1rem;
+      line-height: 1.4;
     }
 
     /* ── Result box ── */
@@ -779,12 +950,10 @@ app_theme <- bs_theme(
       background: var(--bg);
       border: 1px solid var(--rule);
       border-left: 4px solid var(--border);
-      border-radius: 3px;
+      border-radius: 0.4rem;
       padding: 1.1rem 1.3rem;
-      font-family: 'Lora', Georgia, serif;
     }
     .result-distance {
-      font-family: 'Playfair Display', serif;
       font-size: 2.4rem;
       color: var(--border);
       font-weight: 700;
@@ -827,7 +996,6 @@ app_theme <- bs_theme(
       padding: 0.1rem 0.5rem;
       margin: 0.15rem 0.1rem;
       font-size: 0.8rem;
-      font-family: 'Lora', serif;
       font-style: italic;
       color: var(--lineage-text);
     }
@@ -945,14 +1113,12 @@ app_theme <- bs_theme(
     }
     details.audit > summary {
       cursor: pointer;
-      font-family: 'Playfair Display', serif;
       font-size: 0.95rem;
       font-weight: 600;
       color: var(--border);
       padding: 0.7rem 1.1rem;
     }
     details.audit > summary .audit-counts {
-      font-family: 'Lora', serif;
       font-weight: 400;
       font-size: 0.8rem;
       color: var(--muted);
@@ -1060,17 +1226,42 @@ app_theme <- bs_theme(
     .distance-marker.closest { background: var(--border); }
     .distance-marker.candidate { background: var(--branch); }
     .method-note {
-      margin: 0 1.5rem 1.5rem;
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--rule);
-      border-left: 4px solid var(--branch);
-      border-radius: 3px;
-      background: var(--card-bg);
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+      margin: 0.5rem 0 0;
       color: var(--muted);
       font-size: 0.82rem;
     }
+
+    /* ── Footer (links as on the website) ── */
+    .app-footer.container-fluid {
+      width: auto;
+      margin: 2rem 0.75rem 0;
+      padding: 1rem 0 1.4rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .app-footer .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+    }
+    .app-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .app-footer a { color: var(--muted); text-decoration: none; }
+    .app-footer a:hover { color: var(--accent); text-decoration: underline; }
+    .app-footer .footer-sep { color: var(--rule); }
     .spinner-border { color: var(--border) !important; }
-    .shiny-notification { font-family: 'Lora', serif; }
 
     /* ── Loading overlay ── */
     #loading_overlay {
@@ -1086,7 +1277,6 @@ app_theme <- bs_theme(
     }
     #loading_overlay.show { display: flex; }
     .loading-text {
-      font-family: 'Playfair Display', serif;
       color: var(--border);
       font-size: 1rem;
     }
@@ -1094,28 +1284,68 @@ app_theme <- bs_theme(
       outline: 3px solid var(--tip);
       outline-offset: 2px;
     }
-    @media (max-width: 768px) {
-      .app-header {
-        padding: 4.8rem 1.25rem 1.25rem;
+    textarea { resize: vertical; }
+    .shiny-html-output, .shiny-plot-output, .card, .col, [class*='col-'] { min-width: 0; }
+    img, svg, canvas { max-width: 100%; }
+
+    /* ── Collapsed navbar (tablets and phones) ── */
+    @media (max-width: 991.98px) {
+      .navbar .navbar-collapse {
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+        padding: 0.4rem 0 0.6rem;
       }
-      .app-header h1 {
-        font-size: 1.75rem;
+      .navbar .dropdown-menu {
+        border: none;
+        box-shadow: none;
+        background: rgba(250,246,238,0.06);
+        margin: 0.1rem 0 0.4rem 0.6rem;
       }
-      .nav-tabs {
-        padding: 0 0.5rem;
+      .navbar .dropdown-item { color: rgba(250,246,238,0.9); }
+      .navbar .dropdown-item:hover,
+      .navbar .dropdown-item:focus,
+      .navbar .dropdown-item.active {
+        background: rgba(250,246,238,0.12);
+        color: #ffffff;
+        box-shadow: inset 3px 0 0 #e5c19d;
       }
-      .nav-tabs .nav-link {
-        padding: 0.7rem 0.85rem;
+      .navbar .nav-link.active,
+      .navbar .nav-item.show > .nav-link { box-shadow: inset 3px 0 0 #e5c19d; }
+      .navbar-tools {
+        padding: 0.6rem 0.8rem 0;
+        margin-top: 0.4rem;
+        border-top: 1px solid rgba(250,246,238,0.18);
       }
-      .header-controls {
-        top: 18px;
-        right: 18px;
-        gap: 0.55rem;
-      }
-      .settings-bar { padding: 0.8rem 1rem 0.2rem; }
+    }
+
+    /* ── Phones ── */
+    @media (max-width: 767.98px) {
+      .settings-bar { padding: 0.7rem 1rem 0.1rem; gap: 0.1rem 1rem; }
       .settings-bar .metric-item,
       .settings-bar .source-item,
-      .settings-bar .within-item { flex: 1 1 100%; }
+      .settings-bar .within-item,
+      .settings-bar .formula-item { flex: 1 1 100%; }
+      .settings-bar .formula-item { padding-bottom: 0.6rem; }
+      .settings-bar .status-item { padding-bottom: 0.6rem; }
+      .tab-page { padding-top: 0.8rem; }
+      .tab-heading h2 { font-size: 1.2rem; }
+      .tab-page .row > [class*='col-'] + [class*='col-'] { margin-top: 1rem; }
+      .bundle-meta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 575.98px) {
+      /* Phones skip the formula box to save space (the metric label names it). */
+      .settings-bar .formula-item { display: none; }
+      .navbar .navbar-brand { font-size: 1.15rem; margin-right: 0.5rem; }
+      .brand-logo { height: 32px; }
+      .tab-page .d-flex.gap-2 { flex-direction: column; }
+      .tab-page .d-flex.gap-2 > .btn { width: 100%; }
+      .btn-primary { width: 100%; }
+      .result-actions .btn,
+      .modal .btn-primary { width: auto; }
+      .result-distance { font-size: 2rem; }
+      .source-fallback .fallback-actions { width: 100%; }
+      .source-fallback .fallback-actions .btn { flex: 1 1 auto; width: auto; }
+      .app-footer .footer-row { flex-direction: column; align-items: flex-start; }
     }
   ")
 
@@ -1129,41 +1359,89 @@ taxa_upload_input <- function(id, label = "Or upload CSV (one taxon per row)") {
             placeholder = gsub("<.*?>", "", i18n$t("No file selected")))
 }
 
-ui <- fluidPage(
-  theme = app_theme,
-  lang = "en",
-  shiny.i18n::usei18n(i18n),
+# Page of one tool: a small heading (menu › tool) above its content, so the
+# current tool is clear when it sits inside a navbar menu.
+tab_page <- function(group, title, ...) {
+  div(class = "container-fluid tab-page",
+      div(class = "tab-heading",
+          if (!is.null(group)) tagList(
+            span(class = "tab-group", i18n$t(group)),
+            span(class = "tab-sep", `aria-hidden` = "true", "›")
+          ),
+          h2(i18n$t(title))),
+      ...)
+}
 
-  tags$head(
+APP_VERSION <- as.character(packageVersion("taxodist"))
 
-    tags$title("taxodist web app: taxonomic hierarchy distances"),
-    tags$meta(
-      name = "description",
-      content = paste(
-        "Compute taxonomic distances, distinctness, and community analyses",
-        "from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy",
-        "in the browser, with the taxodist R package."
-      )
-    ),
+# Theme before the first paint: ?theme=dark|light, else the choice saved in
+# this browser, else the system preference. Storage may be unavailable
+# (private windows, blocked cookies), hence the try/catch.
+theme_boot_js <- "
+(function() {
+  var mode = null;
+  try {
+    var q = new URLSearchParams(window.location.search).get('theme');
+    if (q === 'dark' || q === 'light') mode = q;
+  } catch (e) {}
+  if (!mode) {
+    try {
+      var saved = window.localStorage.getItem('taxodist-theme');
+      if (saved === 'dark' || saved === 'light') mode = saved;
+    } catch (e) {}
+  }
+  if (!mode) {
+    mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  window.taxodistTheme = mode;
+  document.documentElement.setAttribute('data-bs-theme', mode);
+})();
+"
 
-    tags$meta(
-      name = "google-site-verification",
-      content = "_sq1opIeTo7uYCMfevdGTqez7DmT-iVVFboDbPylWx8"
-    ),
+# Runs right after the toggle is parsed, before its web component starts, so
+# the toggle starts in the mode chosen above. A click on the toggle saves the
+# new mode in this browser.
+theme_toggle_js <- "
+(function() {
+  document.querySelectorAll('bslib-input-dark-mode').forEach(function(el) {
+    el.setAttribute('mode', window.taxodistTheme || 'light');
+  });
+  document.addEventListener('click', function(event) {
+    if (!event.target.closest || !event.target.closest('bslib-input-dark-mode')) return;
+    setTimeout(function() {
+      try {
+        window.localStorage.setItem('taxodist-theme',
+          document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light');
+      } catch (e) {}
+    }, 50);
+  }, true);
+})();
+"
 
-    tags$link(
-      rel = "preconnect",
-      href = "https://fonts.googleapis.com"
-    ),
-
-    tags$style(HTML("
-      textarea { resize: vertical; }
-      .dataTables_wrapper {
-        font-size:0.83rem;
-        font-family:'Lora',serif;
-      }
-    "))
+app_head <- tags$head(
+  tags$script(HTML(theme_boot_js)),
+  tags$meta(
+    name = "description",
+    content = paste(
+      "Compute taxonomic distances, distinctness, and community analyses",
+      "from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy",
+      "in the browser, with the taxodist R package."
+    )
   ),
+  tags$meta(
+    name = "google-site-verification",
+    content = "_sq1opIeTo7uYCMfevdGTqez7DmT-iVVFboDbPylWx8"
+  ),
+  tags$meta(name = "theme-color", content = "#5c3d1e"),
+  tags$link(rel = "icon", type = "image/png", sizes = "192x192", href = "favicon-192.png"),
+  tags$link(rel = "apple-touch-icon", href = "favicon-192.png"),
+  tags$link(rel = "preconnect", href = "https://fonts.googleapis.com")
+)
+
+# Translations, head tags, loading overlay and client-side handlers.
+app_top <- tagList(
+  shiny.i18n::usei18n(i18n),
+  app_head,
 
   # Loading overlay
   div(id = "loading_overlay", role = "status", `aria-live` = "polite",
@@ -1230,25 +1508,21 @@ ui <- fluidPage(
     Shiny.addCustomMessageHandler('copy_text', function(msg) {
       if (navigator.clipboard) { navigator.clipboard.writeText(msg.text); }
     });
-  ")),
 
-  # Header
-  div(class = "app-header mb-0",
-      div(class = "header-controls",
-          div(class = "theme-control",
-              input_dark_mode(id = "dark_mode_toggle")
-          ),
-          div(class = "language-control",
-              selectInput("selected_language", NULL,
-                          choices = LANGUAGES,
-                          width = "150px")
-          )
-      ),
-      h1(HTML(paste0('taxodist <span class=\"badge-pkg\">v', packageVersion("taxodist"), '</span>'))),
-      div(class = "subtitle",
-          textOutput("app_subtitle", inline = TRUE)
-      )
-  ),
+    /* Once a tool is shown (by a click, a share link or nav_select()),
+       close the navbar menus, and on phones fold the navbar away. */
+    $(document).on('shown.bs.tab', '.navbar [data-bs-toggle=\"tab\"], .navbar [data-toggle=\"tab\"]', function() {
+      var nav = $(this).closest('.navbar');
+      nav.find('.dropdown-toggle').each(function() {
+        var dd = window.bootstrap && bootstrap.Dropdown.getInstance(this);
+        if (dd) dd.hide();
+      });
+      nav.find('.dropdown-menu.show').removeClass('show');
+      nav.find('.dropdown-toggle.show').removeClass('show').attr('aria-expanded', 'false');
+      var open = nav.find('.navbar-collapse.show');
+      if (open.length && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(open[0]).hide();
+    });
+  ")),
 
   # Settings shared by every tab
   div(class = "settings-bar",
@@ -1265,23 +1539,79 @@ ui <- fluidPage(
                     placeholder = i18n_plain("e.g. Animalia"), width = "100%")
       ),
       div(class = "settings-item formula-item",
-          div(class = "metric-formula", textOutput("metric_formula", inline = TRUE))
+          textOutput("metric_formula", container = function(...) div(..., class = "metric-formula"))
       ),
       div(class = "settings-item status-item",
           uiOutput("server_status")
       ),
+      uiOutput("source_fallback", class = "settings-item fallback-item"),
       div(class = "settings-item citation-item",
           uiOutput("source_citation")
       )
-  ),
+  )
+)
 
-  # Main tabs
-  navset_tab(
-    id = "main_tabs",
+# Brand: hex logo (light or dark variant), name and version, as on the website.
+app_brand <- tags$span(
+  class = "app-brand d-inline-flex align-items-center gap-2",
+  tags$img(src = "taxodist_sepia.png", class = "brand-logo logo-light", alt = "", width = "33", height = "38"),
+  tags$img(src = "taxodist_dark.png", class = "brand-logo logo-dark", alt = "", width = "33", height = "38"),
+  "taxodist",
+  tags$span(class = "badge-pkg", paste0("v", APP_VERSION))
+)
+
+# Language and light/dark mode, at the right of the navbar.
+app_tools <- div(
+  class = "navbar-tools",
+  icon("globe", `aria-hidden` = "true"),
+  tagAppendAttributes(
+    selectInput("selected_language", NULL, choices = LANGUAGES, selectize = FALSE, width = "auto"),
+    .cssSelector = "select", class = "lang-select", `aria-label` = i18n_plain("Language")
+  ),
+  input_dark_mode(id = "dark_mode_toggle"),
+  tags$script(HTML(theme_toggle_js))
+)
+
+link_to <- function(href, ...) tags$a(href = href, target = "_blank", rel = "noopener", ...)
+
+app_footer <- tags$footer(
+  class = "app-footer container-fluid",
+  div(class = "method-note",
+      icon("circle-info"),
+      tags$span(i18n$t("Distances represent depth in a taxonomic classification, not evolutionary time or phylogenetic branch length."))),
+  div(class = "footer-row mt-2",
+      div(class = "footer-meta",
+          paste0("taxodist ", APP_VERSION), tags$span(class = "footer-sep", " · "),
+          textOutput("app_subtitle", inline = TRUE)),
+      tags$ul(class = "footer-links",
+              tags$li(link_to("https://taxodist.github.io", icon("house"), " ", i18n$t("Website"))),
+              tags$li(link_to("https://github.com/rodrigosqrt3/taxodist", icon("github"), " ", i18n$t("Source code"))),
+              tags$li(link_to("https://taxodist.github.io/about.html#citation", icon("quote-left"), " ", i18n$t("Cite"))),
+              tags$li(link_to("https://cran.r-project.org/package=taxodist", "R")),
+              tags$li(link_to("https://pypi.org/project/taxodist/", "Python")),
+              tags$li(link_to("https://platform.juliahub.com/ui/Packages/General/Taxodist/", "Julia")))
+  )
+)
+
+ui <- page_navbar(
+  title = app_brand,
+  id = "main_tabs",
+  selected = "pairwise",
+  window_title = "taxodist web app: taxonomic hierarchy distances",
+  theme = app_theme,
+  lang = "en",
+  fillable = FALSE,
+  navbar_options = navbar_options(theme = "dark", collapsible = TRUE, underline = FALSE),
+  header = app_top,
+  footer = app_footer,
+
+  # Tab values ("pairwise", "matrix", ...) are used by share links and
+  # nav_select(); keep them stable when moving tabs between menus.
+  nav_menu(i18n$t("Distances"), value = "menu_distances", icon = icon("ruler-combined"),
 
     # ── Tab 1: Pairwise Distance ──────────────────────────────────────────────
     nav_panel(i18n$t("Pairwise Distance"), value = "pairwise",
-              div(class = "container-fluid py-4",
+              tab_page("Distances", "Pairwise Distance",
                   fluidRow(
                     column(4,
                            card(
@@ -1326,7 +1656,7 @@ ui <- fluidPage(
 
     # ── Tab 2: Distance Matrix ────────────────────────────────────────────────
     nav_panel(i18n$t("Distance Matrix"), value = "matrix",
-              div(class = "container-fluid py-4",
+              tab_page("Distances", "Distance Matrix",
                   fluidRow(
                     column(4,
                            card(
@@ -1357,7 +1687,7 @@ ui <- fluidPage(
 
     # ── Tab 3: Between Groups ─────────────────────────────────────────────────
     nav_panel(i18n$t("Between Groups"), value = "groups",
-              div(class = "container-fluid py-4",
+              tab_page("Distances", "Between Groups",
                   fluidRow(
                     column(4,
                            card(
@@ -1388,7 +1718,7 @@ ui <- fluidPage(
 
     # ── Tab 4: Closest Relative ───────────────────────────────────────────────
     nav_panel(i18n$t("Closest Relative"), value = "closest",
-              div(class = "container-fluid py-4",
+              tab_page("Distances", "Closest Relative",
                   fluidRow(
                     column(4,
                            card(
@@ -1413,11 +1743,14 @@ ui <- fluidPage(
                     )
                   )
               )
-    ),
+    )
+  ),
+
+  nav_menu(i18n$t("Communities"), value = "menu_communities", icon = icon("people-group"),
 
     # ── Tab 5: Taxonomic Distinctness ─────────────────────────────────────────
     nav_panel(i18n$t("Distinctness"), value = "distinct",
-              div(class = "container-fluid py-4",
+              tab_page("Communities", "Distinctness",
                   fluidRow(
                     column(4,
                            card(
@@ -1460,7 +1793,7 @@ ui <- fluidPage(
 
     # ── Tab: Community analyses ───────────────────────────────────────────────
     nav_panel(i18n$t("Community analyses"), value = "community",
-              div(class = "container-fluid py-4",
+              tab_page("Communities", "Community analyses",
                   fluidRow(
                     column(4,
                            card(
@@ -1507,11 +1840,12 @@ ui <- fluidPage(
                     )
                   )
               )
-    ),
+    )
+  ),
 
     # ── Tab: Compare sources ──────────────────────────────────────────────────
-    nav_panel(i18n$t("Compare sources"), value = "compare",
-              div(class = "container-fluid py-4",
+    nav_panel(i18n$t("Compare sources"), value = "compare", icon = icon("code-compare"),
+              tab_page(NULL, "Compare sources",
                   fluidRow(
                     column(4,
                            card(
@@ -1548,9 +1882,11 @@ ui <- fluidPage(
               )
     ),
 
+  nav_menu(i18n$t("Names and lineages"), value = "menu_lineages", icon = icon("sitemap"),
+
     # ── Tab 6: Lineage Explorer ───────────────────────────────────────────────
     nav_panel(i18n$t("Lineage Explorer"), value = "lineage",
-              div(class = "container-fluid py-4",
+              tab_page("Names and lineages", "Lineage Explorer",
                   fluidRow(
                     column(4,
                            card(
@@ -1579,7 +1915,7 @@ ui <- fluidPage(
 
     # ── Tab 7: Search Database ─────────────────────────────────────────────
     nav_panel(i18n$t("Search Database"), value = "search",
-              div(class = "container-fluid py-4",
+              tab_page("Names and lineages", "Search Database",
                   fluidRow(
                     column(4,
                            card(
@@ -1608,7 +1944,7 @@ ui <- fluidPage(
 
     # ── Tab 8: Coverage Check ─────────────────────────────────────────────────
     nav_panel(i18n$t("Coverage Check"), value = "coverage",
-              div(class = "container-fluid py-4",
+              tab_page("Names and lineages", "Coverage Check",
                   fluidRow(
                     column(4,
                            card(
@@ -1639,7 +1975,7 @@ ui <- fluidPage(
 
     # ── Tab 9: Filter by Clade ────────────────────────────────────────────────
     nav_panel(i18n$t("Filter by Clade"), value = "filter",
-              div(class = "container-fluid py-4",
+              tab_page("Names and lineages", "Filter by Clade",
                   fluidRow(
                     column(4,
                            card(
@@ -1664,11 +2000,12 @@ ui <- fluidPage(
                     )
                   )
               )
-    ),
+    )
+  ),
 
     # ── Tab 10: Analysis bundles ──────────────────────────────────────────────
-    nav_panel(i18n$t("Bundles"), value = "bundles",
-              div(class = "container-fluid py-4",
+    nav_panel(i18n$t("Bundles"), value = "bundles", icon = icon("box-archive"),
+              tab_page(NULL, "Bundles",
                   fluidRow(
                     column(4,
                            card(
@@ -1693,13 +2030,10 @@ ui <- fluidPage(
                     )
                   )
               )
-    )
-  ),
-  div(
-    class = "method-note",
-    icon("circle-info"),
-    tags$span(style = "margin-left:0.4rem;", textOutput("method_note", inline = TRUE))
-  )
+    ),
+
+  nav_spacer(),
+  nav_item(app_tools)
 )
 
 # ── Server ────────────────────────────────────────────────────────────────────
@@ -1880,6 +2214,8 @@ server <- function(input, output, session) {
   output$metric_formula <- renderText({
     tr()(METRIC_FORMULAS[[metric()]])
   })
+  # These outputs are hidden while empty, so they must render while hidden.
+  outputOptions(output, "metric_formula", suspendWhenHidden = FALSE)
 
   output$server_status <- renderUI({
     up <- server_up()
@@ -1895,6 +2231,32 @@ server <- function(input, output, session) {
           title = tr()("Only names already in the app's cache can be used until the server is back."),
           span(class = "status-dot"), tr()("%s is unreachable", name))
     }
+  })
+
+  # When the selected source is unreachable: say that cached names still work
+  # and offer the other sources with one click.
+  output$source_fallback <- renderUI({
+    if (!identical(server_up(), FALSE)) return(NULL)
+    source <- selected_source()
+    others <- setdiff(SOURCE_IDS, source)
+    div(class = "source-fallback", role = "status", `aria-live` = "polite",
+        div(class = "fallback-text",
+            icon("plug-circle-xmark"),
+            tags$b(tr()("%s is unreachable right now.", source_name(source))), " ",
+            tr()("Names already in the app's cache still work. To query other names, switch to another source:")),
+        div(class = "fallback-actions",
+            lapply(others, function(s) {
+              actionButton(paste0("use_source_", s), tr()("Use %s", source_name(s)),
+                           icon = icon("right-left"), class = "btn btn-primary btn-sm")
+            })))
+  })
+  outputOptions(output, "source_fallback", suspendWhenHidden = FALSE)
+  lapply(SOURCE_IDS, function(s) {
+    observeEvent(input[[paste0("use_source_", s)]], {
+      updateSelectInput(session, "source", selected = s)
+      showNotification(tr()("Taxonomic source switched to %s.", source_name(s)),
+                       type = "message", duration = 4)
+    }, ignoreInit = TRUE)
   })
 
   # Citation required by the selected source (from taxo_sources()).
@@ -1915,8 +2277,11 @@ server <- function(input, output, session) {
     expr
   }
 
-  placeholder <- function(text = tr()("Results will appear here.")) {
-    div(class = "p-3 text-muted fst-italic", text)
+  # Empty state of a results column: what to do to get a result.
+  placeholder <- function(text = tr()("Results will appear here."), icon_name = "lightbulb") {
+    div(class = "empty-state",
+        span(class = "empty-icon", icon(icon_name), `aria-hidden` = "true"),
+        div(text))
   }
 
   error_notice <- function(message, title = tr()("The analysis could not be completed.")) {
@@ -2162,9 +2527,6 @@ server <- function(input, output, session) {
     tr()("Taxonomic Distance & Hierarchy Explorer — powered by %s", source_name(selected_source()))
   })
 
-  output$method_note <- renderText({
-    tr()("Distances represent depth in a taxonomic classification, not evolutionary time or phylogenetic branch length.")
-  })
 
   output$dm_template_ui <- renderUI({
     downloadButton("dm_template", tr()("Download CSV template"),
@@ -2334,7 +2696,7 @@ server <- function(input, output, session) {
   }
 
   output$pd_result_ui <- renderUI({
-    if (is.null(pd_query())) return(placeholder())
+    if (is.null(pd_query())) return(placeholder(tr()("Enter two taxon names (or identifiers) and click Compute Distance, or try one of the example pairs.")))
     r <- pd_result()
     if (!is.null(r$error)) return(error_notice(r$error))
     if (isTRUE(r$missing)) {
@@ -2473,7 +2835,7 @@ server <- function(input, output, session) {
   })
 
   output$dm_result_ui <- renderUI({
-    if (is.null(dm_query())) return(placeholder())
+    if (is.null(dm_query())) return(placeholder(tr()("Enter at least two taxa, one per line, and click Build Matrix. Shuffle fills in an example list.")))
     r <- dm_result()
     if (!is.null(r$error)) {
       return(tagList(if (!is.null(r$res)) audit_ui(r$res, within = r$within %or% ""), error_notice(r$error)))
@@ -2548,15 +2910,15 @@ server <- function(input, output, session) {
                    colour = pal$point, linewidth = 1) +
       geom_text(data = layout$tips, aes(x = x, y = y, label = label),
                 hjust = 0, nudge_x = -max_x * 0.015, size = max(3, 5 - n * 0.05),
-                family = "serif", fontface = "italic", colour = pal$ink) +
+                family = "sans", fontface = "italic", colour = pal$ink) +
       geom_point(data = nodes, aes(x = x, y = y),
                  colour = pal$branch, fill = pal$background, shape = 21, size = 3, stroke = 1.1) +
       geom_text(data = nodes, aes(x = x, y = y, label = label),
-                vjust = -0.8, size = 3.6, family = "serif", fontface = "italic", colour = pal$branch) +
+                vjust = -0.8, size = 3.6, family = "sans", fontface = "italic", colour = pal$branch) +
       scale_x_reverse(limits = c(max_x * 1.05, -label_space)) +
       scale_y_continuous(expand = expansion(mult = 0.06)) +
       labs(x = tr()("Taxonomic hierarchy distance"), y = NULL) +
-      theme_minimal(base_family = "serif") +
+      theme_minimal(base_family = "sans") +
       theme(
         axis.text.x      = element_text(color = pal$muted, size = 8),
         axis.text.y      = element_blank(),
@@ -2594,11 +2956,11 @@ server <- function(input, output, session) {
       geom_hline(yintercept = 0, linetype = "dashed", color = pal$rule, linewidth = 0.5) +
       geom_vline(xintercept = 0, linetype = "dashed", color = pal$rule, linewidth = 0.5) +
       geom_point(color = pal$branch, fill = pal$background, shape = 21, size = 3.5, stroke = 1.4) +
-      geom_text_repel(family = "serif", fontface = "italic", color = pal$ink, size = 4.2,
+      geom_text_repel(family = "sans", fontface = "italic", color = pal$ink, size = 4.2,
                       box.padding = 0.5, point.padding = 0.3,
                       segment.color = pal$rule, segment.alpha = 0.6) +
       labs(x = pc1_label, y = pc2_label, subtitle = pcoa_subtitle) +
-      theme_minimal(base_family = "serif") +
+      theme_minimal(base_family = "sans") +
       theme(
         text = element_text(color = pal$ink),
         axis.text = element_text(color = pal$muted),
@@ -2710,7 +3072,7 @@ server <- function(input, output, session) {
   })
 
   output$bg_result_ui <- renderUI({
-    if (is.null(bg_query())) return(placeholder())
+    if (is.null(bg_query())) return(placeholder(tr()("Enter the taxa of two groups and click Compare Groups. Shuffle fills in an example.")))
     r <- bg_result()
     if (!is.null(r$error)) {
       return(tagList(if (!is.null(r$res)) audit_ui(r$res, within = r$within %or% ""), error_notice(r$error)))
@@ -2790,7 +3152,7 @@ server <- function(input, output, session) {
   })
 
   output$cr_result_ui <- renderUI({
-    if (is.null(cr_query())) return(placeholder())
+    if (is.null(cr_query())) return(placeholder(tr()("Enter a query taxon and a list of candidates, then click Find Closest to rank the candidates by distance.")))
     r <- cr_result()
     if (!is.null(r$error)) return(error_notice(r$error))
     if (isTRUE(r$focal_missing)) return(tagList(resolution_notice(r$focal), audit_ui(r$res, within = r$within)))
@@ -2837,7 +3199,7 @@ server <- function(input, output, session) {
     tagList(
       div(class = "result-box mb-3",
           div(class = "result-label", tr()("Closest relative to")),
-          div(style = "font-family:'Playfair Display',serif; font-size:1.3rem; font-style:italic;", r$focal$input),
+          div(style = "font-weight:700; font-size:1.3rem; font-style:italic;", r$focal$input),
           div(class = "result-meta", tr()("lineage depth: %d", r$focal$lineage_depth)),
           div(class = "result-label mt-2", tr()("is")),
           div(class = "result-mrca", closest$taxon),
@@ -3039,8 +3401,7 @@ server <- function(input, output, session) {
 
   output$td_result_ui <- renderUI({
     if (is.null(td_query())) {
-      return(div(class = "p-3 text-muted fst-italic",
-                 tr()("Taxonomic distinctness (Warwick & Clarke) summarizes how taxonomically spread the taxa of a sample are. Δ+ (average distinctness) and Λ+ (its variation) do not depend on sample size, so samples can be compared with random draws from a master list. Click Example to try it.")))
+      return(placeholder(tr()("Taxonomic distinctness (Warwick & Clarke) summarizes how taxonomically spread the taxa of a sample are. Δ+ (average distinctness) and Λ+ (its variation) do not depend on sample size, so samples can be compared with random draws from a master list. Click Example to try it."), "circle-info"))
     }
     r <- td_result()
     if (!is.null(r$error)) {
@@ -3114,14 +3475,14 @@ server <- function(input, output, session) {
       geom_point(data = points, aes(x = S, y = Delta_plus, fill = position),
                  shape = 21, size = 3.6, stroke = 1.2, colour = pal$point) +
       geom_text_repel(data = points, aes(x = S, y = Delta_plus, label = sample),
-                      family = "serif", color = pal$ink, size = 4, segment.color = pal$rule) +
+                      family = "sans", color = pal$ink, size = 4, segment.color = pal$rule) +
       scale_fill_manual(values = c(inside = pal$background, outside = pal$point, na = pal$rule),
                         breaks = c("inside", "outside"),
                         labels = c(tr()("inside the 95% band"), tr()("outside the 95% band")),
                         name = NULL, drop = FALSE) +
       labs(x = tr()("Number of taxa (S)"), y = tr()("Average taxonomic distinctness (Δ+)"),
            subtitle = metric_name(r$metric)) +
-      theme_minimal(base_family = "serif") +
+      theme_minimal(base_family = "sans") +
       theme(
         text = element_text(color = pal$ink),
         axis.text = element_text(color = pal$muted),
@@ -3330,8 +3691,7 @@ server <- function(input, output, session) {
 
   output$ca_result_ui <- renderUI({
     if (is.null(ca_query())) {
-      return(div(class = "p-3 text-muted fst-italic",
-                 tr()("Compare samples with the taxonomic dissimilarities Γ+ and Θ+ (Clarke, Somerfield & Chapman 2006), which credit closely related taxa as near matches, and test whether the taxa of each sample are more closely related than expected (NRI and NTI of Webb et al. 2002). Click Example to try it.")))
+      return(placeholder(tr()("Compare samples with the taxonomic dissimilarities Γ+ and Θ+ (Clarke, Somerfield & Chapman 2006), which credit closely related taxa as near matches, and test whether the taxa of each sample are more closely related than expected (NRI and NTI of Webb et al. 2002). Click Example to try it."), "circle-info"))
     }
     r <- ca_result()
     q <- r$query
@@ -3426,7 +3786,7 @@ server <- function(input, output, session) {
                           name = ca_index_label(r$query$index)) +
       labs(x = NULL, y = NULL, subtitle = metric_name(r$metric)) +
       coord_equal() +
-      theme_minimal(base_family = "serif") +
+      theme_minimal(base_family = "sans") +
       theme(
         text = element_text(color = pal$ink),
         axis.text = element_text(color = pal$muted),
@@ -3437,7 +3797,7 @@ server <- function(input, output, session) {
         plot.subtitle    = element_text(color = pal$muted, face = "italic")
       )
     if (nrow(mat) <= 12L) {
-      p <- p + geom_text(aes(label = format_distance(value, 3)), colour = pal$ink, size = 3.2, family = "serif")
+      p <- p + geom_text(aes(label = format_distance(value, 3)), colour = pal$ink, size = 3.2, family = "sans")
     }
     p
   }
@@ -3559,8 +3919,7 @@ server <- function(input, output, session) {
 
   output$cs_result_ui <- renderUI({
     if (is.null(cs_query())) {
-      return(div(class = "p-3 text-muted fst-italic",
-                 tr()("A taxonomic distance is a property of the classification it is computed from. This tab resolves the same names in two or three sources and shows how deep each lineage is in each one and how well their distance matrices agree (Spearman correlation and Mantel permutation test). Click Example to try it.")))
+      return(placeholder(tr()("A taxonomic distance is a property of the classification it is computed from. This tab resolves the same names in two or three sources and shows how deep each lineage is in each one and how well their distance matrices agree (Spearman correlation and Mantel permutation test). Click Example to try it."), "circle-info"))
     }
     r <- cs_result()
     if (length(r$unreachable) > 0L) {
@@ -3579,7 +3938,7 @@ server <- function(input, output, session) {
       div(class = "result-box mb-3",
           div(class = "result-label", tr()("Sources compared"),
               span(class = "metric-chip", metric_name(cmp$metric))),
-          div(style = "font-family:'Playfair Display',serif; font-size:1.1rem;", paste(labels, collapse = " · ")),
+          div(style = "font-weight:700; font-size:1.1rem;", paste(labels, collapse = " · ")),
           div(class = "result-meta mt-1",
               tr()("Taxa resolved in every source: %d of %d", n_shared, nrow(cmp$taxa)))
       ),
@@ -3708,7 +4067,7 @@ server <- function(input, output, session) {
   })
 
   output$le_result_ui <- renderUI({
-    if (is.null(le_query())) return(placeholder())
+    if (is.null(le_query())) return(placeholder(tr()("Enter a taxon name and click Get Lineage to see its classification from the root down to the taxon.")))
     r <- le_lineage()
     if (!is.null(r$error)) return(error_notice(r$error))
     res <- r$res
@@ -3763,8 +4122,9 @@ server <- function(input, output, session) {
   })
 
   output$sd_result_ui <- renderUI({
-    res <- sd_result()
-    if (is.null(res)) return(placeholder(tr()("Search results will appear here.")))
+    # Before the first search the eventReactive has no value; show the hint.
+    res <- if (isTruthy(input$sd_run)) sd_result() else NULL
+    if (is.null(res)) return(placeholder(tr()("Search The Taxonomicon for a name to list the matching entries with their numeric IDs.")))
     if (isTRUE(res$offline)) return(offline_notice())
     if (!is.null(res$error)) return(error_notice(res$error))
     if (is.null(res$results) || nrow(res$results) == 0L) {
@@ -3826,7 +4186,7 @@ server <- function(input, output, session) {
   })
 
   output$cc_result_ui <- renderUI({
-    if (is.null(cc_query())) return(placeholder())
+    if (is.null(cc_query())) return(placeholder(tr()("Paste a list of names and click Check Coverage to see which ones the selected source knows.")))
     r <- cc_result()
     if (!is.null(r$error)) return(error_notice(r$error))
     res <- r$res
@@ -3918,7 +4278,7 @@ server <- function(input, output, session) {
   })
 
   output$fc_result_ui <- renderUI({
-    if (is.null(fc_query())) return(placeholder())
+    if (is.null(fc_query())) return(placeholder(tr()("Enter a list of taxa and a clade, then click Filter to keep only the taxa inside that clade.")))
     r <- fc_result()
     if (!is.null(r$error)) return(error_notice(r$error))
 
@@ -3930,7 +4290,7 @@ server <- function(input, output, session) {
     tagList(
       div(class = "result-box mb-3",
           div(class = "result-label", tr()("Clade filter")),
-          div(style = "font-family:'Playfair Display',serif; font-size:1.2rem; font-style:italic;", r$clade),
+          div(style = "font-weight:700; font-size:1.2rem; font-style:italic;", r$clade),
           div(class = "result-meta mt-1",
               tr()("%d of %d taxa retained", length(kept), length(r$taxa)))
       ),
@@ -3978,7 +4338,7 @@ server <- function(input, output, session) {
   output$bu_result_ui <- renderUI({
     loaded <- bu_main()
     if (is.null(loaded)) {
-      return(placeholder(tr()("Open a bundle to see its names, lineages and distances.")))
+      return(placeholder(tr()("Open a bundle to see its names, lineages and distances."), "folder-open"))
     }
     if (!is.null(loaded$error)) {
       return(error_notice(loaded$error, tr()("This file is not a valid taxodist bundle.")))
@@ -4005,7 +4365,7 @@ server <- function(input, output, session) {
     tagList(
       div(class = "result-box mb-3",
           div(class = "result-label", tr()("Analysis bundle")),
-          div(style = "font-family:'Playfair Display',serif; font-size:1.2rem;",
+          div(style = "font-weight:700; font-size:1.2rem;",
               tr()("%d taxa", n), span(class = "metric-chip", if (is.na(m)) "?" else metric_name(m))),
           tags$dl(class = "bundle-meta",
                   tags$dt(tr()("Created")), tags$dd(bundle$created_at),

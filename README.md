@@ -20,9 +20,23 @@ Available in English, Portuguese, Spanish, French, and German.
 
 ## Features
 
-The app exposes the main functions of the `taxodist` package through an interactive interface with twelve tabs:
+The app exposes the main functions of the `taxodist` package through twelve
+tools, grouped in the navbar (styled like the [website](https://taxodist.github.io)):
 
-| Tab | Description |
+- **Distances** menu: Pairwise Distance, Distance Matrix, Between Groups, Closest Relative
+- **Communities** menu: Distinctness, Community analyses
+- **Compare sources**
+- **Names and lineages** menu: Lineage Explorer, Search Database, Coverage Check, Filter by Clade
+- **Bundles**
+
+On phones and tablets the navbar folds into a menu button; the language
+selector and the light/dark switch sit at its right end (inside the folded
+menu on small screens). The first visit follows the system's light or dark
+preference; a choice made with the switch is remembered in the browser, and
+`?theme=dark` or `?theme=light` forces one. Each tool shows a short hint until
+its first result.
+
+| Tool | Description |
 |-----|-------------|
 | **Pairwise Distance** | Compute the taxonomic distance between any two taxa, with full lineage comparison, MRCA highlighted, and the rank of every node |
 | **Distance Matrix** | Build a pairwise distance matrix from pasted names or a CSV file, audit how every name was resolved, inspect the table, and explore the classification tree (named clades at every split) and PCoA |
@@ -37,7 +51,7 @@ The app exposes the main functions of the `taxodist` package through an interact
 | **Filter by Clade** | Filter a list of taxa, retaining only those belonging to a given clade |
 | **Bundles** | Open a `taxodist` analysis bundle (JSON) to reproduce an analysis without contacting the server, and compare two bundles to see which lineages and distances changed |
 
-Settings shared by every tab sit above the tabs: the **distance metric**
+Settings shared by every tool sit below the navbar: the **distance metric**
 (reciprocal, path length, Wu–Palmer, or ranked; its formula is shown next to
 it), the **taxonomic source** (The Taxonomicon, the default; the Open Tree
 Taxonomy; or the NCBI Taxonomy), an optional clade that restricts name
@@ -48,7 +62,10 @@ source requires. Identifiers of the Open Tree and NCBI taxonomies carry a
 prefix (`ott:770309`, `ncbi:9606`). Distances are only comparable within one
 source: every query records its source, resolutions from different sources
 are cached separately and never mixed, and every result names its source
-(with the Open Tree Taxonomy version), as does the analysis bundle.
+(with the Open Tree Taxonomy version), as does the analysis bundle. When the
+selected source is unreachable, a notice in the settings bar explains that
+names already in the app's cache still work and offers one-click buttons to
+switch to another source.
 
 Every batch tab shows a **name resolution** table: each name is resolved,
 ambiguous (several entries; another one can be chosen from a list), not found,

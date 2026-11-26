@@ -2366,6 +2366,139 @@
       "es": "Explorador de Distancia Taxonómica y Jerarquías — impulsado por %s",
       "fr": "Explorateur de Distance Taxonomique et de Hiérarchies — propulsé par %s",
       "de": "Taxonomische Distanz & Hierarchie-Explorer — unterstützt von %s"
+    },
+    {
+      "en": "Distances",
+      "pt": "Distâncias",
+      "es": "Distancias",
+      "fr": "Distances",
+      "de": "Distanzen"
+    },
+    {
+      "en": "Communities",
+      "pt": "Comunidades",
+      "es": "Comunidades",
+      "fr": "Communautés",
+      "de": "Gemeinschaften"
+    },
+    {
+      "en": "Names and lineages",
+      "pt": "Nomes e linhagens",
+      "es": "Nombres y linajes",
+      "fr": "Noms et lignées",
+      "de": "Namen und Abstammungslinien"
+    },
+    {
+      "en": "Language",
+      "pt": "Idioma",
+      "es": "Idioma",
+      "fr": "Langue",
+      "de": "Sprache"
+    },
+    {
+      "en": "Website",
+      "pt": "Site",
+      "es": "Sitio web",
+      "fr": "Site web",
+      "de": "Website"
+    },
+    {
+      "en": "Source code",
+      "pt": "Código-fonte",
+      "es": "Código fuente",
+      "fr": "Code source",
+      "de": "Quellcode"
+    },
+    {
+      "en": "Cite",
+      "pt": "Citar",
+      "es": "Citar",
+      "fr": "Citer",
+      "de": "Zitieren"
+    },
+    {
+      "en": "%s is unreachable right now.",
+      "pt": "%s está inacessível no momento.",
+      "es": "%s no está accesible en este momento.",
+      "fr": "%s est inaccessible pour le moment.",
+      "de": "%s ist derzeit nicht erreichbar."
+    },
+    {
+      "en": "Names already in the app's cache still work. To query other names, switch to another source:",
+      "pt": "Os nomes que já estão no cache do aplicativo continuam funcionando. Para consultar outros nomes, mude para outra fonte:",
+      "es": "Los nombres que ya están en la caché de la aplicación siguen funcionando. Para consultar otros nombres, cambie a otra fuente:",
+      "fr": "Les noms déjà présents dans le cache de l'application fonctionnent toujours. Pour interroger d'autres noms, passez à une autre source :",
+      "de": "Namen, die bereits im Cache der App sind, funktionieren weiterhin. Um andere Namen abzufragen, wechseln Sie zu einer anderen Quelle:"
+    },
+    {
+      "en": "Use %s",
+      "pt": "Usar %s",
+      "es": "Usar %s",
+      "fr": "Utiliser %s",
+      "de": "%s verwenden"
+    },
+    {
+      "en": "Taxonomic source switched to %s.",
+      "pt": "Fonte taxonômica alterada para %s.",
+      "es": "Fuente taxonómica cambiada a %s.",
+      "fr": "Source taxonomique remplacée par %s.",
+      "de": "Taxonomische Quelle auf %s umgestellt."
+    },
+    {
+      "en": "Enter two taxon names (or identifiers) and click Compute Distance, or try one of the example pairs.",
+      "pt": "Digite dois nomes de táxons (ou identificadores) e clique em Calcular Distância, ou experimente um dos pares de exemplo.",
+      "es": "Escriba dos nombres de taxones (o identificadores) y haga clic en Calcular Distancia, o pruebe uno de los pares de ejemplo.",
+      "fr": "Saisissez deux noms de taxons (ou identifiants) et cliquez sur Calculer la Distance, ou essayez l'une des paires d'exemple.",
+      "de": "Geben Sie zwei Taxonnamen (oder Kennungen) ein und klicken Sie auf Distanz Berechnen, oder probieren Sie eines der Beispielpaare aus."
+    },
+    {
+      "en": "Enter at least two taxa, one per line, and click Build Matrix. Shuffle fills in an example list.",
+      "pt": "Digite pelo menos dois táxons, um por linha, e clique em Criar Matriz. Embaralhar preenche uma lista de exemplo.",
+      "es": "Escriba al menos dos taxones, uno por línea, y haga clic en Crear Matriz. Aleatorio rellena una lista de ejemplo.",
+      "fr": "Saisissez au moins deux taxons, un par ligne, et cliquez sur Construire la Matrice. Mélanger remplit une liste d'exemple.",
+      "de": "Geben Sie mindestens zwei Taxa ein, eines pro Zeile, und klicken Sie auf Matrix Erstellen. Mischen füllt eine Beispielliste aus."
+    },
+    {
+      "en": "Enter the taxa of two groups and click Compare Groups. Shuffle fills in an example.",
+      "pt": "Digite os táxons de dois grupos e clique em Comparar Grupos. Embaralhar preenche um exemplo.",
+      "es": "Escriba los taxones de dos grupos y haga clic en Comparar Grupos. Aleatorio rellena un ejemplo.",
+      "fr": "Saisissez les taxons de deux groupes et cliquez sur Comparer les Groupes. Mélanger remplit un exemple.",
+      "de": "Geben Sie die Taxa zweier Gruppen ein und klicken Sie auf Gruppen vergleichen. Mischen füllt ein Beispiel aus."
+    },
+    {
+      "en": "Enter a query taxon and a list of candidates, then click Find Closest to rank the candidates by distance.",
+      "pt": "Digite um táxon de consulta e uma lista de candidatos e clique em Encontrar Mais Próximo para ordenar os candidatos pela distância.",
+      "es": "Escriba un taxón de consulta y una lista de candidatos y haga clic en Encontrar Más Cercano para ordenar los candidatos por distancia.",
+      "fr": "Saisissez un taxon de requête et une liste de candidats, puis cliquez sur Trouver le Plus Proche pour classer les candidats par distance.",
+      "de": "Geben Sie ein Abfragetaxon und eine Liste von Kandidaten ein und klicken Sie auf Nächsten Finden, um die Kandidaten nach Distanz zu ordnen."
+    },
+    {
+      "en": "Enter a taxon name and click Get Lineage to see its classification from the root down to the taxon.",
+      "pt": "Digite o nome de um táxon e clique em Obter Linhagem para ver sua classificação, da raiz até o táxon.",
+      "es": "Escriba el nombre de un taxón y haga clic en Obtener Linaje para ver su clasificación, desde la raíz hasta el taxón.",
+      "fr": "Saisissez un nom de taxon et cliquez sur Obtenir la Lignée pour voir sa classification, de la racine jusqu'au taxon.",
+      "de": "Geben Sie einen Taxonnamen ein und klicken Sie auf Abstammung Abrufen, um seine Klassifikation von der Wurzel bis zum Taxon zu sehen."
+    },
+    {
+      "en": "Paste a list of names and click Check Coverage to see which ones the selected source knows.",
+      "pt": "Cole uma lista de nomes e clique em Checar Cobertura para ver quais deles a fonte selecionada conhece.",
+      "es": "Pegue una lista de nombres y haga clic en Comprobar Cobertura para ver cuáles conoce la fuente seleccionada.",
+      "fr": "Collez une liste de noms et cliquez sur Vérifier la Couverture pour voir ceux que la source sélectionnée connaît.",
+      "de": "Fügen Sie eine Namensliste ein und klicken Sie auf Abdeckung Prüfen, um zu sehen, welche Namen die gewählte Quelle kennt."
+    },
+    {
+      "en": "Enter a list of taxa and a clade, then click Filter to keep only the taxa inside that clade.",
+      "pt": "Digite uma lista de táxons e um clado e clique em Filtrar para manter apenas os táxons dentro desse clado.",
+      "es": "Escriba una lista de taxones y un clado y haga clic en Filtrar para conservar solo los taxones dentro de ese clado.",
+      "fr": "Saisissez une liste de taxons et un clade, puis cliquez sur Filtrer pour ne garder que les taxons de ce clade.",
+      "de": "Geben Sie eine Liste von Taxa und eine Klade ein und klicken Sie auf Filtern, um nur die Taxa innerhalb dieser Klade zu behalten."
+    },
+    {
+      "en": "Search The Taxonomicon for a name to list the matching entries with their numeric IDs.",
+      "pt": "Pesquise um nome no Taxonomicon para listar as entradas correspondentes com seus IDs numéricos.",
+      "es": "Busque un nombre en The Taxonomicon para listar las entradas coincidentes con sus IDs numéricos.",
+      "fr": "Recherchez un nom dans The Taxonomicon pour lister les entrées correspondantes avec leurs identifiants numériques.",
+      "de": "Suchen Sie einen Namen in The Taxonomicon, um die passenden Einträge mit ihren numerischen IDs aufzulisten."
     }
   ]
 }
