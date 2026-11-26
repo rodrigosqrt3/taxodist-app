@@ -1,11 +1,5 @@
 {
-  "languages": [
-    "en",
-    "pt",
-    "es",
-    "fr",
-    "de"
-  ],
+  "languages": ["en", "pt", "es", "fr", "de"],
   "translation": [
     {
       "en": "Taxonomic Distance & Hierarchy Explorer — powered by The Taxonomicon",
@@ -951,6 +945,1427 @@
       "es": "Resultado (CSV)",
       "fr": "Résultat (CSV)",
       "de": "Ergebnis (CSV)"
+    },
+    {
+      "en": "Reciprocal (1 / MRCA depth)",
+      "pt": "Recíproca (1 / profundidade do ACMR)",
+      "es": "Recíproca (1 / profundidad del ACMR)",
+      "fr": "Réciproque (1 / profondeur de l'ACPR)",
+      "de": "Reziprok (1 / JGV-Tiefe)"
+    },
+    {
+      "en": "Path length (edges)",
+      "pt": "Comprimento do caminho (arestas)",
+      "es": "Longitud del camino (aristas)",
+      "fr": "Longueur du chemin (arêtes)",
+      "de": "Pfadlänge (Kanten)"
+    },
+    {
+      "en": "Wu–Palmer dissimilarity",
+      "pt": "Dissimilaridade de Wu–Palmer",
+      "es": "Disimilitud de Wu–Palmer",
+      "fr": "Dissimilarité de Wu–Palmer",
+      "de": "Wu–Palmer-Unähnlichkeit"
+    },
+    {
+      "en": "Ranked (Linnaean steps)",
+      "pt": "Por categorias (passos lineanos)",
+      "es": "Por categorías (pasos linneanos)",
+      "fr": "Par rangs (pas linnéens)",
+      "de": "Rangbasiert (Linné-Stufen)"
+    },
+    {
+      "en": "d = 1 / h, where h is the depth of the most recent common ancestor (MRCA). Identical lineages have d = 0.",
+      "pt": "d = 1 / h, onde h é a profundidade do ancestral comum mais recente (ACMR). Linhagens idênticas têm d = 0.",
+      "es": "d = 1 / h, donde h es la profundidad del ancestro común más reciente (ACMR). Los linajes idénticos tienen d = 0.",
+      "fr": "d = 1 / h, où h est la profondeur de l'ancêtre commun le plus récent (ACPR). Des lignées identiques ont d = 0.",
+      "de": "d = 1 / h, wobei h die Tiefe des jüngsten gemeinsamen Vorfahren (JGV) ist. Identische Abstammungslinien haben d = 0."
+    },
+    {
+      "en": "d = dA + dB − 2h: the number of edges between the two taxa in the classification (dA, dB: lineage depths; h: MRCA depth).",
+      "pt": "d = dA + dB − 2h: o número de arestas entre os dois táxons na classificação (dA, dB: profundidades das linhagens; h: profundidade do ACMR).",
+      "es": "d = dA + dB − 2h: el número de aristas entre los dos taxones en la clasificación (dA, dB: profundidades de los linajes; h: profundidad del ACMR).",
+      "fr": "d = dA + dB − 2h : le nombre d'arêtes entre les deux taxons dans la classification (dA, dB : profondeurs des lignées ; h : profondeur de l'ACPR).",
+      "de": "d = dA + dB − 2h: die Anzahl der Kanten zwischen den beiden Taxa in der Klassifikation (dA, dB: Tiefen der Abstammungslinien; h: JGV-Tiefe)."
+    },
+    {
+      "en": "d = 1 − 2h / (dA + dB): the Wu–Palmer dissimilarity, between 0 and 1, which corrects for how finely each lineage is resolved.",
+      "pt": "d = 1 − 2h / (dA + dB): a dissimilaridade de Wu–Palmer, entre 0 e 1, que corrige o grau de resolução de cada linhagem.",
+      "es": "d = 1 − 2h / (dA + dB): la disimilitud de Wu–Palmer, entre 0 y 1, que corrige el grado de resolución de cada linaje.",
+      "fr": "d = 1 − 2h / (dA + dB) : la dissimilarité de Wu–Palmer, entre 0 et 1, qui corrige le degré de résolution de chaque lignée.",
+      "de": "d = 1 − 2h / (dA + dB): die Wu–Palmer-Unähnlichkeit zwischen 0 und 1, die berücksichtigt, wie fein jede Abstammungslinie aufgelöst ist."
+    },
+    {
+      "en": "d = half the path length counted on the standard ranks only (kingdom, phylum, class, order, family, genus, species): 1 for congeneric taxa, 2 for confamilial taxa, and so on (Clarke & Warwick steps).",
+      "pt": "d = metade do comprimento do caminho contado apenas nas categorias padrão (reino, filo, classe, ordem, família, gênero, espécie): 1 para táxons do mesmo gênero, 2 para táxons da mesma família, e assim por diante (passos de Clarke & Warwick).",
+      "es": "d = la mitad de la longitud del camino contada solo en las categorías estándar (reino, filo, clase, orden, familia, género, especie): 1 para taxones del mismo género, 2 para taxones de la misma familia, y así sucesivamente (pasos de Clarke & Warwick).",
+      "fr": "d = la moitié de la longueur du chemin comptée sur les seuls rangs standard (règne, embranchement, classe, ordre, famille, genre, espèce) : 1 pour des taxons congénériques, 2 pour des taxons de la même famille, et ainsi de suite (pas de Clarke & Warwick).",
+      "de": "d = die halbe Pfadlänge, nur über die Standardränge gezählt (Reich, Stamm, Klasse, Ordnung, Familie, Gattung, Art): 1 für Taxa derselben Gattung, 2 für Taxa derselben Familie usw. (Stufen nach Clarke & Warwick)."
+    },
+    {
+      "en": "Distance metric",
+      "pt": "Métrica de distância",
+      "es": "Métrica de distancia",
+      "fr": "Métrique de distance",
+      "de": "Distanzmaß"
+    },
+    {
+      "en": "Restrict names to clade (optional)",
+      "pt": "Restringir nomes a um clado (opcional)",
+      "es": "Restringir nombres a un clado (opcional)",
+      "fr": "Restreindre les noms à un clade (facultatif)",
+      "de": "Namen auf Klade beschränken (optional)"
+    },
+    {
+      "en": "e.g. Animalia",
+      "pt": "ex. Animalia",
+      "es": "ej. Animalia",
+      "fr": "ex. Animalia",
+      "de": "z. B. Animalia"
+    },
+    {
+      "en": "Distinctness",
+      "pt": "Distinção taxonômica",
+      "es": "Distinción taxonómica",
+      "fr": "Distinction taxonomique",
+      "de": "Taxonomische Distinktheit"
+    },
+    {
+      "en": "Samples",
+      "pt": "Amostras",
+      "es": "Muestras",
+      "fr": "Échantillons",
+      "de": "Proben"
+    },
+    {
+      "en": "Taxa of one sample (one per line or comma-separated)",
+      "pt": "Táxons de uma amostra (um por linha ou separados por vírgula)",
+      "es": "Taxones de una muestra (uno por línea o separados por comas)",
+      "fr": "Taxons d'un échantillon (un par ligne ou séparés par des virgules)",
+      "de": "Taxa einer Probe (einer pro Zeile oder durch Kommas getrennt)"
+    },
+    {
+      "en": "Or upload a samples × taxa CSV",
+      "pt": "Ou envie um CSV de amostras × táxons",
+      "es": "O suba un CSV de muestras × taxones",
+      "fr": "Ou importez un CSV échantillons × taxons",
+      "de": "Oder eine CSV-Datei Proben × Taxa hochladen"
+    },
+    {
+      "en": "Master list for the test (optional)",
+      "pt": "Lista mestre para o teste (opcional)",
+      "es": "Lista maestra para la prueba (opcional)",
+      "fr": "Liste de référence pour le test (facultatif)",
+      "de": "Gesamtliste für den Test (optional)"
+    },
+    {
+      "en": "Metric",
+      "pt": "Métrica",
+      "es": "Métrica",
+      "fr": "Métrique",
+      "de": "Maß"
+    },
+    {
+      "en": "Random draws",
+      "pt": "Sorteios aleatórios",
+      "es": "Sorteos aleatorios",
+      "fr": "Tirages aléatoires",
+      "de": "Zufallsziehungen"
+    },
+    {
+      "en": "Random seed",
+      "pt": "Semente aleatória",
+      "es": "Semilla aleatoria",
+      "fr": "Graine aléatoire",
+      "de": "Zufallsstartwert"
+    },
+    {
+      "en": "Compute Distinctness",
+      "pt": "Calcular Distinção",
+      "es": "Calcular Distinción",
+      "fr": "Calculer la Distinction",
+      "de": "Distinktheit berechnen"
+    },
+    {
+      "en": "Example",
+      "pt": "Exemplo",
+      "es": "Ejemplo",
+      "fr": "Exemple",
+      "de": "Beispiel"
+    },
+    {
+      "en": "CSV: one row per sample, the first column with sample names and one column per taxon (abundances or 0/1). A long table with columns sample and taxon also works.",
+      "pt": "CSV: uma linha por amostra, a primeira coluna com os nomes das amostras e uma coluna por táxon (abundâncias ou 0/1). Uma tabela longa com as colunas sample e taxon também funciona.",
+      "es": "CSV: una fila por muestra, la primera columna con los nombres de las muestras y una columna por taxón (abundancias o 0/1). También sirve una tabla larga con las columnas sample y taxon.",
+      "fr": "CSV : une ligne par échantillon, la première colonne avec les noms des échantillons et une colonne par taxon (abondances ou 0/1). Un tableau long avec les colonnes sample et taxon fonctionne aussi.",
+      "de": "CSV: eine Zeile pro Probe, die erste Spalte mit den Probennamen und eine Spalte pro Taxon (Abundanzen oder 0/1). Eine lange Tabelle mit den Spalten sample und taxon funktioniert ebenfalls."
+    },
+    {
+      "en": "Bundles",
+      "pt": "Pacotes",
+      "es": "Paquetes",
+      "fr": "Paquets",
+      "de": "Bündel"
+    },
+    {
+      "en": "Reproduce an analysis",
+      "pt": "Reproduzir uma análise",
+      "es": "Reproducir un análisis",
+      "fr": "Reproduire une analyse",
+      "de": "Eine Analyse reproduzieren"
+    },
+    {
+      "en": "Compare with another bundle (optional)",
+      "pt": "Comparar com outro pacote (opcional)",
+      "es": "Comparar con otro paquete (opcional)",
+      "fr": "Comparer avec un autre paquet (facultatif)",
+      "de": "Mit einem anderen Bündel vergleichen (optional)"
+    },
+    {
+      "en": "A bundle (downloaded from the Distance Matrix tab or written by taxodist::write_taxodist_bundle()) stores the resolved names, their lineages, the metric and the distances. It is checked and shown here without contacting The Taxonomicon. Add a second bundle, for example the same analysis re-run later, to see what changed.",
+      "pt": "Um pacote (baixado na aba Matriz de Distância ou gravado por taxodist::write_taxodist_bundle()) guarda os nomes resolvidos, suas linhagens, a métrica e as distâncias. Ele é verificado e exibido aqui sem consultar o Taxonomicon. Adicione um segundo pacote, por exemplo a mesma análise refeita mais tarde, para ver o que mudou.",
+      "es": "Un paquete (descargado en la pestaña Matriz de Distancia o escrito por taxodist::write_taxodist_bundle()) guarda los nombres resueltos, sus linajes, la métrica y las distancias. Se verifica y se muestra aquí sin consultar The Taxonomicon. Añada un segundo paquete, por ejemplo el mismo análisis repetido más tarde, para ver qué cambió.",
+      "fr": "Un paquet (téléchargé dans l'onglet Matrice de Distances ou écrit par taxodist::write_taxodist_bundle()) contient les noms résolus, leurs lignées, la métrique et les distances. Il est vérifié et affiché ici sans interroger The Taxonomicon. Ajoutez un second paquet, par exemple la même analyse refaite plus tard, pour voir ce qui a changé.",
+      "de": "Ein Bündel (im Tab Distanzmatrix heruntergeladen oder mit taxodist::write_taxodist_bundle() geschrieben) speichert die aufgelösten Namen, ihre Abstammungslinien, das Maß und die Distanzen. Es wird hier geprüft und angezeigt, ohne The Taxonomicon abzufragen. Fügen Sie ein zweites Bündel hinzu, etwa dieselbe später wiederholte Analyse, um zu sehen, was sich geändert hat."
+    },
+    {
+      "en": "Checking The Taxonomicon…",
+      "pt": "Verificando o Taxonomicon…",
+      "es": "Comprobando The Taxonomicon…",
+      "fr": "Vérification de The Taxonomicon…",
+      "de": "The Taxonomicon wird geprüft…"
+    },
+    {
+      "en": "The Taxonomicon is online",
+      "pt": "O Taxonomicon está online",
+      "es": "The Taxonomicon está en línea",
+      "fr": "The Taxonomicon est en ligne",
+      "de": "The Taxonomicon ist erreichbar"
+    },
+    {
+      "en": "Only names already in the app's cache can be used until the server is back.",
+      "pt": "Até o servidor voltar, só podem ser usados nomes que já estão no cache do app.",
+      "es": "Hasta que el servidor vuelva, solo se pueden usar los nombres que ya están en la caché de la app.",
+      "fr": "Jusqu'au retour du serveur, seuls les noms déjà présents dans le cache de l'application peuvent être utilisés.",
+      "de": "Bis der Server wieder erreichbar ist, können nur Namen verwendet werden, die bereits im Cache der App liegen."
+    },
+    {
+      "en": "The Taxonomicon is unreachable",
+      "pt": "O Taxonomicon está inacessível",
+      "es": "The Taxonomicon no está disponible",
+      "fr": "The Taxonomicon est injoignable",
+      "de": "The Taxonomicon ist nicht erreichbar"
+    },
+    {
+      "en": "The analysis could not be completed.",
+      "pt": "Não foi possível concluir a análise.",
+      "es": "No se pudo completar el análisis.",
+      "fr": "L'analyse n'a pas pu être menée à bien.",
+      "de": "Die Analyse konnte nicht abgeschlossen werden."
+    },
+    {
+      "en": "The Taxonomicon could not be reached.",
+      "pt": "Não foi possível acessar o Taxonomicon.",
+      "es": "No se pudo acceder a The Taxonomicon.",
+      "fr": "The Taxonomicon n'a pas pu être joint.",
+      "de": "The Taxonomicon konnte nicht erreicht werden."
+    },
+    {
+      "en": "Only names already in the app's cache can be used until the server is back. Please try again later.",
+      "pt": "Até o servidor voltar, só podem ser usados nomes que já estão no cache do app. Tente novamente mais tarde.",
+      "es": "Hasta que el servidor vuelva, solo se pueden usar los nombres que ya están en la caché de la app. Inténtelo de nuevo más tarde.",
+      "fr": "Jusqu'au retour du serveur, seuls les noms déjà présents dans le cache de l'application peuvent être utilisés. Veuillez réessayer plus tard.",
+      "de": "Bis der Server wieder erreichbar ist, können nur Namen aus dem Cache der App verwendet werden. Bitte versuchen Sie es später erneut."
+    },
+    {
+      "en": "Resolved",
+      "pt": "Resolvido",
+      "es": "Resuelto",
+      "fr": "Résolu",
+      "de": "Aufgelöst"
+    },
+    {
+      "en": "Ambiguous",
+      "pt": "Ambíguo",
+      "es": "Ambiguo",
+      "fr": "Ambigu",
+      "de": "Mehrdeutig"
+    },
+    {
+      "en": "Not retrieved",
+      "pt": "Não obtido",
+      "es": "No obtenido",
+      "fr": "Non récupéré",
+      "de": "Nicht abgerufen"
+    },
+    {
+      "en": "These names are not in The Taxonomicon, or not inside the clade set under “Restrict names to clade”. Check the spelling or try the Search Database tab.",
+      "pt": "Estes nomes não estão no Taxonomicon, ou não pertencem ao clado definido em “Restringir nomes a um clado”. Confira a grafia ou use a aba Buscar no Banco.",
+      "es": "Estos nombres no están en The Taxonomicon, o no pertenecen al clado indicado en “Restringir nombres a un clado”. Revise la ortografía o use la pestaña Buscar en la Base de Datos.",
+      "fr": "Ces noms ne figurent pas dans The Taxonomicon, ou pas dans le clade indiqué sous « Restreindre les noms à un clade ». Vérifiez l'orthographe ou utilisez l'onglet Chercher dans la Base de Données.",
+      "de": "Diese Namen sind nicht in The Taxonomicon enthalten oder liegen nicht in der unter „Namen auf Klade beschränken“ angegebenen Klade. Prüfen Sie die Schreibweise oder nutzen Sie den Tab Datenbank Durchsuchen."
+    },
+    {
+      "en": "Not retrieved: ",
+      "pt": "Não obtidos: ",
+      "es": "No obtenidos: ",
+      "fr": "Non récupérés : ",
+      "de": "Nicht abgerufen: "
+    },
+    {
+      "en": "The Taxonomicon could not be reached, so these names were not checked. Please try again later.",
+      "pt": "Não foi possível acessar o Taxonomicon, então estes nomes não foram verificados. Tente novamente mais tarde.",
+      "es": "No se pudo acceder a The Taxonomicon, así que estos nombres no se verificaron. Inténtelo de nuevo más tarde.",
+      "fr": "The Taxonomicon n'a pas pu être joint ; ces noms n'ont donc pas été vérifiés. Veuillez réessayer plus tard.",
+      "de": "The Taxonomicon war nicht erreichbar, daher wurden diese Namen nicht geprüft. Bitte versuchen Sie es später erneut."
+    },
+    {
+      "en": "Choose the entry for %s",
+      "pt": "Escolha o registro para %s",
+      "es": "Elija la entrada para %s",
+      "fr": "Choisissez l'entrée pour %s",
+      "de": "Eintrag für %s wählen"
+    },
+    {
+      "en": "chosen",
+      "pt": "escolhido",
+      "es": "elegido",
+      "fr": "choisi",
+      "de": "gewählt"
+    },
+    {
+      "en": "Name resolution",
+      "pt": "Resolução de nomes",
+      "es": "Resolución de nombres",
+      "fr": "Résolution des noms",
+      "de": "Namensauflösung"
+    },
+    {
+      "en": "%d resolved · %d ambiguous · %d not found · %d not retrieved",
+      "pt": "%d resolvidos · %d ambíguos · %d não encontrados · %d não obtidos",
+      "es": "%d resueltos · %d ambiguos · %d no encontrados · %d no obtenidos",
+      "fr": "%d résolus · %d ambigus · %d non trouvés · %d non récupérés",
+      "de": "%d aufgelöst · %d mehrdeutig · %d nicht gefunden · %d nicht abgerufen"
+    },
+    {
+      "en": "Names restricted to %s.",
+      "pt": "Nomes restritos a %s.",
+      "es": "Nombres restringidos a %s.",
+      "fr": "Noms restreints à %s.",
+      "de": "Namen beschränkt auf %s."
+    },
+    {
+      "en": "Ambiguous names matched several entries; the first one is used. Choose another entry in the last column.",
+      "pt": "Nomes ambíguos correspondem a vários registros; o primeiro é usado. Escolha outro registro na última coluna.",
+      "es": "Los nombres ambiguos coinciden con varias entradas; se usa la primera. Elija otra entrada en la última columna.",
+      "fr": "Les noms ambigus correspondent à plusieurs entrées ; la première est utilisée. Choisissez une autre entrée dans la dernière colonne.",
+      "de": "Mehrdeutige Namen passen auf mehrere Einträge; der erste wird verwendet. Wählen Sie in der letzten Spalte einen anderen Eintrag."
+    },
+    {
+      "en": "Input",
+      "pt": "Entrada",
+      "es": "Entrada",
+      "fr": "Saisie",
+      "de": "Eingabe"
+    },
+    {
+      "en": "Status",
+      "pt": "Situação",
+      "es": "Estado",
+      "fr": "Statut",
+      "de": "Status"
+    },
+    {
+      "en": "Resolved name",
+      "pt": "Nome resolvido",
+      "es": "Nombre resuelto",
+      "fr": "Nom résolu",
+      "de": "Aufgelöster Name"
+    },
+    {
+      "en": "Taxonomicon ID",
+      "pt": "ID no Taxonomicon",
+      "es": "ID en Taxonomicon",
+      "fr": "ID Taxonomicon",
+      "de": "Taxonomicon-ID"
+    },
+    {
+      "en": "Candidates",
+      "pt": "Candidatos",
+      "es": "Candidatos",
+      "fr": "Candidats",
+      "de": "Kandidaten"
+    },
+    {
+      "en": "Reset chosen entries",
+      "pt": "Desfazer escolhas",
+      "es": "Deshacer elecciones",
+      "fr": "Annuler les choix",
+      "de": "Auswahl zurücksetzen"
+    },
+    {
+      "en": "Could not read the CSV file: %s",
+      "pt": "Não foi possível ler o arquivo CSV: %s",
+      "es": "No se pudo leer el archivo CSV: %s",
+      "fr": "Impossible de lire le fichier CSV : %s",
+      "de": "Die CSV-Datei konnte nicht gelesen werden: %s"
+    },
+    {
+      "en": "The file lists %d taxa; only the first %d were loaded (limit of the web app).",
+      "pt": "O arquivo lista %d táxons; só os primeiros %d foram carregados (limite do app web).",
+      "es": "El archivo contiene %d taxones; solo se cargaron los primeros %d (límite de la app web).",
+      "fr": "Le fichier contient %d taxons ; seuls les %d premiers ont été chargés (limite de l'application web).",
+      "de": "Die Datei enthält %d Taxa; nur die ersten %d wurden geladen (Grenze der Web-App)."
+    },
+    {
+      "en": "This tab is limited to %d taxa in the web app (you entered %d).",
+      "pt": "Esta aba é limitada a %d táxons no app web (você informou %d).",
+      "es": "Esta pestaña está limitada a %d taxones en la app web (usted introdujo %d).",
+      "fr": "Cet onglet est limité à %d taxons dans l'application web (vous en avez saisi %d).",
+      "de": "Dieser Tab ist in der Web-App auf %d Taxa begrenzt (Sie haben %d eingegeben)."
+    },
+    {
+      "en": "Enter two taxa.",
+      "pt": "Informe dois táxons.",
+      "es": "Introduzca dos taxones.",
+      "fr": "Saisissez deux taxons.",
+      "de": "Geben Sie zwei Taxa ein."
+    },
+    {
+      "en": "“%s” matches %d entries in The Taxonomicon; using %s (ID %s).",
+      "pt": "“%s” corresponde a %d registros no Taxonomicon; usando %s (ID %s).",
+      "es": "“%s” coincide con %d entradas en The Taxonomicon; se usa %s (ID %s).",
+      "fr": "« %s » correspond à %d entrées dans The Taxonomicon ; utilisation de %s (ID %s).",
+      "de": "„%s“ passt auf %d Einträge in The Taxonomicon; verwendet wird %s (ID %s)."
+    },
+    {
+      "en": "The distance could not be computed.",
+      "pt": "Não foi possível calcular a distância.",
+      "es": "No se pudo calcular la distancia.",
+      "fr": "La distance n'a pas pu être calculée.",
+      "de": "Die Distanz konnte nicht berechnet werden."
+    },
+    {
+      "en": "MRCA at depth %d; distance = %d + %d − 2 × %d = %s edges.",
+      "pt": "ACMR na profundidade %d; distância = %d + %d − 2 × %d = %s arestas.",
+      "es": "ACMR a profundidad %d; distancia = %d + %d − 2 × %d = %s aristas.",
+      "fr": "ACPR à la profondeur %d ; distance = %d + %d − 2 × %d = %s arêtes.",
+      "de": "JGV in Tiefe %d; Distanz = %d + %d − 2 × %d = %s Kanten."
+    },
+    {
+      "en": "MRCA at depth %d; distance = 1 − 2 × %d / (%d + %d).",
+      "pt": "ACMR na profundidade %d; distância = 1 − 2 × %d / (%d + %d).",
+      "es": "ACMR a profundidad %d; distancia = 1 − 2 × %d / (%d + %d).",
+      "fr": "ACPR à la profondeur %d ; distance = 1 − 2 × %d / (%d + %d).",
+      "de": "JGV in Tiefe %d; Distanz = 1 − 2 × %d / (%d + %d)."
+    },
+    {
+      "en": "MRCA at depth %d; distance counted in steps between the standard ranks (kingdom … species) of the two lineages.",
+      "pt": "ACMR na profundidade %d; distância contada em passos entre as categorias padrão (reino … espécie) das duas linhagens.",
+      "es": "ACMR a profundidad %d; distancia contada en pasos entre las categorías estándar (reino … especie) de los dos linajes.",
+      "fr": "ACPR à la profondeur %d ; distance comptée en pas entre les rangs standard (règne … espèce) des deux lignées.",
+      "de": "JGV in Tiefe %d; Distanz in Stufen zwischen den Standardrängen (Reich … Art) der beiden Abstammungslinien gezählt."
+    },
+    {
+      "en": "Rank",
+      "pt": "Categoria",
+      "es": "Categoría",
+      "fr": "Rang",
+      "de": "Rang"
+    },
+    {
+      "en": "standard ranks are highlighted",
+      "pt": "categorias padrão em destaque",
+      "es": "categorías estándar resaltadas",
+      "fr": "rangs standard mis en évidence",
+      "de": "Standardränge hervorgehoben"
+    },
+    {
+      "en": "These lineages share no node, so they have no common ancestor.",
+      "pt": "Estas linhagens não compartilham nenhum nó, portanto não têm ancestral comum.",
+      "es": "Estos linajes no comparten ningún nodo, por lo que no tienen ancestro común.",
+      "fr": "Ces lignées ne partagent aucun nœud ; elles n'ont donc pas d'ancêtre commun.",
+      "de": "Diese Abstammungslinien teilen keinen Knoten und haben daher keinen gemeinsamen Vorfahren."
+    },
+    {
+      "en": "At least two resolved taxa are required to build a tree.",
+      "pt": "São necessários pelo menos dois táxons resolvidos para construir uma árvore.",
+      "es": "Se necesitan al menos dos taxones resueltos para construir un árbol.",
+      "fr": "Au moins deux taxons résolus sont nécessaires pour construire un arbre.",
+      "de": "Für einen Baum sind mindestens zwei aufgelöste Taxa erforderlich."
+    },
+    {
+      "en": "Some distances are infinite (no common ancestor). The table is available, but the ordination requires a complete finite matrix.",
+      "pt": "Algumas distâncias são infinitas (sem ancestral comum). A tabela está disponível, mas a ordenação requer uma matriz completa e finita.",
+      "es": "Algunas distancias son infinitas (sin ancestro común). La tabla está disponible, pero la ordenación requiere una matriz completa y finita.",
+      "fr": "Certaines distances sont infinies (pas d'ancêtre commun). Le tableau est disponible, mais l'ordination exige une matrice complète et finie.",
+      "de": "Einige Distanzen sind unendlich (kein gemeinsamer Vorfahr). Die Tabelle ist verfügbar, aber die Ordination erfordert eine vollständige, endliche Matrix."
+    },
+    {
+      "en": "The tree shows the classification itself; branch heights use the reciprocal metric (1 / MRCA depth).",
+      "pt": "A árvore mostra a própria classificação; as alturas dos ramos usam a métrica recíproca (1 / profundidade do ACMR).",
+      "es": "El árbol muestra la propia clasificación; las alturas de las ramas usan la métrica recíproca (1 / profundidad del ACMR).",
+      "fr": "L'arbre montre la classification elle-même ; les hauteurs des branches utilisent la métrique réciproque (1 / profondeur de l'ACPR).",
+      "de": "Der Baum zeigt die Klassifikation selbst; die Asthöhen verwenden das reziproke Maß (1 / JGV-Tiefe)."
+    },
+    {
+      "en": "The classification tree could not be built:",
+      "pt": "Não foi possível construir a árvore de classificação:",
+      "es": "No se pudo construir el árbol de clasificación:",
+      "fr": "L'arbre de classification n'a pas pu être construit :",
+      "de": "Der Klassifikationsbaum konnte nicht erstellt werden:"
+    },
+    {
+      "en": "The table needs at least one sample with two taxa present.",
+      "pt": "A tabela precisa de pelo menos uma amostra com dois táxons presentes.",
+      "es": "La tabla necesita al menos una muestra con dos taxones presentes.",
+      "fr": "Le tableau doit contenir au moins un échantillon avec deux taxons présents.",
+      "de": "Die Tabelle braucht mindestens eine Probe mit zwei vorhandenen Taxa."
+    },
+    {
+      "en": "Tables are limited to %d samples and %d taxa in the web app.",
+      "pt": "As tabelas são limitadas a %d amostras e %d táxons no app web.",
+      "es": "Las tablas están limitadas a %d muestras y %d taxones en la app web.",
+      "fr": "Les tableaux sont limités à %d échantillons et %d taxons dans l'application web.",
+      "de": "Tabellen sind in der Web-App auf %d Proben und %d Taxa begrenzt."
+    },
+    {
+      "en": "Using the samples table:",
+      "pt": "Usando a tabela de amostras:",
+      "es": "Usando la tabla de muestras:",
+      "fr": "Tableau d'échantillons utilisé :",
+      "de": "Verwendete Probentabelle:"
+    },
+    {
+      "en": "%d samples × %d taxa (it replaces the list above).",
+      "pt": "%d amostras × %d táxons (substitui a lista acima).",
+      "es": "%d muestras × %d taxones (reemplaza la lista de arriba).",
+      "fr": "%d échantillons × %d taxons (remplace la liste ci-dessus).",
+      "de": "%d Proben × %d Taxa (ersetzt die Liste oben)."
+    },
+    {
+      "en": "Clear",
+      "pt": "Limpar",
+      "es": "Borrar",
+      "fr": "Effacer",
+      "de": "Entfernen"
+    },
+    {
+      "en": "At least two resolved taxa are required in the samples.",
+      "pt": "São necessários pelo menos dois táxons resolvidos nas amostras.",
+      "es": "Se necesitan al menos dos taxones resueltos en las muestras.",
+      "fr": "Au moins deux taxons résolus sont nécessaires dans les échantillons.",
+      "de": "In den Proben sind mindestens zwei aufgelöste Taxa erforderlich."
+    },
+    {
+      "en": "The test was skipped: some taxa of the master list have no common ancestor (infinite distances).",
+      "pt": "O teste não foi feito: alguns táxons da lista mestre não têm ancestral comum (distâncias infinitas).",
+      "es": "La prueba se omitió: algunos taxones de la lista maestra no tienen ancestro común (distancias infinitas).",
+      "fr": "Le test n'a pas été réalisé : certains taxons de la liste de référence n'ont pas d'ancêtre commun (distances infinies).",
+      "de": "Der Test wurde übersprungen: Einige Taxa der Gesamtliste haben keinen gemeinsamen Vorfahren (unendliche Distanzen)."
+    },
+    {
+      "en": "Add a master list (or several samples) to test the samples against random draws.",
+      "pt": "Adicione uma lista mestre (ou várias amostras) para testar as amostras contra sorteios aleatórios.",
+      "es": "Añada una lista maestra (o varias muestras) para contrastar las muestras con sorteos aleatorios.",
+      "fr": "Ajoutez une liste de référence (ou plusieurs échantillons) pour comparer les échantillons à des tirages aléatoires.",
+      "de": "Fügen Sie eine Gesamtliste (oder mehrere Proben) hinzu, um die Proben mit Zufallsziehungen zu vergleichen."
+    },
+    {
+      "en": "Taxonomic distinctness (Warwick & Clarke) summarizes how taxonomically spread the taxa of a sample are. Δ+ (average distinctness) and Λ+ (its variation) do not depend on sample size, so samples can be compared with random draws from a master list. Click Example to try it.",
+      "pt": "A distinção taxonômica (Warwick & Clarke) resume quão espalhados taxonomicamente estão os táxons de uma amostra. Δ+ (distinção média) e Λ+ (sua variação) não dependem do tamanho da amostra, então as amostras podem ser comparadas com sorteios aleatórios de uma lista mestre. Clique em Exemplo para experimentar.",
+      "es": "La distinción taxonómica (Warwick & Clarke) resume cuán dispersos taxonómicamente están los taxones de una muestra. Δ+ (distinción media) y Λ+ (su variación) no dependen del tamaño de la muestra, así que las muestras pueden compararse con sorteos aleatorios de una lista maestra. Pulse Ejemplo para probarlo.",
+      "fr": "La distinction taxonomique (Warwick & Clarke) résume la dispersion taxonomique des taxons d'un échantillon. Δ+ (distinction moyenne) et Λ+ (sa variation) ne dépendent pas de la taille de l'échantillon ; les échantillons peuvent donc être comparés à des tirages aléatoires dans une liste de référence. Cliquez sur Exemple pour essayer.",
+      "de": "Die taxonomische Distinktheit (Warwick & Clarke) beschreibt, wie weit die Taxa einer Probe taxonomisch gestreut sind. Δ+ (mittlere Distinktheit) und Λ+ (ihre Variation) hängen nicht vom Probenumfang ab, sodass Proben mit Zufallsziehungen aus einer Gesamtliste verglichen werden können. Klicken Sie auf Beispiel, um es auszuprobieren."
+    },
+    {
+      "en": "Left out of the indices because they could not be resolved: %s.",
+      "pt": "Deixados fora dos índices porque não puderam ser resolvidos: %s.",
+      "es": "Excluidos de los índices porque no pudieron resolverse: %s.",
+      "fr": "Exclus des indices car ils n'ont pas pu être résolus : %s.",
+      "de": "Nicht in die Indizes aufgenommen, da nicht auflösbar: %s."
+    },
+    {
+      "en": "Added to the master list because they occur in the samples: %s.",
+      "pt": "Adicionados à lista mestre porque ocorrem nas amostras: %s.",
+      "es": "Añadidos a la lista maestra porque aparecen en las muestras: %s.",
+      "fr": "Ajoutés à la liste de référence car présents dans les échantillons : %s.",
+      "de": "Zur Gesamtliste hinzugefügt, da sie in den Proben vorkommen: %s."
+    },
+    {
+      "en": "Taxonomic distinctness",
+      "pt": "Distinção taxonômica",
+      "es": "Distinción taxonómica",
+      "fr": "Distinction taxonomique",
+      "de": "Taxonomische Distinktheit"
+    },
+    {
+      "en": "Δ: taxonomic diversity; Δ*: taxonomic distinctness; Δ+: average taxonomic distinctness; Λ+: variation in taxonomic distinctness; SΔ+: total taxonomic distinctness. With presence/absence data, Δ and Δ* equal Δ+.",
+      "pt": "Δ: diversidade taxonômica; Δ*: distinção taxonômica; Δ+: distinção taxonômica média; Λ+: variação na distinção taxonômica; SΔ+: distinção taxonômica total. Com dados de presença/ausência, Δ e Δ* são iguais a Δ+.",
+      "es": "Δ: diversidad taxonómica; Δ*: distinción taxonómica; Δ+: distinción taxonómica media; Λ+: variación de la distinción taxonómica; SΔ+: distinción taxonómica total. Con datos de presencia/ausencia, Δ y Δ* son iguales a Δ+.",
+      "fr": "Δ : diversité taxonomique ; Δ* : distinction taxonomique ; Δ+ : distinction taxonomique moyenne ; Λ+ : variation de la distinction taxonomique ; SΔ+ : distinction taxonomique totale. Avec des données de présence/absence, Δ et Δ* sont égaux à Δ+.",
+      "de": "Δ: taxonomische Diversität; Δ*: taxonomische Distinktheit; Δ+: mittlere taxonomische Distinktheit; Λ+: Variation der taxonomischen Distinktheit; SΔ+: gesamte taxonomische Distinktheit. Bei Präsenz/Absenz-Daten sind Δ und Δ* gleich Δ+."
+    },
+    {
+      "en": "Indices (CSV)",
+      "pt": "Índices (CSV)",
+      "es": "Índices (CSV)",
+      "fr": "Indices (CSV)",
+      "de": "Indizes (CSV)"
+    },
+    {
+      "en": "Funnel plot (Δ+ against the number of taxa)",
+      "pt": "Gráfico de funil (Δ+ em função do número de táxons)",
+      "es": "Gráfico de embudo (Δ+ frente al número de taxones)",
+      "fr": "Graphique en entonnoir (Δ+ selon le nombre de taxons)",
+      "de": "Trichterdiagramm (Δ+ gegen die Anzahl der Taxa)"
+    },
+    {
+      "en": "The band holds 95%% of Δ+ values of %d random draws of each size from the master list of %d taxa (seed %d); the line is the expected Δ+. Samples below the band are less taxonomically distinct than expected.",
+      "pt": "A faixa contém 95%% dos valores de Δ+ de %d sorteios aleatórios de cada tamanho na lista mestre de %d táxons (semente %d); a linha é o Δ+ esperado. Amostras abaixo da faixa são menos distintas taxonomicamente do que o esperado.",
+      "es": "La banda contiene el 95%% de los valores de Δ+ de %d sorteos aleatorios de cada tamaño de la lista maestra de %d taxones (semilla %d); la línea es el Δ+ esperado. Las muestras por debajo de la banda son menos distintas taxonómicamente de lo esperado.",
+      "fr": "La bande contient 95%% des valeurs de Δ+ de %d tirages aléatoires de chaque taille dans la liste de référence de %d taxons (graine %d) ; la ligne est le Δ+ attendu. Les échantillons sous la bande sont moins distincts taxonomiquement qu'attendu.",
+      "de": "Das Band enthält 95%% der Δ+-Werte aus %d Zufallsziehungen jeder Größe aus der Gesamtliste von %d Taxa (Startwert %d); die Linie ist das erwartete Δ+. Proben unterhalb des Bandes sind taxonomisch weniger distinkt als erwartet."
+    },
+    {
+      "en": "Sample",
+      "pt": "Amostra",
+      "es": "Muestra",
+      "fr": "Échantillon",
+      "de": "Probe"
+    },
+    {
+      "en": "Δ+ expected",
+      "pt": "Δ+ esperado",
+      "es": "Δ+ esperado",
+      "fr": "Δ+ attendu",
+      "de": "Δ+ erwartet"
+    },
+    {
+      "en": "Δ+ 2.5%",
+      "pt": "Δ+ 2,5%",
+      "es": "Δ+ 2,5%",
+      "fr": "Δ+ 2,5 %",
+      "de": "Δ+ 2,5 %"
+    },
+    {
+      "en": "Δ+ 97.5%",
+      "pt": "Δ+ 97,5%",
+      "es": "Δ+ 97,5%",
+      "fr": "Δ+ 97,5 %",
+      "de": "Δ+ 97,5 %"
+    },
+    {
+      "en": "p (Δ+ lower)",
+      "pt": "p (Δ+ menor)",
+      "es": "p (Δ+ menor)",
+      "fr": "p (Δ+ plus bas)",
+      "de": "p (Δ+ niedriger)"
+    },
+    {
+      "en": "Λ+ 2.5%",
+      "pt": "Λ+ 2,5%",
+      "es": "Λ+ 2,5%",
+      "fr": "Λ+ 2,5 %",
+      "de": "Λ+ 2,5 %"
+    },
+    {
+      "en": "Λ+ 97.5%",
+      "pt": "Λ+ 97,5%",
+      "es": "Λ+ 97,5%",
+      "fr": "Λ+ 97,5 %",
+      "de": "Λ+ 97,5 %"
+    },
+    {
+      "en": "p (Λ+ higher)",
+      "pt": "p (Λ+ maior)",
+      "es": "p (Λ+ mayor)",
+      "fr": "p (Λ+ plus haut)",
+      "de": "p (Λ+ höher)"
+    },
+    {
+      "en": "inside the 95% band",
+      "pt": "dentro da faixa de 95%",
+      "es": "dentro de la banda del 95%",
+      "fr": "dans la bande de 95 %",
+      "de": "innerhalb des 95-%-Bandes"
+    },
+    {
+      "en": "outside the 95% band",
+      "pt": "fora da faixa de 95%",
+      "es": "fuera de la banda del 95%",
+      "fr": "hors de la bande de 95 %",
+      "de": "außerhalb des 95-%-Bandes"
+    },
+    {
+      "en": "Number of taxa (S)",
+      "pt": "Número de táxons (S)",
+      "es": "Número de taxones (S)",
+      "fr": "Nombre de taxons (S)",
+      "de": "Anzahl der Taxa (S)"
+    },
+    {
+      "en": "Average taxonomic distinctness (Δ+)",
+      "pt": "Distinção taxonômica média (Δ+)",
+      "es": "Distinción taxonómica media (Δ+)",
+      "fr": "Distinction taxonomique moyenne (Δ+)",
+      "de": "Mittlere taxonomische Distinktheit (Δ+)"
+    },
+    {
+      "en": "Enter at least one taxon.",
+      "pt": "Informe pelo menos um táxon.",
+      "es": "Introduzca al menos un taxón.",
+      "fr": "Saisissez au moins un taxon.",
+      "de": "Geben Sie mindestens ein Taxon ein."
+    },
+    {
+      "en": "Names with a dashed outline match several entries; see the name resolution table below.",
+      "pt": "Nomes com contorno tracejado correspondem a vários registros; veja a tabela de resolução de nomes abaixo.",
+      "es": "Los nombres con contorno discontinuo coinciden con varias entradas; vea la tabla de resolución de nombres abajo.",
+      "fr": "Les noms au contour pointillé correspondent à plusieurs entrées ; voir le tableau de résolution des noms ci-dessous.",
+      "de": "Namen mit gestricheltem Rahmen passen auf mehrere Einträge; siehe die Tabelle zur Namensauflösung unten."
+    },
+    {
+      "en": "Open a bundle to see its names, lineages and distances.",
+      "pt": "Abra um pacote para ver seus nomes, linhagens e distâncias.",
+      "es": "Abra un paquete para ver sus nombres, linajes y distancias.",
+      "fr": "Ouvrez un paquet pour voir ses noms, lignées et distances.",
+      "de": "Öffnen Sie ein Bündel, um seine Namen, Abstammungslinien und Distanzen zu sehen."
+    },
+    {
+      "en": "This file is not a valid taxodist bundle.",
+      "pt": "Este arquivo não é um pacote taxodist válido.",
+      "es": "Este archivo no es un paquete taxodist válido.",
+      "fr": "Ce fichier n'est pas un paquet taxodist valide.",
+      "de": "Diese Datei ist kein gültiges taxodist-Bündel."
+    },
+    {
+      "en": "The second file is not a valid taxodist bundle.",
+      "pt": "O segundo arquivo não é um pacote taxodist válido.",
+      "es": "El segundo archivo no es un paquete taxodist válido.",
+      "fr": "Le second fichier n'est pas un paquet taxodist valide.",
+      "de": "Die zweite Datei ist kein gültiges taxodist-Bündel."
+    },
+    {
+      "en": "Analysis bundle",
+      "pt": "Pacote de análise",
+      "es": "Paquete de análisis",
+      "fr": "Paquet d'analyse",
+      "de": "Analysebündel"
+    },
+    {
+      "en": "%d taxa",
+      "pt": "%d táxons",
+      "es": "%d taxones",
+      "fr": "%d taxons",
+      "de": "%d Taxa"
+    },
+    {
+      "en": "Created",
+      "pt": "Criado em",
+      "es": "Creado",
+      "fr": "Créé le",
+      "de": "Erstellt"
+    },
+    {
+      "en": "Software",
+      "pt": "Software",
+      "es": "Software",
+      "fr": "Logiciel",
+      "de": "Software"
+    },
+    {
+      "en": "Source",
+      "pt": "Fonte",
+      "es": "Fuente",
+      "fr": "Source",
+      "de": "Quelle"
+    },
+    {
+      "en": "retrieved %s",
+      "pt": "obtido em %s",
+      "es": "obtenido el %s",
+      "fr": "récupéré le %s",
+      "de": "abgerufen am %s"
+    },
+    {
+      "en": "Schema",
+      "pt": "Esquema",
+      "es": "Esquema",
+      "fr": "Schéma",
+      "de": "Schema"
+    },
+    {
+      "en": "Distances verified against the stored lineages; no request was sent to The Taxonomicon.",
+      "pt": "Distâncias verificadas com as linhagens armazenadas; nenhuma consulta foi enviada ao Taxonomicon.",
+      "es": "Distancias verificadas con los linajes almacenados; no se envió ninguna consulta a The Taxonomicon.",
+      "fr": "Distances vérifiées à partir des lignées stockées ; aucune requête n'a été envoyée à The Taxonomicon.",
+      "de": "Distanzen anhand der gespeicherten Abstammungslinien geprüft; es wurde keine Anfrage an The Taxonomicon gesendet."
+    },
+    {
+      "en": "The matrix is too large to display here (%d taxa); download it as CSV.",
+      "pt": "A matriz é grande demais para ser exibida aqui (%d táxons); baixe-a como CSV.",
+      "es": "La matriz es demasiado grande para mostrarse aquí (%d taxones); descárguela como CSV.",
+      "fr": "La matrice est trop grande pour être affichée ici (%d taxons) ; téléchargez-la en CSV.",
+      "de": "Die Matrix ist zu groß für die Anzeige (%d Taxa); laden Sie sie als CSV herunter."
+    },
+    {
+      "en": "unchanged",
+      "pt": "inalterado",
+      "es": "sin cambios",
+      "fr": "inchangé",
+      "de": "unverändert"
+    },
+    {
+      "en": "added",
+      "pt": "adicionado",
+      "es": "añadido",
+      "fr": "ajouté",
+      "de": "hinzugefügt"
+    },
+    {
+      "en": "removed",
+      "pt": "removido",
+      "es": "eliminado",
+      "fr": "supprimé",
+      "de": "entfernt"
+    },
+    {
+      "en": "status changed",
+      "pt": "situação alterada",
+      "es": "estado cambiado",
+      "fr": "statut modifié",
+      "de": "Status geändert"
+    },
+    {
+      "en": "entry changed",
+      "pt": "registro alterado",
+      "es": "entrada cambiada",
+      "fr": "entrée modifiée",
+      "de": "Eintrag geändert"
+    },
+    {
+      "en": "lineage changed",
+      "pt": "linhagem alterada",
+      "es": "linaje cambiado",
+      "fr": "lignée modifiée",
+      "de": "Abstammungslinie geändert"
+    },
+    {
+      "en": "Comparison with the second bundle",
+      "pt": "Comparação com o segundo pacote",
+      "es": "Comparación con el segundo paquete",
+      "fr": "Comparaison avec le second paquet",
+      "de": "Vergleich mit dem zweiten Bündel"
+    },
+    {
+      "en": "Second bundle created %s; this bundle created %s.",
+      "pt": "Segundo pacote criado em %s; este pacote criado em %s.",
+      "es": "Segundo paquete creado el %s; este paquete creado el %s.",
+      "fr": "Second paquet créé le %s ; ce paquet créé le %s.",
+      "de": "Zweites Bündel erstellt am %s; dieses Bündel erstellt am %s."
+    },
+    {
+      "en": "%d taxa compared, %d changed; %d distances changed.",
+      "pt": "%d táxons comparados, %d alterados; %d distâncias alteradas.",
+      "es": "%d taxones comparados, %d cambiados; %d distancias cambiadas.",
+      "fr": "%d taxons comparés, %d modifiés ; %d distances modifiées.",
+      "de": "%d Taxa verglichen, %d geändert; %d Distanzen geändert."
+    },
+    {
+      "en": "No taxon changed between the two bundles.",
+      "pt": "Nenhum táxon mudou entre os dois pacotes.",
+      "es": "Ningún taxón cambió entre los dos paquetes.",
+      "fr": "Aucun taxon n'a changé entre les deux paquets.",
+      "de": "Zwischen den beiden Bündeln hat sich kein Taxon geändert."
+    },
+    {
+      "en": "Changed taxa",
+      "pt": "Táxons alterados",
+      "es": "Taxones cambiados",
+      "fr": "Taxons modifiés",
+      "de": "Geänderte Taxa"
+    },
+    {
+      "en": "Change",
+      "pt": "Mudança",
+      "es": "Cambio",
+      "fr": "Changement",
+      "de": "Änderung"
+    },
+    {
+      "en": "Changed distances",
+      "pt": "Distâncias alteradas",
+      "es": "Distancias cambiadas",
+      "fr": "Distances modifiées",
+      "de": "Geänderte Distanzen"
+    },
+    {
+      "en": "Second bundle",
+      "pt": "Segundo pacote",
+      "es": "Segundo paquete",
+      "fr": "Second paquet",
+      "de": "Zweites Bündel"
+    },
+    {
+      "en": "This bundle",
+      "pt": "Este pacote",
+      "es": "Este paquete",
+      "fr": "Ce paquet",
+      "de": "Dieses Bündel"
+    },
+    {
+      "en": "Querying the taxonomic source…",
+      "pt": "Consultando a fonte taxonômica…",
+      "es": "Consultando la fuente taxonómica…",
+      "fr": "Interrogation de la source taxonomique…",
+      "de": "Abfrage der taxonomischen Quelle…"
+    },
+    {
+      "en": "Taxonomic source",
+      "pt": "Fonte taxonômica",
+      "es": "Fuente taxonómica",
+      "fr": "Source taxonomique",
+      "de": "Taxonomische Quelle"
+    },
+    {
+      "en": "Community analyses",
+      "pt": "Análises de comunidades",
+      "es": "Análisis de comunidades",
+      "fr": "Analyses de communautés",
+      "de": "Gemeinschaftsanalysen"
+    },
+    {
+      "en": "Community table",
+      "pt": "Tabela de comunidades",
+      "es": "Tabla de comunidades",
+      "fr": "Tableau des communautés",
+      "de": "Gemeinschaftstabelle"
+    },
+    {
+      "en": "Or paste the CSV here",
+      "pt": "Ou cole o CSV aqui",
+      "es": "O pegue el CSV aquí",
+      "fr": "Ou collez le CSV ici",
+      "de": "Oder CSV hier einfügen"
+    },
+    {
+      "en": "Species pool for the null model (optional)",
+      "pt": "Pool de espécies para o modelo nulo (opcional)",
+      "es": "Pool de especies para el modelo nulo (opcional)",
+      "fr": "Pool d'espèces pour le modèle nul (facultatif)",
+      "de": "Artenpool für das Nullmodell (optional)"
+    },
+    {
+      "en": "Dissimilarity index",
+      "pt": "Índice de dissimilaridade",
+      "es": "Índice de disimilitud",
+      "fr": "Indice de dissimilarité",
+      "de": "Unähnlichkeitsindex"
+    },
+    {
+      "en": "Effect size",
+      "pt": "Tamanho de efeito",
+      "es": "Tamaño del efecto",
+      "fr": "Taille d'effet",
+      "de": "Effektstärke"
+    },
+    {
+      "en": "Null model",
+      "pt": "Modelo nulo",
+      "es": "Modelo nulo",
+      "fr": "Modèle nul",
+      "de": "Nullmodell"
+    },
+    {
+      "en": "Random communities",
+      "pt": "Comunidades aleatórias",
+      "es": "Comunidades aleatorias",
+      "fr": "Communautés aléatoires",
+      "de": "Zufallsgemeinschaften"
+    },
+    {
+      "en": "Weight by abundance",
+      "pt": "Ponderar pela abundância",
+      "es": "Ponderar por la abundancia",
+      "fr": "Pondérer par l'abondance",
+      "de": "Nach Abundanz gewichten"
+    },
+    {
+      "en": "Run analyses",
+      "pt": "Executar análises",
+      "es": "Ejecutar análisis",
+      "fr": "Lancer les analyses",
+      "de": "Analysen starten"
+    },
+    {
+      "en": "Compare sources",
+      "pt": "Comparar fontes",
+      "es": "Comparar fuentes",
+      "fr": "Comparer les sources",
+      "de": "Quellen vergleichen"
+    },
+    {
+      "en": "Taxa and sources",
+      "pt": "Táxons e fontes",
+      "es": "Taxones y fuentes",
+      "fr": "Taxons et sources",
+      "de": "Taxa und Quellen"
+    },
+    {
+      "en": "Sources to compare (two or three)",
+      "pt": "Fontes a comparar (duas ou três)",
+      "es": "Fuentes a comparar (dos o tres)",
+      "fr": "Sources à comparer (deux ou trois)",
+      "de": "Zu vergleichende Quellen (zwei oder drei)"
+    },
+    {
+      "en": "Mantel permutations",
+      "pt": "Permutações de Mantel",
+      "es": "Permutaciones de Mantel",
+      "fr": "Permutations de Mantel",
+      "de": "Mantel-Permutationen"
+    },
+    {
+      "en": "Compare Sources",
+      "pt": "Comparar Fontes",
+      "es": "Comparar Fuentes",
+      "fr": "Comparer les Sources",
+      "de": "Quellen Vergleichen"
+    },
+    {
+      "en": "Every name is resolved in each selected source (identifiers are specific to one source and are not accepted here). The clade restriction above is not applied, because clade names differ between sources. Querying several sources can take a minute.",
+      "pt": "Cada nome é resolvido em cada fonte selecionada (identificadores são próprios de uma fonte e não são aceitos aqui). A restrição de clado acima não é aplicada, pois os nomes de clados diferem entre as fontes. Consultar várias fontes pode levar um minuto.",
+      "es": "Cada nombre se resuelve en cada fuente seleccionada (los identificadores son propios de una fuente y no se aceptan aquí). La restricción de clado de arriba no se aplica, porque los nombres de clados difieren entre fuentes. Consultar varias fuentes puede tardar un minuto.",
+      "fr": "Chaque nom est résolu dans chaque source sélectionnée (les identifiants sont propres à une source et ne sont pas acceptés ici). La restriction de clade ci-dessus n'est pas appliquée, car les noms de clades diffèrent entre les sources. Interroger plusieurs sources peut prendre une minute.",
+      "de": "Jeder Name wird in jeder ausgewählten Quelle aufgelöst (Kennungen gehören zu einer Quelle und werden hier nicht akzeptiert). Die Klad-Einschränkung oben wird nicht angewendet, da sich Kladnamen zwischen den Quellen unterscheiden. Die Abfrage mehrerer Quellen kann eine Minute dauern."
+    },
+    {
+      "en": "This tab always searches The Taxonomicon, whatever the source selected above; its IDs are used with The Taxonomicon.",
+      "pt": "Esta aba sempre pesquisa no Taxonomicon, qualquer que seja a fonte selecionada acima; seus IDs são usados com o Taxonomicon.",
+      "es": "Esta pestaña siempre busca en The Taxonomicon, sea cual sea la fuente seleccionada arriba; sus ID se usan con The Taxonomicon.",
+      "fr": "Cet onglet interroge toujours The Taxonomicon, quelle que soit la source sélectionnée ci-dessus ; ses identifiants s'utilisent avec The Taxonomicon.",
+      "de": "Dieser Reiter durchsucht immer The Taxonomicon, unabhängig von der oben gewählten Quelle; seine IDs gelten für The Taxonomicon."
+    },
+    {
+      "en": "Species pool",
+      "pt": "Pool de espécies",
+      "es": "Pool de especies",
+      "fr": "Pool d'espèces",
+      "de": "Artenpool"
+    },
+    {
+      "en": "Independent swap",
+      "pt": "Trocas independentes",
+      "es": "Intercambio independiente",
+      "fr": "Échanges indépendants",
+      "de": "Unabhängiger Tausch"
+    },
+    {
+      "en": "Checking %s…",
+      "pt": "Verificando %s…",
+      "es": "Comprobando %s…",
+      "fr": "Vérification de %s…",
+      "de": "Prüfe %s…"
+    },
+    {
+      "en": "%s is online",
+      "pt": "%s está on-line",
+      "es": "%s está en línea",
+      "fr": "%s est en ligne",
+      "de": "%s ist online"
+    },
+    {
+      "en": "%s is unreachable",
+      "pt": "%s está inacessível",
+      "es": "%s no está disponible",
+      "fr": "%s est injoignable",
+      "de": "%s ist nicht erreichbar"
+    },
+    {
+      "en": "Cite the source:",
+      "pt": "Cite a fonte:",
+      "es": "Cite la fuente:",
+      "fr": "Citez la source :",
+      "de": "Quelle zitieren:"
+    },
+    {
+      "en": "%s could not be reached.",
+      "pt": "Não foi possível acessar %s.",
+      "es": "No se pudo acceder a %s.",
+      "fr": "%s n'a pas pu être joint.",
+      "de": "%s konnte nicht erreicht werden."
+    },
+    {
+      "en": "These names are not in %s, or not inside the clade set under “Restrict names to clade”. Check the spelling or try another taxonomic source.",
+      "pt": "Estes nomes não estão em %s, ou não estão dentro do clado definido em “Restringir nomes ao clado”. Verifique a grafia ou tente outra fonte taxonômica.",
+      "es": "Estos nombres no están en %s, o no están dentro del clado indicado en “Restringir nombres al clado”. Revise la ortografía o pruebe otra fuente taxonómica.",
+      "fr": "Ces noms ne figurent pas dans %s, ou pas dans le clade indiqué sous « Restreindre les noms au clade ». Vérifiez l'orthographe ou essayez une autre source taxonomique.",
+      "de": "Diese Namen sind nicht in %s oder nicht in der unter „Namen auf Klade beschränken“ angegebenen Klade. Prüfen Sie die Schreibweise oder versuchen Sie eine andere taxonomische Quelle."
+    },
+    {
+      "en": "%s could not be reached, so these names were not checked. Please try again later.",
+      "pt": "Não foi possível acessar %s, então estes nomes não foram verificados. Tente novamente mais tarde.",
+      "es": "No se pudo acceder a %s, así que estos nombres no se comprobaron. Inténtelo de nuevo más tarde.",
+      "fr": "%s n'a pas pu être joint ; ces noms n'ont donc pas été vérifiés. Veuillez réessayer plus tard.",
+      "de": "%s konnte nicht erreicht werden, daher wurden diese Namen nicht geprüft. Bitte versuchen Sie es später erneut."
+    },
+    {
+      "en": "Source:",
+      "pt": "Fonte:",
+      "es": "Fuente:",
+      "fr": "Source :",
+      "de": "Quelle:"
+    },
+    {
+      "en": "“%s” matches %d entries in %s; using %s (ID %s).",
+      "pt": "“%s” corresponde a %d entradas em %s; usando %s (ID %s).",
+      "es": "“%s” coincide con %d entradas en %s; se usa %s (ID %s).",
+      "fr": "« %s » correspond à %d entrées dans %s ; utilisation de %s (ID %s).",
+      "de": "„%s“ entspricht %d Einträgen in %s; verwendet wird %s (ID %s)."
+    },
+    {
+      "en": "One or more taxa have relatively few hierarchy nodes in %s. Their distances may therefore be coarser and should be interpreted with attention to source resolution.",
+      "pt": "Um ou mais táxons têm relativamente poucos nós hierárquicos em %s. Suas distâncias podem, portanto, ser mais grosseiras e devem ser interpretadas considerando a resolução da fonte.",
+      "es": "Uno o más taxones tienen relativamente pocos nodos jerárquicos en %s. Por tanto, sus distancias pueden ser más gruesas y deben interpretarse teniendo en cuenta la resolución de la fuente.",
+      "fr": "Un ou plusieurs taxons ont relativement peu de nœuds hiérarchiques dans %s. Leurs distances peuvent donc être plus grossières et doivent être interprétées en tenant compte de la résolution de la source.",
+      "de": "Ein oder mehrere Taxa haben in %s relativ wenige Hierarchieknoten. Ihre Distanzen können daher gröber sein und sollten unter Berücksichtigung der Auflösung der Quelle interpretiert werden."
+    },
+    {
+      "en": "The table needs at least two samples and two taxa.",
+      "pt": "A tabela precisa de pelo menos duas amostras e dois táxons.",
+      "es": "La tabla necesita al menos dos muestras y dos taxones.",
+      "fr": "Le tableau doit contenir au moins deux échantillons et deux taxons.",
+      "de": "Die Tabelle braucht mindestens zwei Proben und zwei Taxa."
+    },
+    {
+      "en": "Using the example table:",
+      "pt": "Usando a tabela de exemplo:",
+      "es": "Usando la tabla de ejemplo:",
+      "fr": "Tableau d'exemple utilisé :",
+      "de": "Beispieltabelle wird verwendet:"
+    },
+    {
+      "en": "%d samples × %d taxa (it replaces the pasted table).",
+      "pt": "%d amostras × %d táxons (substitui a tabela colada).",
+      "es": "%d muestras × %d taxones (sustituye a la tabla pegada).",
+      "fr": "%d échantillons × %d taxons (remplace le tableau collé).",
+      "de": "%d Proben × %d Taxa (ersetzt die eingefügte Tabelle)."
+    },
+    {
+      "en": "Use the precomputed reference distances (taxobase: The Taxonomicon, reciprocal metric; works offline)",
+      "pt": "Usar as distâncias de referência pré-calculadas (taxobase: The Taxonomicon, métrica recíproca; funciona off-line)",
+      "es": "Usar las distancias de referencia precalculadas (taxobase: The Taxonomicon, métrica recíproca; funciona sin conexión)",
+      "fr": "Utiliser les distances de référence précalculées (taxobase : The Taxonomicon, métrique réciproque ; fonctionne hors ligne)",
+      "de": "Vorberechnete Referenzdistanzen verwenden (taxobase: The Taxonomicon, reziproke Metrik; funktioniert offline)"
+    },
+    {
+      "en": "Upload, paste or load a community table first.",
+      "pt": "Primeiro envie, cole ou carregue uma tabela de comunidades.",
+      "es": "Primero suba, pegue o cargue una tabla de comunidades.",
+      "fr": "Téléversez, collez ou chargez d'abord un tableau de communautés.",
+      "de": "Laden Sie zuerst eine Gemeinschaftstabelle hoch, fügen Sie sie ein oder laden Sie das Beispiel."
+    },
+    {
+      "en": "Could not read the table: %s",
+      "pt": "Não foi possível ler a tabela: %s",
+      "es": "No se pudo leer la tabla: %s",
+      "fr": "Impossible de lire le tableau : %s",
+      "de": "Die Tabelle konnte nicht gelesen werden: %s"
+    },
+    {
+      "en": "At least two samples with two resolved taxa are required.",
+      "pt": "São necessárias pelo menos duas amostras com dois táxons resolvidos.",
+      "es": "Se necesitan al menos dos muestras con dos taxones resueltos.",
+      "fr": "Il faut au moins deux échantillons avec deux taxons résolus.",
+      "de": "Mindestens zwei Proben mit zwei aufgelösten Taxa sind erforderlich."
+    },
+    {
+      "en": "Compare samples with the taxonomic dissimilarities Γ+ and Θ+ (Clarke, Somerfield & Chapman 2006), which credit closely related taxa as near matches, and test whether the taxa of each sample are more closely related than expected (NRI and NTI of Webb et al. 2002). Click Example to try it.",
+      "pt": "Compare amostras com as dissimilaridades taxonômicas Γ+ e Θ+ (Clarke, Somerfield & Chapman 2006), que consideram táxons proximamente aparentados como quase coincidências, e teste se os táxons de cada amostra são mais aparentados do que o esperado (NRI e NTI de Webb et al. 2002). Clique em Exemplo para experimentar.",
+      "es": "Compare muestras con las disimilitudes taxonómicas Γ+ y Θ+ (Clarke, Somerfield & Chapman 2006), que cuentan los taxones estrechamente emparentados como casi coincidencias, y pruebe si los taxones de cada muestra están más emparentados de lo esperado (NRI y NTI de Webb et al. 2002). Haga clic en Ejemplo para probarlo.",
+      "fr": "Comparez des échantillons avec les dissimilarités taxonomiques Γ+ et Θ+ (Clarke, Somerfield & Chapman 2006), qui comptent les taxons proches parents comme des quasi-correspondances, et testez si les taxons de chaque échantillon sont plus apparentés que prévu (NRI et NTI de Webb et al. 2002). Cliquez sur Exemple pour essayer.",
+      "de": "Vergleichen Sie Proben mit den taxonomischen Unähnlichkeiten Γ+ und Θ+ (Clarke, Somerfield & Chapman 2006), die nah verwandte Taxa als Beinahe-Übereinstimmungen werten, und testen Sie, ob die Taxa jeder Probe enger verwandt sind als erwartet (NRI und NTI nach Webb et al. 2002). Klicken Sie auf Beispiel, um es auszuprobieren."
+    },
+    {
+      "en": "Distances: precomputed reference matrix of the taxobase data set (The Taxonomicon, reciprocal metric); no request is needed.",
+      "pt": "Distâncias: matriz de referência pré-calculada do conjunto de dados taxobase (The Taxonomicon, métrica recíproca); nenhuma requisição é necessária.",
+      "es": "Distancias: matriz de referencia precalculada del conjunto de datos taxobase (The Taxonomicon, métrica recíproca); no se necesita ninguna consulta.",
+      "fr": "Distances : matrice de référence précalculée du jeu de données taxobase (The Taxonomicon, métrique réciproque) ; aucune requête n'est nécessaire.",
+      "de": "Distanzen: vorberechnete Referenzmatrix des Datensatzes taxobase (The Taxonomicon, reziproke Metrik); keine Anfrage nötig."
+    },
+    {
+      "en": "Samples without any resolved taxon were left out: %s.",
+      "pt": "Amostras sem nenhum táxon resolvido foram excluídas: %s.",
+      "es": "Se excluyeron las muestras sin ningún taxón resuelto: %s.",
+      "fr": "Les échantillons sans aucun taxon résolu ont été exclus : %s.",
+      "de": "Proben ohne aufgelöstes Taxon wurden ausgelassen: %s."
+    },
+    {
+      "en": "Taxonomic dissimilarity between samples",
+      "pt": "Dissimilaridade taxonômica entre amostras",
+      "es": "Disimilitud taxonómica entre muestras",
+      "fr": "Dissimilarité taxonomique entre échantillons",
+      "de": "Taxonomische Unähnlichkeit zwischen Proben"
+    },
+    {
+      "en": "Γ+ is the mean distance from every taxon to its nearest relative in the other sample; Θ+ averages this distance within each sample. Samples without any taxon in common are still similar when their taxa are closely related. NA: a sample pair with infinite distances (no common ancestor).",
+      "pt": "Γ+ é a distância média de cada táxon ao seu parente mais próximo na outra amostra; Θ+ calcula essa média dentro de cada amostra. Amostras sem nenhum táxon em comum ainda são semelhantes quando seus táxons são proximamente aparentados. NA: par de amostras com distâncias infinitas (sem ancestral comum).",
+      "es": "Γ+ es la distancia media de cada taxón a su pariente más cercano en la otra muestra; Θ+ promedia esta distancia dentro de cada muestra. Las muestras sin ningún taxón en común siguen siendo similares cuando sus taxones están estrechamente emparentados. NA: par de muestras con distancias infinitas (sin ancestro común).",
+      "fr": "Γ+ est la distance moyenne de chaque taxon à son plus proche parent dans l'autre échantillon ; Θ+ fait cette moyenne au sein de chaque échantillon. Des échantillons sans taxon commun restent semblables lorsque leurs taxons sont proches parents. NA : paire d'échantillons aux distances infinies (pas d'ancêtre commun).",
+      "de": "Γ+ ist die mittlere Distanz jedes Taxons zu seinem nächsten Verwandten in der anderen Probe; Θ+ mittelt diese Distanz innerhalb jeder Probe. Proben ohne gemeinsames Taxon sind dennoch ähnlich, wenn ihre Taxa nah verwandt sind. NA: Probenpaar mit unendlichen Distanzen (kein gemeinsamer Vorfahre)."
+    },
+    {
+      "en": "Dissimilarities (CSV)",
+      "pt": "Dissimilaridades (CSV)",
+      "es": "Disimilitudes (CSV)",
+      "fr": "Dissimilarités (CSV)",
+      "de": "Unähnlichkeiten (CSV)"
+    },
+    {
+      "en": "Standardized effect sizes",
+      "pt": "Tamanhos de efeito padronizados",
+      "es": "Tamaños del efecto estandarizados",
+      "fr": "Tailles d'effet standardisées",
+      "de": "Standardisierte Effektstärken"
+    },
+    {
+      "en": "Positive values: the taxa of the sample are more closely related than expected under the null model (clustering); negative values: overdispersion. %d random communities, null model “%s”, pool of %d taxa, seed %d.",
+      "pt": "Valores positivos: os táxons da amostra são mais aparentados do que o esperado sob o modelo nulo (agrupamento); valores negativos: sobredispersão. %d comunidades aleatórias, modelo nulo “%s”, pool de %d táxons, semente %d.",
+      "es": "Valores positivos: los taxones de la muestra están más emparentados de lo esperado bajo el modelo nulo (agrupamiento); valores negativos: sobredispersión. %d comunidades aleatorias, modelo nulo “%s”, pool de %d taxones, semilla %d.",
+      "fr": "Valeurs positives : les taxons de l'échantillon sont plus apparentés que prévu sous le modèle nul (agrégation) ; valeurs négatives : surdispersion. %d communautés aléatoires, modèle nul « %s », pool de %d taxons, graine %d.",
+      "de": "Positive Werte: Die Taxa der Probe sind enger verwandt als unter dem Nullmodell erwartet (Clustering); negative Werte: Überdispersion. %d Zufallsgemeinschaften, Nullmodell „%s“, Pool von %d Taxa, Seed %d."
+    },
+    {
+      "en": "Weighted by abundance.",
+      "pt": "Ponderado pela abundância.",
+      "es": "Ponderado por la abundancia.",
+      "fr": "Pondéré par l'abondance.",
+      "de": "Nach Abundanz gewichtet."
+    },
+    {
+      "en": "Effect sizes (CSV)",
+      "pt": "Tamanhos de efeito (CSV)",
+      "es": "Tamaños del efecto (CSV)",
+      "fr": "Tailles d'effet (CSV)",
+      "de": "Effektstärken (CSV)"
+    },
+    {
+      "en": "Observed",
+      "pt": "Observado",
+      "es": "Observado",
+      "fr": "Observé",
+      "de": "Beobachtet"
+    },
+    {
+      "en": "Null mean",
+      "pt": "Média nula",
+      "es": "Media nula",
+      "fr": "Moyenne nulle",
+      "de": "Nullmittel"
+    },
+    {
+      "en": "Null SD",
+      "pt": "DP nulo",
+      "es": "DE nula",
+      "fr": "ÉT nul",
+      "de": "Null-SD"
+    },
+    {
+      "en": "p (lower)",
+      "pt": "p (menor)",
+      "es": "p (menor)",
+      "fr": "p (inférieur)",
+      "de": "p (niedriger)"
+    },
+    {
+      "en": "p (higher)",
+      "pt": "p (maior)",
+      "es": "p (mayor)",
+      "fr": "p (supérieur)",
+      "de": "p (höher)"
+    },
+    {
+      "en": "Identifiers are specific to one source; enter names instead of: %s",
+      "pt": "Identificadores são próprios de uma fonte; digite nomes em vez de: %s",
+      "es": "Los identificadores son propios de una fuente; escriba nombres en lugar de: %s",
+      "fr": "Les identifiants sont propres à une source ; saisissez des noms au lieu de : %s",
+      "de": "Kennungen gehören zu einer Quelle; geben Sie Namen statt dieser ein: %s"
+    },
+    {
+      "en": "Enter at least three taxa.",
+      "pt": "Digite pelo menos três táxons.",
+      "es": "Escriba al menos tres taxones.",
+      "fr": "Saisissez au moins trois taxons.",
+      "de": "Geben Sie mindestens drei Taxa ein."
+    },
+    {
+      "en": "Choose at least two sources.",
+      "pt": "Escolha pelo menos duas fontes.",
+      "es": "Elija al menos dos fuentes.",
+      "fr": "Choisissez au moins deux sources.",
+      "de": "Wählen Sie mindestens zwei Quellen."
+    },
+    {
+      "en": "Checking the sources",
+      "pt": "Verificando as fontes",
+      "es": "Comprobando las fuentes",
+      "fr": "Vérification des sources",
+      "de": "Prüfe die Quellen"
+    },
+    {
+      "en": "Resolving %d names in %d sources",
+      "pt": "Resolvendo %d nomes em %d fontes",
+      "es": "Resolviendo %d nombres en %d fuentes",
+      "fr": "Résolution de %d noms dans %d sources",
+      "de": "Löse %d Namen in %d Quellen auf"
+    },
+    {
+      "en": "Comparing sources…",
+      "pt": "Comparando fontes…",
+      "es": "Comparando fuentes…",
+      "fr": "Comparaison des sources…",
+      "de": "Vergleiche Quellen…"
+    },
+    {
+      "en": "A taxonomic distance is a property of the classification it is computed from. This tab resolves the same names in two or three sources and shows how deep each lineage is in each one and how well their distance matrices agree (Spearman correlation and Mantel permutation test). Click Example to try it.",
+      "pt": "Uma distância taxonômica é uma propriedade da classificação da qual é calculada. Esta aba resolve os mesmos nomes em duas ou três fontes e mostra a profundidade de cada linhagem em cada uma e o quanto suas matrizes de distância concordam (correlação de Spearman e teste de permutação de Mantel). Clique em Exemplo para experimentar.",
+      "es": "Una distancia taxonómica es una propiedad de la clasificación con la que se calcula. Esta pestaña resuelve los mismos nombres en dos o tres fuentes y muestra la profundidad de cada linaje en cada una y cuánto concuerdan sus matrices de distancias (correlación de Spearman y prueba de permutación de Mantel). Haga clic en Ejemplo para probarlo.",
+      "fr": "Une distance taxonomique est une propriété de la classification à partir de laquelle elle est calculée. Cet onglet résout les mêmes noms dans deux ou trois sources et montre la profondeur de chaque lignée dans chacune et l'accord entre leurs matrices de distances (corrélation de Spearman et test de permutation de Mantel). Cliquez sur Exemple pour essayer.",
+      "de": "Eine taxonomische Distanz ist eine Eigenschaft der Klassifikation, aus der sie berechnet wird. Dieser Reiter löst dieselben Namen in zwei oder drei Quellen auf und zeigt, wie tief jede Abstammungslinie in jeder Quelle ist und wie gut ihre Distanzmatrizen übereinstimmen (Spearman-Korrelation und Mantel-Permutationstest). Klicken Sie auf Beispiel, um es auszuprobieren."
+    },
+    {
+      "en": "The comparison needs every selected source. Please try again later, or leave that source out.",
+      "pt": "A comparação precisa de todas as fontes selecionadas. Tente novamente mais tarde ou deixe essa fonte de fora.",
+      "es": "La comparación necesita todas las fuentes seleccionadas. Inténtelo de nuevo más tarde o deje fuera esa fuente.",
+      "fr": "La comparaison a besoin de toutes les sources sélectionnées. Réessayez plus tard ou excluez cette source.",
+      "de": "Der Vergleich benötigt alle ausgewählten Quellen. Bitte versuchen Sie es später erneut oder lassen Sie diese Quelle weg."
+    },
+    {
+      "en": "Sources compared",
+      "pt": "Fontes comparadas",
+      "es": "Fuentes comparadas",
+      "fr": "Sources comparées",
+      "de": "Verglichene Quellen"
+    },
+    {
+      "en": "Taxa resolved in every source: %d of %d",
+      "pt": "Táxons resolvidos em todas as fontes: %d de %d",
+      "es": "Taxones resueltos en todas las fuentes: %d de %d",
+      "fr": "Taxons résolus dans toutes les sources : %d sur %d",
+      "de": "In allen Quellen aufgelöste Taxa: %d von %d"
+    },
+    {
+      "en": "Fewer than three taxa were resolved in every source, so the distance matrices cannot be compared.",
+      "pt": "Menos de três táxons foram resolvidos em todas as fontes, então as matrizes de distância não podem ser comparadas.",
+      "es": "Se resolvieron menos de tres taxones en todas las fuentes, así que las matrices de distancias no pueden compararse.",
+      "fr": "Moins de trois taxons ont été résolus dans toutes les sources ; les matrices de distances ne peuvent donc pas être comparées.",
+      "de": "Weniger als drei Taxa wurden in allen Quellen aufgelöst, daher können die Distanzmatrizen nicht verglichen werden."
+    },
+    {
+      "en": "Agreement between sources",
+      "pt": "Concordância entre fontes",
+      "es": "Concordancia entre fuentes",
+      "fr": "Accord entre les sources",
+      "de": "Übereinstimmung zwischen Quellen"
+    },
+    {
+      "en": "Spearman correlation between the distances of the taxa resolved in every source; the Mantel p-value is the proportion of %d permutations (seed %d) whose correlation is at least the observed one.",
+      "pt": "Correlação de Spearman entre as distâncias dos táxons resolvidos em todas as fontes; o valor-p de Mantel é a proporção das %d permutações (semente %d) cuja correlação é pelo menos a observada.",
+      "es": "Correlación de Spearman entre las distancias de los taxones resueltos en todas las fuentes; el valor p de Mantel es la proporción de las %d permutaciones (semilla %d) cuya correlación es al menos la observada.",
+      "fr": "Corrélation de Spearman entre les distances des taxons résolus dans toutes les sources ; la valeur p de Mantel est la proportion des %d permutations (graine %d) dont la corrélation est au moins égale à celle observée.",
+      "de": "Spearman-Korrelation zwischen den Distanzen der in allen Quellen aufgelösten Taxa; der Mantel-p-Wert ist der Anteil der %d Permutationen (Seed %d), deren Korrelation mindestens der beobachteten entspricht."
+    },
+    {
+      "en": "Spearman correlation between the distances of the taxa resolved in every source; the Mantel test was not run.",
+      "pt": "Correlação de Spearman entre as distâncias dos táxons resolvidos em todas as fontes; o teste de Mantel não foi executado.",
+      "es": "Correlación de Spearman entre las distancias de los taxones resueltos en todas las fuentes; no se realizó la prueba de Mantel.",
+      "fr": "Corrélation de Spearman entre les distances des taxons résolus dans toutes les sources ; le test de Mantel n'a pas été effectué.",
+      "de": "Spearman-Korrelation zwischen den Distanzen der in allen Quellen aufgelösten Taxa; der Mantel-Test wurde nicht durchgeführt."
+    },
+    {
+      "en": "Agreement (CSV)",
+      "pt": "Concordância (CSV)",
+      "es": "Concordancia (CSV)",
+      "fr": "Accord (CSV)",
+      "de": "Übereinstimmung (CSV)"
+    },
+    {
+      "en": "Lineage depth in each source",
+      "pt": "Profundidade da linhagem em cada fonte",
+      "es": "Profundidad del linaje en cada fuente",
+      "fr": "Profondeur de la lignée dans chaque source",
+      "de": "Tiefe der Abstammungslinie in jeder Quelle"
+    },
+    {
+      "en": "Depths are not comparable across sources in absolute terms, since each classification resolves different parts of the tree of life to different degrees; the correlations of distances are.",
+      "pt": "As profundidades não são comparáveis entre fontes em termos absolutos, pois cada classificação resolve partes diferentes da árvore da vida em graus diferentes; as correlações das distâncias são.",
+      "es": "Las profundidades no son comparables entre fuentes en términos absolutos, porque cada clasificación resuelve partes distintas del árbol de la vida en distinto grado; las correlaciones de las distancias sí lo son.",
+      "fr": "Les profondeurs ne sont pas comparables entre sources en valeur absolue, car chaque classification résout différemment les diverses parties de l'arbre du vivant ; les corrélations des distances le sont.",
+      "de": "Tiefen sind zwischen Quellen absolut nicht vergleichbar, da jede Klassifikation verschiedene Teile des Lebensbaums unterschiedlich fein auflöst; die Korrelationen der Distanzen sind es."
+    },
+    {
+      "en": "Depths (CSV)",
+      "pt": "Profundidades (CSV)",
+      "es": "Profundidades (CSV)",
+      "fr": "Profondeurs (CSV)",
+      "de": "Tiefen (CSV)"
+    },
+    {
+      "en": "Source A",
+      "pt": "Fonte A",
+      "es": "Fuente A",
+      "fr": "Source A",
+      "de": "Quelle A"
+    },
+    {
+      "en": "Source B",
+      "pt": "Fonte B",
+      "es": "Fuente B",
+      "fr": "Source B",
+      "de": "Quelle B"
+    },
+    {
+      "en": "Mantel p",
+      "pt": "p de Mantel",
+      "es": "p de Mantel",
+      "fr": "p de Mantel",
+      "de": "Mantel-p"
+    },
+    {
+      "en": "Found in %s",
+      "pt": "Encontrados em %s",
+      "es": "Encontrados en %s",
+      "fr": "Trouvés dans %s",
+      "de": "Gefunden in %s"
+    },
+    {
+      "en": "Distances verified against the stored lineages; no request was sent to any taxonomic source.",
+      "pt": "Distâncias verificadas com as linhagens armazenadas; nenhuma requisição foi enviada a qualquer fonte taxonômica.",
+      "es": "Distancias verificadas con los linajes almacenados; no se envió ninguna consulta a ninguna fuente taxonómica.",
+      "fr": "Distances vérifiées à partir des lignées stockées ; aucune requête n'a été envoyée à une source taxonomique.",
+      "de": "Distanzen anhand der gespeicherten Abstammungslinien geprüft; keine Anfrage wurde an eine taxonomische Quelle gesendet."
+    },
+    {
+      "en": "The independent swap is limited to %d random communities in the web app.",
+      "pt": "As trocas independentes estão limitadas a %d comunidades aleatórias no aplicativo web.",
+      "es": "El intercambio independiente está limitado a %d comunidades aleatorias en la aplicación web.",
+      "fr": "Les échanges indépendants sont limités à %d communautés aléatoires dans l'application web.",
+      "de": "Der unabhängige Tausch ist in der Web-App auf %d Zufallsgemeinschaften begrenzt."
+    },
+    {
+      "en": "Each random community results from %d swaps.",
+      "pt": "Cada comunidade aleatória resulta de %d trocas.",
+      "es": "Cada comunidad aleatoria resulta de %d intercambios.",
+      "fr": "Chaque communauté aléatoire résulte de %d échanges.",
+      "de": "Jede Zufallsgemeinschaft entsteht aus %d Tauschschritten."
+    },
+    {
+      "en": "Taxonomic Distance & Hierarchy Explorer — powered by %s",
+      "pt": "Explorador de Distância Taxonômica e Hierarquias — provido por %s",
+      "es": "Explorador de Distancia Taxonómica y Jerarquías — impulsado por %s",
+      "fr": "Explorateur de Distance Taxonomique et de Hiérarchies — propulsé par %s",
+      "de": "Taxonomische Distanz & Hierarchie-Explorer — unterstützt von %s"
     }
   ]
 }

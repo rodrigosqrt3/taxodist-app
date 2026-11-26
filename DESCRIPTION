@@ -1,15 +1,21 @@
 Package: taxodist_app
 Type: Shiny
 Title: Taxodist Explorer
-Version: 0.9.0
+Version: 1.1.0
 Authors@R: person("Rodrigo Fonseca", "Villa",
     email = "rodrigo03.villa@gmail.com",
     role = c("aut", "cre"),
     comment = c(ORCID = "0009-0005-2938-2270"))
 Description: Multilingual Shiny interface for taxonomic distance calculation,
     distance matrices with classification trees, between-group distances,
-    lineage inspection, database searching, coverage assessment, and clade
-    filtering using the taxodist package and The Taxonomicon.
+    lineage inspection with ranks, database searching, coverage assessment,
+    clade filtering, taxonomic distinctness (Clarke and Warwick) with a
+    funnel-plot test, taxonomic dissimilarity between samples (Gamma+ and
+    Theta+) and standardized effect sizes (NRI and NTI), comparison of
+    taxonomic sources, auditable name resolution, and reproducible analysis
+    bundles, with four distance metrics, using the taxodist package and
+    lineages from The Taxonomicon, the Open Tree Taxonomy, or the NCBI
+    Taxonomy.
 License: GPL (>= 3)
 Encoding: UTF-8
 Depends:
@@ -17,9 +23,11 @@ Depends:
 Imports:
     shiny,
     bslib,
-    taxodist (>= 0.9.0),
+    taxodist (>= 1.1.0),
     ggplot2,
     ggrepel,
     DT,
     shiny.i18n,
-    ape
+    ape,
+    jsonlite,
+    httr
