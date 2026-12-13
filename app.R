@@ -143,15 +143,36 @@ if (isTRUE(getOption("taxodist_app.offline"))) {
 }
 
 # One light request: is the source answering?
+# A light request per source (a small record of a well-known taxon).
+SOURCE_PINGS <- c(
+  ncbi = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?db=taxonomy&retmode=json",
+  gbif = "https://api.gbif.org/v1/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+  col = "https://api.checklistbank.org/dataset/3LR",
+  worms = "https://www.marinespecies.org/rest/AphiaRecordByAphiaID/2",
+  itis = "https://services.itis.gov/?wt=json&rows=1&fl=tsn&q=tsn:180092",
+  inat = "https://api.inaturalist.org/v1/taxa/43584?only_id=true",
+  pbdb = "https://paleobiodb.org/data1.2/taxa/single.json?id=txn:38613",
+  gtdb = "https://gtdb-api.ecogenomic.org/taxonomy/partial/g__Escherichia",
+  irmng = "https://www.irmng.org/rest/AphiaRecordByIRMNG_ID/1206683",
+  bold = "https://v4.boldsystems.org/index.php/API_Tax/TaxonSearch?taxName=Homo&fuzzy=false",
+  wikidata = "https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q35255&format=json&props=labels"
+)
+
+# Status 200 of a request answered within three seconds.
+ping_ok <- function(url, body = NULL) {
+  handle <- curl::new_handle(timeout = 3, followlocation = TRUE)
+  if (!is.null(body)) {
+    curl::handle_setopt(handle, customrequest = "POST", postfields = body)
+    curl::handle_setheaders(handle, "Content-Type" = "application/json")
+  }
+  identical(as.integer(curl::curl_fetch_memory(url, handle = handle)$status_code), 200L)
+}
+
 check_source <- function(source) {
-  ok_status <- function(res) !is.null(res) && identical(as.integer(httr::status_code(res)), 200L)
   switch(source,
     taxonomicon = isTRUE(taxonomicon_available(timeout = 3)),
-    ott = ok_status(httr::POST("https://api.opentreeoflife.org/v3/taxonomy/about",
-                               body = "{}", httr::content_type_json(), httr::timeout(3))),
-    ncbi = ok_status(httr::GET("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/einfo.fcgi?db=taxonomy&retmode=json",
-                               httr::timeout(3))),
-    FALSE
+    ott = ping_ok("https://api.opentreeoflife.org/v3/taxonomy/about", body = "{}"),
+    if (source %in% names(SOURCE_PINGS)) ping_ok(SOURCE_PINGS[[source]]) else FALSE
   )
 }
 

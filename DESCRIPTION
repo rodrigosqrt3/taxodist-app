@@ -1,7 +1,7 @@
 Package: taxodist_app
 Type: Shiny
 Title: Taxodist Explorer
-Version: 1.1.0
+Version: 1.2.0
 Authors@R: person("Rodrigo Fonseca", "Villa",
     email = "rodrigo03.villa@gmail.com",
     role = c("aut", "cre"),
@@ -23,11 +23,11 @@ Depends:
 Imports:
     shiny,
     bslib,
-    taxodist (>= 1.1.0),
+    taxodist (>= 1.2.0),
     ggplot2,
     ggrepel,
     DT,
     shiny.i18n,
     ape,
     jsonlite,
-    httr
+    curl

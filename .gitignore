@@ -1,0 +1,8 @@
+# deploy config and generated caches
+rsconnect/
+lineage-cache.*
+resolution-cache.rds
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store

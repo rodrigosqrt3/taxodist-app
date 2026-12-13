@@ -7,14 +7,15 @@
 # example taxa so that they resolve without any network request.
 #
 # Every memo key starts with the taxonomic source, so records retrieved from
-# different classifications (The Taxonomicon, Open Tree Taxonomy, NCBI
-# Taxonomy) are never mixed.
+# different classifications (see taxodist::taxo_sources()) are never mixed.
 
 RESOLUTION_MEMO <- new.env(parent = emptyenv())
 MEMO_TTL_SECONDS <- 7 * 24 * 3600
 MEMO_MAX_ENTRIES <- 20000L
 
-SOURCE_IDS <- c("taxonomicon", "ott", "ncbi")
+# The sources of the installed taxodist, so the app follows the package.
+SOURCE_TABLE <- taxodist::taxo_sources()
+SOURCE_IDS <- SOURCE_TABLE$id
 DEFAULT_SOURCE <- "taxonomicon"
 
 normalize_name <- function(x) gsub("\\s+", " ", trimws(x))
@@ -25,20 +26,26 @@ valid_source <- function(source) {
 }
 
 # An identifier of `source`: a number for The Taxonomicon, a number with or
-# without the source prefix ("ott:770309", "ncbi:9606") for the others.
+# without the source prefix ("ott:770309", "ncbi:9606") for the others, except
+# the Catalogue of Life, whose identifiers are alphanumeric and always prefixed.
 is_source_id <- function(x, source = DEFAULT_SOURCE) {
   if (identical(source, "taxonomicon")) return(is_numeric_id(x))
+  if (identical(source, "col")) return(grepl("^col:[A-Za-z0-9]+$", x))
   grepl(paste0("^(", source, ":)?[0-9]+$"), x)
 }
 
 # Any identifier the app accepts as a candidate choice.
-is_any_source_id <- function(x) grepl("^((ott|ncbi):)?[0-9]+$", x)
+is_any_source_id <- function(x) {
+  Reduce(`|`, lapply(SOURCE_IDS[SOURCE_IDS != "taxonomicon"], function(s) is_source_id(x, s)),
+         is_numeric_id(x) & FALSE)
+}
 
 # The source an identifier belongs to, from its prefix (NULL for a bare
 # number, which can be a Taxonomicon ID or an unprefixed ID of another source).
 source_of_id <- function(id) {
   if (!is.character(id) || length(id) != 1L || is.na(id)) return(NULL)
-  if (startsWith(id, "ott:")) "ott" else if (startsWith(id, "ncbi:")) "ncbi" else NULL
+  prefixed <- SOURCE_TABLE$id_prefix != "" & startsWith(id, SOURCE_TABLE$id_prefix)
+  if (any(prefixed)) SOURCE_TABLE$id[prefixed][[1L]] else NULL
 }
 
 # Name and URL of every source (the Open Tree Taxonomy version is only known
@@ -173,14 +180,15 @@ make_resolution <- function(records, source = DEFAULT_SOURCE) {
   out
 }
 
-# The source identifier ("taxonomicon", "ott", "ncbi") of a resolution.
+# The source identifier (see taxodist::taxo_sources()) of a resolution.
 resolution_source <- function(res) {
   source <- attr(res, "source_id", exact = TRUE)
   if (valid_source(source)) return(source)
   name <- attr(res, "source", exact = TRUE)
   if (is.character(name) && length(name) == 1L && !is.na(name)) {
-    if (startsWith(name, "Open Tree")) return("ott")
-    if (startsWith(name, "NCBI")) return("ncbi")
+    # The recorded name may carry a version after the name of the source.
+    known <- startsWith(name, SOURCE_TABLE$name)
+    if (any(known)) return(SOURCE_TABLE$id[known][[1L]])
   }
   DEFAULT_SOURCE
 }
@@ -196,7 +204,7 @@ quietly <- function(expr) {
 
 # Resolve names or identifiers with the memo.
 #
-# `source` is the taxonomic source ("taxonomicon", "ott", or "ncbi").
+# `source` is the taxonomic source (an id of taxodist::taxo_sources()).
 # `overrides` maps an input name to the identifier chosen by the user among
 # its candidates; the record keeps the original candidate list (with the
 # chosen ID first), so the result remains a valid, auditable resolution.

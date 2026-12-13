@@ -6,7 +6,7 @@
 [![License: GPL-3](https://img.shields.io/badge/license-GPL--3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![R](https://img.shields.io/badge/built%20with-R-276DC3?logo=r&logoColor=white)](https://www.r-project.org/)
 
-A multilingual Shiny web application for computing taxonomic distances and exploring taxonomic hierarchies, powered by the [taxodist](https://cran.r-project.org/web/packages/taxodist/index.html) R package (version 1.1.0 or later) with lineages from [The Taxonomicon](https://taxonomicon.taxonomy.nl/), the [Open Tree Taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version), or the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy).
+A multilingual Shiny web application for computing taxonomic distances and exploring taxonomic hierarchies, powered by the [taxodist](https://cran.r-project.org/web/packages/taxodist/index.html) R package (version 1.2.0 or later) with lineages from [The Taxonomicon](https://taxonomicon.taxonomy.nl/), the [Open Tree Taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version), the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy), the GBIF Backbone, the Catalogue of Life, WoRMS, ITIS, iNaturalist, the Paleobiology Database, and several other taxonomic sources. The app offers the sources of the installed taxodist (`taxodist::taxo_sources()`).
 
 Available in English, Portuguese, Spanish, French, and German.
 
@@ -151,8 +151,8 @@ matrix, not independently inferred phylogenies.
 
 | Package | Role |
 |---------|------|
-| [`taxodist`](https://cran.r-project.org/web/packages/taxodist/index.html) (>= 1.1.0) | Taxonomic distances, lineages from The Taxonomicon, the Open Tree Taxonomy and the NCBI Taxonomy, source comparison, and community analyses |
-| [`httr`](https://cran.r-project.org/package=httr) | Availability checks of the taxonomic sources |
+| [`taxodist`](https://cran.r-project.org/web/packages/taxodist/index.html) (>= 1.2.0) | Taxonomic distances, lineages from The Taxonomicon, the Open Tree Taxonomy and the NCBI Taxonomy, source comparison, and community analyses |
+| [`curl`](https://cran.r-project.org/package=curl) | Availability checks of the taxonomic sources |
 |[`shiny`](https://shiny.posit.co/) | Web application framework |
 | [`shiny.i18n`](https://cran.r-project.org/package=shiny.i18n) | Internationalization / Multilingual support |
 | [`bslib`](https://rstudio.github.io/bslib/) | Bootstrap 5 theming |
@@ -168,10 +168,10 @@ The app ships with caches for the example taxa (their lineages with ranks,
 and their name resolutions in each of the three sources) so that the examples
 work instantly, even when a server is down. Before every deployment, rebuild
 them with the same `taxodist` version that will be installed on the server
-(1.1.0 or later):
+(1.2.0 or later):
 
 ```r
-setwd("taxodist_app")
+setwd("taxodist-app")
 source("build_cache.R")   # writes lineage-cache.rds, resolution-cache.rds and lineage-cache.dcf
 rsconnect::deployApp()
 ```
