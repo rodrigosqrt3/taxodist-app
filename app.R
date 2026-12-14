@@ -447,6 +447,7 @@ app_theme <- bs_theme(
       --muted:    #6d5948;
       --accent:   #69431f;
       --accent-2: #8b5e3c;
+      --ok:       #6b7c3a;
       --rule:     #d9c9b0;
       --surface:  #f3ede0;
       --code-bg:  #ede5d0;
@@ -496,6 +497,7 @@ app_theme <- bs_theme(
       --muted:    #b9ac9d;
       --accent:   #e5c19d;
       --accent-2: #c2946d;
+      --ok:       #a3b86e;
       --rule:     #453d35;
       --surface:  #26211c;
       --code-bg:  #2d2620;
@@ -546,7 +548,7 @@ app_theme <- bs_theme(
     }
     h1, h2, h3, h4, h5, h6 {
       color: var(--ink);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.012em;
     }
     a { color: var(--accent); text-underline-offset: 0.16em; }
@@ -567,40 +569,27 @@ app_theme <- bs_theme(
       gap: 0.55rem;
       color: #faf6ee !important;
       font-weight: 700;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       letter-spacing: -0.02em;
       padding: 0;
       margin-right: 1.5rem;
     }
-    .brand-logo { height: 40px; width: auto; display: block; }
+    .brand-logo { height: 34px; width: auto; display: block; }
     .brand-logo.logo-dark { display: none; }
     html[data-bs-theme='dark'] .brand-logo.logo-light { display: none; }
     html[data-bs-theme='dark'] .brand-logo.logo-dark { display: block; }
-    .badge-pkg {
-      display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: #f3e6d6;
-      background: rgba(250,246,238,0.12);
-      border: 1px solid rgba(250,246,238,0.28);
-      border-radius: 999px;
-      padding: 0.08rem 0.5rem;
-    }
+    /* Link colours and the active underline match the website's navbar. */
     .navbar .nav-link {
-      color: rgba(250,246,238,0.88) !important;
+      color: #faf6ee !important;
       font-size: 0.95rem;
       padding-left: 0.8rem !important;
       padding-right: 0.8rem !important;
-      border-radius: 0.4rem;
     }
     .navbar .nav-link:hover,
-    .navbar .nav-link:focus { color: #ffffff !important; background: rgba(250,246,238,0.08); }
+    .navbar .nav-link:focus { color: #e5d6c5 !important; }
     .navbar .nav-link.active,
     .navbar .nav-item.show > .nav-link {
       color: #ffffff !important;
-      background: rgba(250,246,238,0.12);
       box-shadow: inset 0 -2px 0 #e5c19d;
     }
     .navbar .navbar-toggler { border-color: rgba(250,246,238,0.35); }
@@ -624,7 +613,7 @@ app_theme <- bs_theme(
     .navbar .dropdown-item:active {
       background: var(--surface);
       color: var(--accent);
-      font-weight: 700;
+      font-weight: 600;
       box-shadow: inset 3px 0 0 var(--accent-2);
     }
     .navbar-tools {
@@ -647,7 +636,7 @@ app_theme <- bs_theme(
       background-color: rgba(250,246,238,0.08);
       background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23faf6ee' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e\");
       border: 1px solid rgba(250,246,238,0.3);
-      border-radius: 0.4rem;
+      border-radius: 0.35rem;
     }
     .navbar-tools select.lang-select option { color: #342416; background: #faf6ee; }
     .navbar-tools bslib-input-dark-mode {
@@ -669,10 +658,8 @@ app_theme <- bs_theme(
       border-bottom: 1px solid var(--rule);
     }
     .tab-heading .tab-group {
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
     }
     .tab-heading .tab-sep { color: var(--rule); }
     .tab-heading h2 { font-size: 1.35rem; margin: 0; }
@@ -737,35 +724,27 @@ app_theme <- bs_theme(
       color: var(--ink);
       background: var(--code-bg);
       border-left: 3px solid var(--branch);
-      border-radius: 3px;
+      border-radius: 0.2rem;
       padding: 0.4rem 0.7rem;
     }
     .metric-formula:empty { display: none; }
     .server-status {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.76rem;
-      padding: 0.3rem 0.75rem;
-      border: 1px solid var(--rule);
-      border-radius: 999px;
-      background: var(--bg);
+      gap: 0.4rem;
+      font-size: 0.8rem;
       color: var(--muted);
       white-space: nowrap;
     }
     .server-status .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--muted);
-      flex: 0 0 8px;
+      flex: 0 0 7px;
     }
-    .server-status.online .status-dot { background: #6b7c3a; }
-    .server-status.offline {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border-color: var(--danger-text);
-    }
+    .server-status.online .status-dot { background: var(--ok); }
+    .server-status.offline { color: var(--danger-text); }
     .server-status.offline .status-dot { background: var(--danger-text); }
 
     /* Notice with one-click alternatives when the selected source is down */
@@ -777,8 +756,8 @@ app_theme <- bs_theme(
       margin: 0.1rem 0 0.7rem;
       padding: 0.65rem 0.9rem;
       border: 1px solid var(--rule);
-      border-left: 4px solid var(--danger-text);
-      border-radius: 0.4rem;
+      border-left: 3px solid var(--danger-text);
+      border-radius: 0.35rem;
       background: var(--bg);
       color: var(--ink);
       font-size: 0.86rem;
@@ -811,7 +790,6 @@ app_theme <- bs_theme(
       border-radius: 0.5rem;
       background: var(--surface);
       color: var(--ink);
-      box-shadow: var(--shadow);
     }
     .tab-page .card .shiny-input-container:not(.shiny-input-container-inline) { width: 100%; }
     /* Run + example buttons share a row while they fit, else wrap. */
@@ -823,8 +801,8 @@ app_theme <- bs_theme(
       background: transparent;
       border-bottom: 1px solid var(--rule);
       font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-weight: 600;
+      color: var(--ink);
       padding: 0.7rem 1.1rem;
     }
 
@@ -832,7 +810,7 @@ app_theme <- bs_theme(
     .form-control, .form-select {
       background-color: var(--bg);
       border: 1px solid var(--rule);
-      border-radius: 0.4rem;
+      border-radius: 0.35rem;
       font-size: 0.92rem;
       color: var(--ink);
     }
@@ -845,7 +823,7 @@ app_theme <- bs_theme(
     }
     .form-label, .control-label {
       font-size: 0.86rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink);
       margin-bottom: 0.3rem;
     }
@@ -862,7 +840,7 @@ app_theme <- bs_theme(
     /* ── Buttons (as on the website) ── */
     .btn {
       border-radius: 0.5rem;
-      font-weight: 700;
+      font-weight: 600;
     }
     .btn-primary {
       --bs-btn-bg: var(--accent);
@@ -920,7 +898,7 @@ app_theme <- bs_theme(
     table.dataTable > thead > tr > th {
       background: var(--surface);
       color: var(--ink);
-      font-weight: 700;
+      font-weight: 600;
       border-bottom: 1px solid var(--rule) !important;
     }
     table.dataTable td, table.dataTable th { border-color: var(--rule) !important; }
@@ -949,41 +927,26 @@ app_theme <- bs_theme(
 
     /* ── Empty state of a results column ── */
     .empty-state {
-      display: flex;
-      gap: 0.85rem;
-      align-items: flex-start;
-      padding: 1rem 1.2rem;
-      border: 1px dashed var(--rule);
-      border-radius: 0.5rem;
+      padding: 0.2rem 0;
       color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-    .empty-state .empty-icon {
-      flex: 0 0 auto;
-      color: var(--accent-2);
-      font-size: 1.1rem;
-      line-height: 1.4;
+      max-width: 70ch;
     }
 
     /* ── Result box ── */
     .result-box {
       background: var(--bg);
       border: 1px solid var(--rule);
-      border-left: 4px solid var(--border);
-      border-radius: 0.4rem;
+      border-radius: 0.5rem;
       padding: 1.1rem 1.3rem;
     }
     .result-distance {
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       color: var(--border);
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1;
     }
     .result-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-size: 0.86rem;
       color: var(--muted);
     }
     .result-mrca {
@@ -1042,9 +1005,7 @@ app_theme <- bs_theme(
       font-family: 'DM Mono', monospace;
       font-style: normal;
       font-weight: 400;
-      font-size: 0.6rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 0.66rem;
       color: var(--muted);
       border: 1px solid var(--rule);
       border-radius: 2px;
@@ -1084,7 +1045,7 @@ app_theme <- bs_theme(
 
     .membership-result {
       border: 1px solid var(--rule);
-      border-radius: 3px;
+      border-radius: 0.35rem;
       padding: 0.6rem 1rem;
       margin-top: 0.8rem;
       font-size: 0.88rem;
@@ -1107,8 +1068,8 @@ app_theme <- bs_theme(
     .data-quality-notice {
       background: var(--notice-bg);
       border: 1px solid var(--rule);
-      border-left: 4px solid var(--branch);
-      border-radius: 3px;
+      border-left: 3px solid var(--branch);
+      border-radius: 0.35rem;
       padding: 0.7rem 1rem;
       margin-bottom: 0.8rem;
       font-size: 0.83rem;
@@ -1128,7 +1089,7 @@ app_theme <- bs_theme(
     /* ── Resolution audit ── */
     details.audit {
       border: 1px solid var(--rule);
-      border-radius: 4px;
+      border-radius: 0.5rem;
       background: var(--card-bg);
       margin-bottom: 1rem;
     }
@@ -1203,13 +1164,32 @@ app_theme <- bs_theme(
     }
     .bundle-meta dt {
       font-weight: 400;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.84rem;
       color: var(--muted);
       align-self: center;
     }
     .bundle-meta dd { margin: 0; }
+
+    /* ── Wikipedia pictures of the compared taxa ── */
+    .taxon-images { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0 0 1rem; }
+    .taxon-images:not(:has(figure[data-state='ok'])) { display: none; }
+    figure.taxon-image { margin: 0; width: 180px; display: none; }
+    figure.taxon-image[data-state='ok'] { display: block; }
+    figure.taxon-image img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      border-radius: 0.35rem;
+      display: block;
+    }
+    figure.taxon-image figcaption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    figure.taxon-image .taxon-image-name { font-style: italic; color: var(--ink); }
+    figure.taxon-image figcaption a { color: var(--muted); }
 
     /* ── Misc ── */
     .section-divider {
@@ -1246,14 +1226,6 @@ app_theme <- bs_theme(
     }
     .distance-marker.closest { background: var(--border); }
     .distance-marker.candidate { background: var(--branch); }
-    .method-note {
-      display: flex;
-      gap: 0.5rem;
-      align-items: baseline;
-      margin: 0.5rem 0 0;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
 
     /* ── Footer (links as on the website) ── */
     .app-footer.container-fluid {
@@ -1302,7 +1274,7 @@ app_theme <- bs_theme(
       font-size: 1rem;
     }
     :where(button, input, select, textarea, a, summary):focus-visible {
-      outline: 3px solid var(--tip);
+      outline: 3px solid var(--accent-2);
       outline-offset: 2px;
     }
     textarea { resize: vertical; }
@@ -1445,8 +1417,8 @@ app_head <- tags$head(
     name = "description",
     content = paste(
       "Compute taxonomic distances, distinctness, and community analyses",
-      "from The Taxonomicon, the Open Tree Taxonomy, or the NCBI Taxonomy",
-      "in the browser, with the taxodist R package."
+      "in the browser from thirteen taxonomic sources, with the taxodist",
+      "R package."
     )
   ),
   tags$meta(
@@ -1526,6 +1498,71 @@ app_top <- tagList(
         {a: $(this).attr('data-a'), b: $(this).attr('data-b')}, {priority: 'event'});
     });
 
+    /* Pictures of the compared taxa, from Wikipedia, fetched by the browser
+       (the app server sends no request). As in Phylosaur, the article only
+       counts when its Wikidata item carries this exact scientific name (P225),
+       so a homonym or an unrelated page never supplies the picture. */
+    var taxonImageCache = {};
+    function fetchJson(url) {
+      return fetch(url).then(function(r) { return r.ok ? r.json() : null; })
+                       .catch(function() { return null; });
+    }
+    function taxonImage(name) {
+      var key = name.toLowerCase();
+      if (taxonImageCache[key]) return taxonImageCache[key];
+      var q = new URLSearchParams({action: 'query', titles: name, redirects: '1',
+        prop: 'pageimages|pageprops', pithumbsize: '320', format: 'json', origin: '*'});
+      var request = fetchJson('https://en.wikipedia.org/w/api.php?' + q).then(function(data) {
+        var pages = Object.values((data && data.query && data.query.pages) || {}).filter(function(p) {
+          return p.thumbnail && p.pageprops && p.pageprops.wikibase_item &&
+                 !('disambiguation' in p.pageprops);
+        });
+        if (!pages.length) return null;
+        var ids = pages.map(function(p) { return p.pageprops.wikibase_item; });
+        var w = new URLSearchParams({action: 'wbgetentities', ids: ids.join('|'),
+          props: 'claims', format: 'json', origin: '*'});
+        return fetchJson('https://www.wikidata.org/w/api.php?' + w).then(function(wd) {
+          var names = function(p) {
+            var e = wd && wd.entities && wd.entities[p.pageprops.wikibase_item];
+            return ((e && e.claims && e.claims.P225) || []).filter(function(c) {
+              return c.rank !== 'deprecated' && c.mainsnak && c.mainsnak.snaktype === 'value';
+            }).map(function(c) { return String(c.mainsnak.datavalue.value).trim().toLowerCase(); });
+          };
+          /* A monotypic genus often shares its article with its only species. */
+          var ownBinomial = function(n) { var w = n.split(/\\s+/); return w.length === 2 && w[0] === key; };
+          var page = pages.find(function(p) { return names(p).indexOf(key) >= 0; }) ||
+                     pages.find(function(p) { return names(p).some(ownBinomial); });
+          return page ? {src: page.thumbnail.source, title: page.title,
+            url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title.replace(/ /g, '_'))} : null;
+        });
+      });
+      taxonImageCache[key] = request;
+      return request;
+    }
+    function fillTaxonImage(fig) {
+      fig.setAttribute('data-state', 'loading');
+      taxonImage(fig.getAttribute('data-taxon')).then(function(info) {
+        if (!info) { fig.setAttribute('data-state', 'none'); return; }
+        var a = document.createElement('a');
+        a.href = info.url; a.target = '_blank'; a.rel = 'noopener';
+        var img = document.createElement('img');
+        img.src = info.src; img.alt = info.title; img.loading = 'lazy';
+        img.onload = function() { fig.setAttribute('data-state', 'ok'); };
+        img.onerror = function() { fig.setAttribute('data-state', 'none'); };
+        a.appendChild(img);
+        var cap = document.createElement('figcaption');
+        var credit = document.createElement('a');
+        credit.href = info.url; credit.target = '_blank'; credit.rel = 'noopener';
+        credit.textContent = 'Wikipedia';
+        cap.appendChild(credit);
+        fig.insertBefore(a, fig.firstChild);
+        fig.appendChild(cap);
+      });
+    }
+    new MutationObserver(function() {
+      document.querySelectorAll('figure.taxon-image:not([data-state])').forEach(fillTaxonImage);
+    }).observe(document.body, {childList: true, subtree: true});
+
     Shiny.addCustomMessageHandler('copy_text', function(msg) {
       if (navigator.clipboard) { navigator.clipboard.writeText(msg.text); }
     });
@@ -1577,8 +1614,7 @@ app_brand <- tags$span(
   class = "app-brand d-inline-flex align-items-center gap-2",
   tags$img(src = "taxodist_sepia.png", class = "brand-logo logo-light", alt = "", width = "33", height = "38"),
   tags$img(src = "taxodist_dark.png", class = "brand-logo logo-dark", alt = "", width = "33", height = "38"),
-  "taxodist",
-  tags$span(class = "badge-pkg", paste0("v", APP_VERSION))
+  "taxodist"
 )
 
 # Language and light/dark mode, at the right of the navbar.
@@ -1595,22 +1631,18 @@ app_tools <- div(
 
 link_to <- function(href, ...) tags$a(href = href, target = "_blank", rel = "noopener", ...)
 
+# Same footer as the website: version at the left, plain links at the right.
 app_footer <- tags$footer(
   class = "app-footer container-fluid",
-  div(class = "method-note",
-      icon("circle-info"),
-      tags$span(i18n$t("Distances represent depth in a taxonomic classification, not evolutionary time or phylogenetic branch length."))),
-  div(class = "footer-row mt-2",
-      div(class = "footer-meta",
-          paste0("taxodist ", APP_VERSION), tags$span(class = "footer-sep", " · "),
-          textOutput("app_subtitle", inline = TRUE)),
+  div(class = "footer-row",
+      div(class = "footer-meta", paste0("taxodist ", APP_VERSION)),
       tags$ul(class = "footer-links",
-              tags$li(link_to("https://taxodist.github.io", icon("house"), " ", i18n$t("Website"))),
-              tags$li(link_to("https://github.com/rodrigosqrt3/taxodist", icon("github"), " ", i18n$t("Source code"))),
-              tags$li(link_to("https://taxodist.github.io/about.html#citation", icon("quote-left"), " ", i18n$t("Cite"))),
               tags$li(link_to("https://cran.r-project.org/package=taxodist", "R")),
               tags$li(link_to("https://pypi.org/project/taxodist/", "Python")),
-              tags$li(link_to("https://platform.juliahub.com/ui/Packages/General/Taxodist/", "Julia")))
+              tags$li(link_to("https://platform.juliahub.com/ui/Packages/General/Taxodist/", "Julia")),
+              tags$li(link_to("https://taxodist.github.io", i18n$t("Website"))),
+              tags$li(link_to("https://github.com/rodrigosqrt3/taxodist-app", i18n$t("Source code"))),
+              tags$li(link_to("https://taxodist.github.io/about.html#citation", i18n$t("Cite"))))
   )
 )
 
@@ -1628,7 +1660,7 @@ ui <- page_navbar(
 
   # Tab values ("pairwise", "matrix", ...) are used by share links and
   # nav_select(); keep them stable when moving tabs between menus.
-  nav_menu(i18n$t("Distances"), value = "menu_distances", icon = icon("ruler-combined"),
+  nav_menu(i18n$t("Distances"), value = "menu_distances",
 
     # ── Tab 1: Pairwise Distance ──────────────────────────────────────────────
     nav_panel(i18n$t("Pairwise Distance"), value = "pairwise",
@@ -1642,9 +1674,9 @@ ui <- page_navbar(
                                  textInput("pd_taxon_b", i18n$t("Taxon B"), placeholder = i18n_plain("e.g. Velociraptor")),
                                  div(class = "d-flex gap-2 mt-3",
                                      actionButton("pd_run", i18n$t("Compute Distance"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("ruler")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("pd_example", i18n$t("Shuffle"),
-                                                  class = "btn btn-outline-secondary", icon = icon("shuffle"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  div(class = "result-label mb-1", i18n$t("Try these:")),
@@ -1689,9 +1721,9 @@ ui <- page_navbar(
                                  ),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("dm_run", i18n$t("Build Matrix"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("table")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("dm_example", i18n$t("Shuffle"),
-                                                  class = "btn btn-outline-secondary", icon = icon("shuffle"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  taxa_upload_input("dm_upload"),
@@ -1720,13 +1752,13 @@ ui <- page_navbar(
                                                placeholder = "Velociraptor\nGallus\nQuercus"),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("bg_run", i18n$t("Compare Groups"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("table-cells")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("bg_example", i18n$t("Shuffle"),
-                                                  class = "btn btn-outline-secondary", icon = icon("shuffle"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  div(class = "text-muted fst-italic small",
-                                     i18n$t("Computes only the distances from every taxon in group 1 to every taxon in group 2, for example from community members to reference taxa."))
+                                     i18n$t("Distances from each taxon in group 1 to each taxon in group 2, for example from community members to reference taxa."))
                              )
                            )
                     ),
@@ -1752,9 +1784,9 @@ ui <- page_navbar(
                                  ),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("cr_run", i18n$t("Find Closest"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("crosshairs")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("cr_example", i18n$t("Shuffle"),
-                                                  class = "btn btn-outline-secondary", icon = icon("shuffle"))
+                                                  class = "btn btn-outline-secondary")
                                  )
                              )
                            )
@@ -1767,7 +1799,7 @@ ui <- page_navbar(
     )
   ),
 
-  nav_menu(i18n$t("Communities"), value = "menu_communities", icon = icon("people-group"),
+  nav_menu(i18n$t("Communities"), value = "menu_communities",
 
     # ── Tab 5: Taxonomic Distinctness ─────────────────────────────────────────
     nav_panel(i18n$t("Distinctness"), value = "distinct",
@@ -1794,9 +1826,9 @@ ui <- page_navbar(
                                  numericInput("td_seed", i18n$t("Random seed"), value = 1, min = 1, step = 1, width = "100%"),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("td_run", i18n$t("Compute Distinctness"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("chart-line")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("td_example", i18n$t("Example"),
-                                                  class = "btn btn-outline-secondary", icon = icon("flask"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  uiOutput("td_template_ui"),
@@ -1845,9 +1877,9 @@ ui <- page_navbar(
                                  numericInput("ca_seed", i18n$t("Random seed"), value = 1, min = 1, step = 1, width = "100%"),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("ca_run", i18n$t("Run analyses"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("diagram-project")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("ca_example", i18n$t("Example"),
-                                                  class = "btn btn-outline-secondary", icon = icon("flask"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  uiOutput("ca_template_ui"),
@@ -1865,7 +1897,7 @@ ui <- page_navbar(
   ),
 
     # ── Tab: Compare sources ──────────────────────────────────────────────────
-    nav_panel(i18n$t("Compare sources"), value = "compare", icon = icon("code-compare"),
+    nav_panel(i18n$t("Compare sources"), value = "compare",
               tab_page(NULL, "Compare sources",
                   fluidRow(
                     column(4,
@@ -1886,13 +1918,13 @@ ui <- page_navbar(
                                  numericInput("cs_seed", i18n$t("Random seed"), value = 1, min = 1, step = 1, width = "100%"),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("cs_run", i18n$t("Compare Sources"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("code-compare")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("cs_example", i18n$t("Example"),
-                                                  class = "btn btn-outline-secondary", icon = icon("flask"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  div(class = "text-muted fst-italic small",
-                                     i18n$t("Every name is resolved in each selected source (identifiers are specific to one source and are not accepted here). The clade restriction above is not applied, because clade names differ between sources. Querying several sources can take a minute."))
+                                     i18n$t("Each name is looked up in every selected source, so enter names rather than identifiers. The clade restriction is not used here. Several sources can take a minute."))
                              )
                            )
                     ),
@@ -1903,7 +1935,7 @@ ui <- page_navbar(
               )
     ),
 
-  nav_menu(i18n$t("Names and lineages"), value = "menu_lineages", icon = icon("sitemap"),
+  nav_menu(i18n$t("Names and lineages"), value = "menu_lineages",
 
     # ── Tab 6: Lineage Explorer ───────────────────────────────────────────────
     nav_panel(i18n$t("Lineage Explorer"), value = "lineage",
@@ -1915,7 +1947,7 @@ ui <- page_navbar(
                              div(class = "p-3",
                                  textInput("le_taxon", i18n$t("Taxon name"), placeholder = i18n_plain("e.g. Homo sapiens")),
                                  actionButton("le_run", i18n$t("Get Lineage"),
-                                              class = "btn btn-primary w-100 mt-2", icon = icon("sitemap")),
+                                              class = "btn btn-primary w-100 mt-2"),
                                  hr(class = "section-divider"),
                                  textInput("le_clade_check", i18n$t("Check clade membership"),
                                            placeholder = i18n_plain("e.g. Amniota")),
@@ -1944,15 +1976,10 @@ ui <- page_navbar(
                              div(class = "p-3",
                                  textInput("sd_taxon", i18n$t("Taxon name"), placeholder = i18n_plain("e.g. Bacteria")),
                                  actionButton("sd_run", i18n$t("Search"),
-                                              class = "btn btn-primary w-100 mt-2", icon = icon("search")),
+                                              class = "btn btn-primary w-100 mt-2"),
                                  hr(class = "section-divider"),
-                                 div(class = "text-muted fst-italic small",
-                                     i18n$t("Use this tool to find exact numeric IDs for ambiguous taxa (homonyms or historical ranks)."),
-                                     tags$br(), tags$br(),
-                                     tags$b(i18n$t("Tip:")), i18n$t(" You can type or paste these numeric IDs directly into ANY other tab in this app instead of the taxon name!"),
-                                     tags$br(), tags$br(),
-                                     i18n$t("This tab always searches The Taxonomicon, whatever the source selected above; its IDs are used with The Taxonomicon.")
-                                 )
+                                 div(class = "text-muted small",
+                                     i18n$t("Find the numeric ID of an ambiguous name (a homonym or a historical rank) in The Taxonomicon. The ID can replace the name in any other tab."))
                              )
                            )
                     ),
@@ -1977,9 +2004,9 @@ ui <- page_navbar(
                                  ),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("cc_run", i18n$t("Check Coverage"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("check-circle")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("cc_example", i18n$t("Shuffle"),
-                                                  class = "btn btn-outline-secondary", icon = icon("shuffle"))
+                                                  class = "btn btn-outline-secondary")
                                  ),
                                  hr(class = "section-divider"),
                                  taxa_upload_input("cc_upload"),
@@ -2009,9 +2036,9 @@ ui <- page_navbar(
                                  textInput("fc_clade", i18n$t("Clade to filter by"), placeholder = i18n_plain("e.g. Theropoda")),
                                  div(class = "d-flex gap-2 mt-2",
                                      actionButton("fc_run", i18n$t("Filter"),
-                                                  class = "btn btn-primary flex-grow-1", icon = icon("filter")),
+                                                  class = "btn btn-primary flex-grow-1"),
                                      actionButton("fc_example", i18n$t("Shuffle"),
-                                                  class = "btn btn-outline-secondary", icon = icon("shuffle"))
+                                                  class = "btn btn-outline-secondary")
                                  )
                              )
                            )
@@ -2025,7 +2052,7 @@ ui <- page_navbar(
   ),
 
     # ── Tab 10: Analysis bundles ──────────────────────────────────────────────
-    nav_panel(i18n$t("Bundles"), value = "bundles", icon = icon("box-archive"),
+    nav_panel(i18n$t("Bundles"), value = "bundles",
               tab_page(NULL, "Bundles",
                   fluidRow(
                     column(4,
@@ -2042,7 +2069,7 @@ ui <- page_navbar(
                                            placeholder = gsub("<.*?>", "", i18n$t("No file selected"))),
                                  hr(class = "section-divider"),
                                  div(class = "text-muted fst-italic small",
-                                     i18n$t("A bundle (downloaded from the Distance Matrix tab or written by taxodist::write_taxodist_bundle()) stores the resolved names, their lineages, the metric and the distances. It is checked and shown here without contacting The Taxonomicon. Add a second bundle, for example the same analysis re-run later, to see what changed."))
+                                     i18n$t("A bundle (downloaded from the Distance Matrix tab or written by taxodist::write_taxodist_bundle()) stores the resolved names, their lineages, the metric and the distances. It is checked here without querying any source. Add a second bundle, for example the same analysis re-run later, to see what changed."))
                              )
                            )
                     ),
@@ -2267,8 +2294,7 @@ server <- function(input, output, session) {
             tr()("Names already in the app's cache still work. To query other names, switch to another source:")),
         div(class = "fallback-actions",
             lapply(others, function(s) {
-              actionButton(paste0("use_source_", s), tr()("Use %s", source_name(s)),
-                           icon = icon("right-left"), class = "btn btn-primary btn-sm")
+              actionButton(paste0("use_source_", s), tr()("Use %s", source_name(s)), class = "btn btn-primary btn-sm")
             })))
   })
   outputOptions(output, "source_fallback", suspendWhenHidden = FALSE)
@@ -2299,10 +2325,21 @@ server <- function(input, output, session) {
   }
 
   # Empty state of a results column: what to do to get a result.
-  placeholder <- function(text = tr()("Results will appear here."), icon_name = "lightbulb") {
-    div(class = "empty-state",
-        span(class = "empty-icon", icon(icon_name), `aria-hidden` = "true"),
-        div(text))
+  placeholder <- function(text = tr()("Results will appear here.")) {
+    div(class = "empty-state", text)
+  }
+
+  # Empty figures that the browser fills with a Wikipedia picture of each
+  # taxon (see taxonImage() in the page script); the row stays hidden until
+  # a picture loads. The name is the last node of the lineage, so an
+  # identifier typed by the user also gets its picture.
+  taxon_images <- function(res) {
+    names <- vapply(res$lineage, function(l) if (length(l)) l[[length(l)]] else NA_character_, character(1))
+    names <- unique(names[!is.na(names)])
+    if (!length(names)) return(NULL)
+    div(class = "taxon-images",
+        lapply(names, function(n) tags$figure(class = "taxon-image", `data-taxon` = n,
+                                               tags$figcaption(class = "taxon-image-name", n))))
   }
 
   error_notice <- function(message, title = tr()("The analysis could not be completed.")) {
@@ -2433,7 +2470,7 @@ server <- function(input, output, session) {
               )
           ),
           if (pickable && length(chosen) > 0L) div(class = "result-actions mb-2",
-              actionButton("reset_picks", tr()("Reset chosen entries"), icon = icon("rotate-left"),
+              actionButton("reset_picks", tr()("Reset chosen entries"),
                            class = "btn btn-outline-secondary btn-sm"))
       )
     )
@@ -2514,7 +2551,7 @@ server <- function(input, output, session) {
   }
 
   share_button <- function(id) {
-    actionButton(id, tr()("Share link"), icon = icon("link"),
+    actionButton(id, tr()("Share link"),
                  class = "btn btn-outline-secondary btn-sm")
   }
 
@@ -2530,7 +2567,7 @@ server <- function(input, output, session) {
       tags$input(type = "text", class = "form-control", value = url, readonly = NA,
                  onclick = "this.select();", `aria-label` = tr()("Share this result")),
       footer = tagList(
-        actionButton("share_copy", tr()("Copy"), icon = icon("copy"), class = "btn btn-primary"),
+        actionButton("share_copy", tr()("Copy"), class = "btn btn-primary"),
         modalButton(tr()("Close"))
       ),
       easyClose = TRUE
@@ -2544,10 +2581,6 @@ server <- function(input, output, session) {
   })
 
   # ── Dynamic UI Elements ─────────────────────────────────────────────────────
-  output$app_subtitle <- renderText({
-    tr()("Taxonomic Distance & Hierarchy Explorer — powered by %s", source_name(selected_source()))
-  })
-
 
   output$dm_template_ui <- renderUI({
     downloadButton("dm_template", tr()("Download CSV template"),
@@ -2749,6 +2782,7 @@ server <- function(input, output, session) {
             )
           )
       ),
+      taxon_images(res),
       ambiguity_notes(res)
     )
   })
@@ -3234,7 +3268,7 @@ server <- function(input, output, session) {
       if (any_shallow)
         div(class = "data-quality-notice",
             tags$b(tr()("⚠ Data quality notice: ")),
-            tr()("One or more taxa have relatively few hierarchy nodes in %s. Their distances may therefore be coarser and should be interpreted with attention to source resolution.",
+            tr()("Some taxa have few hierarchy levels in %s, so their distances are coarser.",
                  source_name(resolution_source(r$res)))),
       card(
         card_header(tr()("All candidates ranked")),
@@ -3300,7 +3334,7 @@ server <- function(input, output, session) {
         div(class = "flex-grow-1",
             tags$b(tr()("Using the samples table:")), " ",
             tr()("%d samples × %d taxa (it replaces the list above).", nrow(comm), ncol(comm))),
-        actionButton("td_clear", tr()("Clear"), icon = icon("xmark"),
+        actionButton("td_clear", tr()("Clear"),
                      class = "btn btn-outline-secondary btn-sm"))
   })
 
@@ -3422,7 +3456,7 @@ server <- function(input, output, session) {
 
   output$td_result_ui <- renderUI({
     if (is.null(td_query())) {
-      return(placeholder(tr()("Taxonomic distinctness (Warwick & Clarke) summarizes how taxonomically spread the taxa of a sample are. Δ+ (average distinctness) and Λ+ (its variation) do not depend on sample size, so samples can be compared with random draws from a master list. Click Example to try it."), "circle-info"))
+      return(placeholder(tr()("Taxonomic distinctness (Warwick & Clarke) summarizes how taxonomically spread the taxa of a sample are. Δ+ (average distinctness) and Λ+ (its variation) do not depend on sample size, so samples can be compared with random draws from a master list. Click Example to try it.")))
     }
     r <- td_result()
     if (!is.null(r$error)) {
@@ -3580,7 +3614,7 @@ server <- function(input, output, session) {
                 tags$b(if (identical(data$origin, "example")) tr()("Using the example table:")
                        else tr()("Using the samples table:")), " ",
                 tr()("%d samples × %d taxa (it replaces the pasted table).", nrow(comm), ncol(comm))),
-            actionButton("ca_clear", tr()("Clear"), icon = icon("xmark"),
+            actionButton("ca_clear", tr()("Clear"),
                          class = "btn btn-outline-secondary btn-sm")),
         if (identical(data$origin, "example"))
           checkboxInput("ca_reference",
@@ -3712,7 +3746,7 @@ server <- function(input, output, session) {
 
   output$ca_result_ui <- renderUI({
     if (is.null(ca_query())) {
-      return(placeholder(tr()("Compare samples with the taxonomic dissimilarities Γ+ and Θ+ (Clarke, Somerfield & Chapman 2006), which credit closely related taxa as near matches, and test whether the taxa of each sample are more closely related than expected (NRI and NTI of Webb et al. 2002). Click Example to try it."), "circle-info"))
+      return(placeholder(tr()("Compare samples with the taxonomic dissimilarities Γ+ and Θ+ (Clarke, Somerfield & Chapman 2006), which credit closely related taxa as near matches, and test whether the taxa of each sample are more closely related than expected (NRI and NTI of Webb et al. 2002). Click Example to try it.")))
     }
     r <- ca_result()
     q <- r$query
@@ -3940,7 +3974,7 @@ server <- function(input, output, session) {
 
   output$cs_result_ui <- renderUI({
     if (is.null(cs_query())) {
-      return(placeholder(tr()("A taxonomic distance is a property of the classification it is computed from. This tab resolves the same names in two or three sources and shows how deep each lineage is in each one and how well their distance matrices agree (Spearman correlation and Mantel permutation test). Click Example to try it."), "circle-info"))
+      return(placeholder(tr()("A taxonomic distance is a property of the classification it is computed from. This tab resolves the same names in two or three sources and shows how deep each lineage is in each one and how well their distance matrices agree (Spearman correlation and Mantel permutation test). Click Example to try it.")))
     }
     r <- cs_result()
     if (length(r$unreachable) > 0L) {
@@ -3985,7 +4019,7 @@ server <- function(input, output, session) {
         card_header(tr()("Lineage depth in each source")),
         div(class = "p-2", DTOutput("cs_taxa_table")),
         div(class = "px-3 pb-2 result-meta fst-italic",
-            tr()("Depths are not comparable across sources in absolute terms, since each classification resolves different parts of the tree of life to different degrees; the correlations of distances are.")),
+            tr()("Each source resolves the tree of life to a different depth, so compare the correlations rather than the depths.")),
         div(class = "px-3 pb-3 result-actions",
             downloadButton("cs_download_taxa", tr()("Depths (CSV)"), class = "btn btn-outline-secondary btn-sm"))
       ),
@@ -4359,7 +4393,7 @@ server <- function(input, output, session) {
   output$bu_result_ui <- renderUI({
     loaded <- bu_main()
     if (is.null(loaded)) {
-      return(placeholder(tr()("Open a bundle to see its names, lineages and distances."), "folder-open"))
+      return(placeholder(tr()("Open a bundle to see its names, lineages and distances.")))
     }
     if (!is.null(loaded$error)) {
       return(error_notice(loaded$error, tr()("This file is not a valid taxodist bundle.")))

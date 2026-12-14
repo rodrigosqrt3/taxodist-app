@@ -422,11 +422,11 @@
       "de": "Suchen"
     },
     {
-      "en": "Use this tool to find exact numeric IDs for ambiguous taxa (homonyms or historical ranks).",
-      "pt": "Use esta ferramenta para encontrar IDs numéricos exatos para táxons ambíguos (homônimos ou classificações históricas).",
-      "es": "Use esta herramienta para encontrar identificadores numéricos exactos para taxones ambiguos (homónimos o clasificaciones históricas).",
-      "fr": "Utilisez cet outil pour trouver des identifiants numériques exacts pour des taxons ambigus (homonymes ou rangs historiques).",
-      "de": "Verwenden Sie dieses Tool, um genaue numerische IDs für mehrdeutige Taxa (Homonyme oder historische Ränge) zu finden."
+      "en": "Find the numeric ID of an ambiguous name (a homonym or a historical rank) in The Taxonomicon. The ID can replace the name in any other tab.",
+      "pt": "Encontre o ID numérico de um nome ambíguo (um homônimo ou uma categoria histórica) no Taxonomicon. O ID pode substituir o nome em qualquer outra aba.",
+      "es": "Encuentre el identificador numérico de un nombre ambiguo (un homónimo o una categoría histórica) en The Taxonomicon. El identificador puede reemplazar al nombre en cualquier otra pestaña.",
+      "fr": "Trouvez l'identifiant numérique d'un nom ambigu (un homonyme ou un rang historique) dans The Taxonomicon. L'identifiant peut remplacer le nom dans tout autre onglet.",
+      "de": "Finden Sie die numerische ID eines mehrdeutigen Namens (eines Homonyms oder eines historischen Rangs) in The Taxonomicon. Die ID kann den Namen in jedem anderen Tab ersetzen."
     },
     {
       "en": "Tip:",
@@ -730,11 +730,11 @@
       "de": "Gruppen vergleichen"
     },
     {
-      "en": "Computes only the distances from every taxon in group 1 to every taxon in group 2, for example from community members to reference taxa.",
-      "pt": "Calcula apenas as distâncias de cada táxon do grupo 1 para cada táxon do grupo 2, por exemplo dos membros de uma comunidade para táxons de referência.",
-      "es": "Calcula solo las distancias de cada taxón del grupo 1 a cada taxón del grupo 2, por ejemplo de los miembros de una comunidad a taxones de referencia.",
-      "fr": "Calcule uniquement les distances entre chaque taxon du groupe 1 et chaque taxon du groupe 2, par exemple entre les membres d'une communauté et des taxons de référence.",
-      "de": "Berechnet nur die Distanzen von jedem Taxon der Gruppe 1 zu jedem Taxon der Gruppe 2, zum Beispiel von Mitgliedern einer Gemeinschaft zu Referenztaxa."
+      "en": "Distances from each taxon in group 1 to each taxon in group 2, for example from community members to reference taxa.",
+      "pt": "Distâncias de cada táxon do grupo 1 a cada táxon do grupo 2, por exemplo dos membros de uma comunidade a táxons de referência.",
+      "es": "Distancias de cada taxón del grupo 1 a cada taxón del grupo 2, por ejemplo de los miembros de una comunidad a taxones de referencia.",
+      "fr": "Distances entre chaque taxon du groupe 1 et chaque taxon du groupe 2, par exemple entre les membres d'une communauté et des taxons de référence.",
+      "de": "Distanzen von jedem Taxon der Gruppe 1 zu jedem Taxon der Gruppe 2, zum Beispiel von Mitgliedern einer Gemeinschaft zu Referenztaxa."
     },
     {
       "en": "Tip: click any node of a lineage to explore that clade.",
@@ -1122,11 +1122,11 @@
       "de": "Mit einem anderen Bündel vergleichen (optional)"
     },
     {
-      "en": "A bundle (downloaded from the Distance Matrix tab or written by taxodist::write_taxodist_bundle()) stores the resolved names, their lineages, the metric and the distances. It is checked and shown here without contacting The Taxonomicon. Add a second bundle, for example the same analysis re-run later, to see what changed.",
-      "pt": "Um pacote (baixado na aba Matriz de Distância ou gravado por taxodist::write_taxodist_bundle()) guarda os nomes resolvidos, suas linhagens, a métrica e as distâncias. Ele é verificado e exibido aqui sem consultar o Taxonomicon. Adicione um segundo pacote, por exemplo a mesma análise refeita mais tarde, para ver o que mudou.",
-      "es": "Un paquete (descargado en la pestaña Matriz de Distancia o escrito por taxodist::write_taxodist_bundle()) guarda los nombres resueltos, sus linajes, la métrica y las distancias. Se verifica y se muestra aquí sin consultar The Taxonomicon. Añada un segundo paquete, por ejemplo el mismo análisis repetido más tarde, para ver qué cambió.",
-      "fr": "Un paquet (téléchargé dans l'onglet Matrice de Distances ou écrit par taxodist::write_taxodist_bundle()) contient les noms résolus, leurs lignées, la métrique et les distances. Il est vérifié et affiché ici sans interroger The Taxonomicon. Ajoutez un second paquet, par exemple la même analyse refaite plus tard, pour voir ce qui a changé.",
-      "de": "Ein Bündel (im Tab Distanzmatrix heruntergeladen oder mit taxodist::write_taxodist_bundle() geschrieben) speichert die aufgelösten Namen, ihre Abstammungslinien, das Maß und die Distanzen. Es wird hier geprüft und angezeigt, ohne The Taxonomicon abzufragen. Fügen Sie ein zweites Bündel hinzu, etwa dieselbe später wiederholte Analyse, um zu sehen, was sich geändert hat."
+      "en": "A bundle (downloaded from the Distance Matrix tab or written by taxodist::write_taxodist_bundle()) stores the resolved names, their lineages, the metric and the distances. It is checked here without querying any source. Add a second bundle, for example the same analysis re-run later, to see what changed.",
+      "pt": "Um pacote (baixado na aba Matriz de Distância ou gravado por taxodist::write_taxodist_bundle()) guarda os nomes resolvidos, suas linhagens, a métrica e as distâncias. Ele é verificado aqui sem consultar nenhuma fonte. Adicione um segundo pacote, por exemplo a mesma análise refeita mais tarde, para ver o que mudou.",
+      "es": "Un paquete (descargado en la pestaña Matriz de Distancia o escrito por taxodist::write_taxodist_bundle()) guarda los nombres resueltos, sus linajes, la métrica y las distancias. Se verifica aquí sin consultar ninguna fuente. Añada un segundo paquete, por ejemplo el mismo análisis repetido más tarde, para ver qué cambió.",
+      "fr": "Un paquet (téléchargé dans l'onglet Matrice de Distances ou écrit par taxodist::write_taxodist_bundle()) contient les noms résolus, leurs lignées, la métrique et les distances. Il est vérifié ici sans interroger aucune source. Ajoutez un second paquet, par exemple la même analyse refaite plus tard, pour voir ce qui a changé.",
+      "de": "Ein Bündel (im Tab Distanzmatrix heruntergeladen oder mit taxodist::write_taxodist_bundle() geschrieben) speichert die aufgelösten Namen, ihre Abstammungslinien, das Maß und die Distanzen. Es wird hier geprüft, ohne eine Quelle abzufragen. Fügen Sie ein zweites Bündel hinzu, etwa dieselbe später wiederholte Analyse, um zu sehen, was sich geändert hat."
     },
     {
       "en": "Checking The Taxonomicon…",
@@ -1934,11 +1934,11 @@
       "de": "Quellen Vergleichen"
     },
     {
-      "en": "Every name is resolved in each selected source (identifiers are specific to one source and are not accepted here). The clade restriction above is not applied, because clade names differ between sources. Querying several sources can take a minute.",
-      "pt": "Cada nome é resolvido em cada fonte selecionada (identificadores são próprios de uma fonte e não são aceitos aqui). A restrição de clado acima não é aplicada, pois os nomes de clados diferem entre as fontes. Consultar várias fontes pode levar um minuto.",
-      "es": "Cada nombre se resuelve en cada fuente seleccionada (los identificadores son propios de una fuente y no se aceptan aquí). La restricción de clado de arriba no se aplica, porque los nombres de clados difieren entre fuentes. Consultar varias fuentes puede tardar un minuto.",
-      "fr": "Chaque nom est résolu dans chaque source sélectionnée (les identifiants sont propres à une source et ne sont pas acceptés ici). La restriction de clade ci-dessus n'est pas appliquée, car les noms de clades diffèrent entre les sources. Interroger plusieurs sources peut prendre une minute.",
-      "de": "Jeder Name wird in jeder ausgewählten Quelle aufgelöst (Kennungen gehören zu einer Quelle und werden hier nicht akzeptiert). Die Klad-Einschränkung oben wird nicht angewendet, da sich Kladnamen zwischen den Quellen unterscheiden. Die Abfrage mehrerer Quellen kann eine Minute dauern."
+      "en": "Each name is looked up in every selected source, so enter names rather than identifiers. The clade restriction is not used here. Several sources can take a minute.",
+      "pt": "Cada nome é buscado em todas as fontes selecionadas, por isso use nomes, não identificadores. A restrição de clado não é usada aqui. Várias fontes podem levar um minuto.",
+      "es": "Cada nombre se busca en todas las fuentes seleccionadas, así que use nombres, no identificadores. La restricción de clado no se usa aquí. Varias fuentes pueden tardar un minuto.",
+      "fr": "Chaque nom est recherché dans toutes les sources sélectionnées : saisissez des noms plutôt que des identifiants. La restriction de clade n'est pas utilisée ici. Plusieurs sources peuvent prendre une minute.",
+      "de": "Jeder Name wird in allen ausgewählten Quellen gesucht, geben Sie daher Namen statt Kennungen ein. Die Klad-Einschränkung wird hier nicht verwendet. Mehrere Quellen können eine Minute dauern."
     },
     {
       "en": "This tab always searches The Taxonomicon, whatever the source selected above; its IDs are used with The Taxonomicon.",
@@ -2025,11 +2025,11 @@
       "de": "„%s“ entspricht %d Einträgen in %s; verwendet wird %s (ID %s)."
     },
     {
-      "en": "One or more taxa have relatively few hierarchy nodes in %s. Their distances may therefore be coarser and should be interpreted with attention to source resolution.",
-      "pt": "Um ou mais táxons têm relativamente poucos nós hierárquicos em %s. Suas distâncias podem, portanto, ser mais grosseiras e devem ser interpretadas considerando a resolução da fonte.",
-      "es": "Uno o más taxones tienen relativamente pocos nodos jerárquicos en %s. Por tanto, sus distancias pueden ser más gruesas y deben interpretarse teniendo en cuenta la resolución de la fuente.",
-      "fr": "Un ou plusieurs taxons ont relativement peu de nœuds hiérarchiques dans %s. Leurs distances peuvent donc être plus grossières et doivent être interprétées en tenant compte de la résolution de la source.",
-      "de": "Ein oder mehrere Taxa haben in %s relativ wenige Hierarchieknoten. Ihre Distanzen können daher gröber sein und sollten unter Berücksichtigung der Auflösung der Quelle interpretiert werden."
+      "en": "Some taxa have few hierarchy levels in %s, so their distances are coarser.",
+      "pt": "Alguns táxons têm poucos níveis hierárquicos em %s, por isso suas distâncias são menos detalhadas.",
+      "es": "Algunos taxones tienen pocos niveles jerárquicos en %s, por lo que sus distancias son menos detalladas.",
+      "fr": "Certains taxons ont peu de niveaux hiérarchiques dans %s ; leurs distances sont donc moins fines.",
+      "de": "Einige Taxa haben in %s wenige Hierarchieebenen, daher sind ihre Distanzen gröber."
     },
     {
       "en": "The table needs at least two samples and two taxa.",
@@ -2298,11 +2298,11 @@
       "de": "Tiefe der Abstammungslinie in jeder Quelle"
     },
     {
-      "en": "Depths are not comparable across sources in absolute terms, since each classification resolves different parts of the tree of life to different degrees; the correlations of distances are.",
-      "pt": "As profundidades não são comparáveis entre fontes em termos absolutos, pois cada classificação resolve partes diferentes da árvore da vida em graus diferentes; as correlações das distâncias são.",
-      "es": "Las profundidades no son comparables entre fuentes en términos absolutos, porque cada clasificación resuelve partes distintas del árbol de la vida en distinto grado; las correlaciones de las distancias sí lo son.",
-      "fr": "Les profondeurs ne sont pas comparables entre sources en valeur absolue, car chaque classification résout différemment les diverses parties de l'arbre du vivant ; les corrélations des distances le sont.",
-      "de": "Tiefen sind zwischen Quellen absolut nicht vergleichbar, da jede Klassifikation verschiedene Teile des Lebensbaums unterschiedlich fein auflöst; die Korrelationen der Distanzen sind es."
+      "en": "Each source resolves the tree of life to a different depth, so compare the correlations rather than the depths.",
+      "pt": "Cada fonte resolve a árvore da vida com profundidade diferente; por isso compare as correlações, não as profundidades.",
+      "es": "Cada fuente resuelve el árbol de la vida con distinta profundidad; por eso compare las correlaciones, no las profundidades.",
+      "fr": "Chaque source résout l'arbre du vivant à une profondeur différente : comparez donc les corrélations plutôt que les profondeurs.",
+      "de": "Jede Quelle löst den Lebensbaum unterschiedlich tief auf; vergleichen Sie daher die Korrelationen statt der Tiefen."
     },
     {
       "en": "Depths (CSV)",

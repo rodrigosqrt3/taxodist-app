@@ -15,7 +15,16 @@ shuffle_pool <- c(
   "Quercus", "Pinus", "Ginkgo", "Araucaria", "Eucalyptus", "Arabidopsis", "Zea", "Oryza", "Triticum", "Solanum",
   "Saccharomyces", "Agaricus", "Aspergillus", "Penicillium", "Schizosaccharomyces", "Neurospora", "Pleurotus",
   "Escherichia", "Vibrio", "Nicotiana", "Streptococcus", "Pseudomonas", "Helianthus", "Lactobacillus",
-  "Toxoplasma", "Trypanosoma", "Paramecium", "Chlamydomonas", "Euglena", "Tetrahymena", "Dictyostelium"
+  "Toxoplasma", "Trypanosoma", "Paramecium", "Chlamydomonas", "Euglena", "Tetrahymena", "Dictyostelium",
+  # Added in 1.2.0; each was checked to resolve to a single Taxonomicon entry.
+  "Allosaurus", "Ankylosaurus", "Parasaurolophus", "Pachycephalosaurus", "Archaeopteryx", "Pteranodon", "Dimetrodon", "Tiktaalik",
+  "Ailuropoda", "Gorilla", "Pongo", "Hylobates", "Lemur", "Bradypus", "Myrmecophaga", "Orcinus", "Physeter", "Tursiops",
+  "Erinaceus", "Talpa", "Didelphis", "Macropus", "Phascolarctos", "Vombatus", "Tachyglossus", "Smilodon", "Mammuthus",
+  "Aquila", "Passer", "Pavo", "Phoenicopterus", "Casuarius", "Testudo", "Dendrobates",
+  "Loligo", "Helix", "Lumbricus", "Asterias", "Strongylocentrotus", "Caenorhabditis", "Limulus", "Latrodectus", "Homarus",
+  "Daphnia", "Periplaneta", "Coccinella",
+  "Rosa", "Welwitschia", "Sequoia", "Nepenthes", "Cocos", "Marchantia", "Sphagnum", "Cycas",
+  "Cantharellus", "Morchella", "Plasmodium", "Volvox", "Physarum", "Emiliania", "Deinococcus"
 )
 
 # Clickable pairs shown under "Try these" in the pairwise tab.
