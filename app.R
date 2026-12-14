@@ -1613,7 +1613,9 @@ app_top <- tagList(
         var a = document.createElement('a');
         a.href = info.url; a.target = '_blank'; a.rel = 'noopener';
         var img = document.createElement('img');
-        img.src = info.src; img.alt = info.title; img.loading = 'lazy';
+        /* Not loading=lazy: the figure stays hidden until the picture loads, and
+           a lazy image in a hidden figure would never load. */
+        img.src = info.src; img.alt = info.title;
         img.onload = function() { fig.setAttribute('data-state', 'ok'); };
         img.onerror = function() { fig.setAttribute('data-state', 'none'); };
         a.appendChild(img);
