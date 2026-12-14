@@ -365,6 +365,47 @@ rank_is_standard <- function(rank) {
   !is.na(rank) & tolower(sub("^.*\\s", "", rank)) %in% STANDARD_RANKS
 }
 
+# Scientific names are italicised from the genus down (ICZN, ICN): genus,
+# subgenus, species and infraspecific names. Higher taxa and clades are set in
+# roman. "Section" and "series" are left out: zoological classifications use
+# them above the genus (Raptores, Otophysa). When the source gives no usable
+# rank, only a binomial or trinomial is recognised as such.
+ITALIC_RANKS <- c("genus", "subgenus", "infragenus", "species group", "species subgroup",
+                  "species", "subspecies", "variety", "varietas", "subvariety",
+                  "form", "forma", "subform", "infraspecific name")
+name_is_italic <- function(name, rank = NA_character_) {
+  name <- as.character(name)
+  rank <- rep_len(tolower(trimws(as.character(rank))), length(name))
+  informative <- !is.na(rank) & nzchar(rank) & !rank %in% c("no rank", "clade", "unranked")
+  binomial <- grepl(paste0("^[A-Z][a-z]+(-[a-z]+)? (\\([A-Z][a-z]+\\) )?[a-z]+(-[a-z]+)?",
+                           "( ((subsp|var|f)\\. )?[a-z]+(-[a-z]+)?)?$"), name)
+  !is.na(name) & ifelse(informative, rank %in% ITALIC_RANKS, binomial)
+}
+
+# A name, in italics when name_is_italic() says so.
+sci <- function(name, rank = NA_character_) {
+  if (length(name) == 1L && !is.na(name) && isTRUE(name_is_italic(name, rank))) tags$em(class = "sci", name) else name
+}
+
+# Rank of the last node of resolved name i (NA when the source gives none).
+terminal_rank <- function(res, i) {
+  if (!"ranks" %in% names(res)) return(NA_character_)
+  r <- res$ranks[[i]]
+  if (length(r)) as.character(r[[length(r)]]) else NA_character_
+}
+
+# Named logical (by input and resolved name): which names to italicise.
+italic_lookup <- function(res) {
+  if (is.null(res) || !nrow(res)) return(logical(0))
+  it <- vapply(seq_len(nrow(res)), function(i) {
+    nm <- if ("resolved_name" %in% names(res) && !is.na(res$resolved_name[[i]])) res$resolved_name[[i]] else res$input[[i]]
+    isTRUE(name_is_italic(nm, terminal_rank(res, i)))
+  }, logical(1))
+  out <- stats::setNames(it, res$input)
+  if ("resolved_name" %in% names(res)) out <- c(out, stats::setNames(it, res$resolved_name)[!is.na(res$resolved_name)])
+  out
+}
+
 # Restore the global random number generator state after `expr`.
 with_seed <- function(seed, expr) {
   had_seed <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
@@ -949,8 +990,8 @@ app_theme <- bs_theme(
       font-size: 0.86rem;
       color: var(--muted);
     }
+    .sci { font-style: italic; }
     .result-mrca {
-      font-style: italic;
       color: var(--branch);
       font-size: 1.05rem;
     }
@@ -980,7 +1021,6 @@ app_theme <- bs_theme(
       padding: 0.1rem 0.5rem;
       margin: 0.15rem 0.1rem;
       font-size: 0.8rem;
-      font-style: italic;
       color: var(--lineage-text);
     }
     .lineage-node.shared {
@@ -1049,7 +1089,6 @@ app_theme <- bs_theme(
       padding: 0.6rem 1rem;
       margin-top: 0.8rem;
       font-size: 0.88rem;
-      font-style: italic;
     }
     .membership-result.member {
       background: var(--success-bg);
@@ -1108,8 +1147,7 @@ app_theme <- bs_theme(
     }
     .audit-table { font-size: 0.82rem; margin-bottom: 0; }
     .audit-table th, .audit-table td { padding: 0.35rem 0.6rem; vertical-align: middle; }
-    .audit-table td.taxon-cell { font-style: italic; }
-    .audit-table td.mono { font-family: 'DM Mono', monospace; font-size: 0.76rem; }
+        .audit-table td.mono { font-family: 'DM Mono', monospace; font-size: 0.76rem; }
     select.candidate-pick {
       max-width: 340px;
       font-size: 0.76rem;
@@ -1188,7 +1226,7 @@ app_theme <- bs_theme(
       color: var(--muted);
       margin-top: 0.25rem;
     }
-    figure.taxon-image .taxon-image-name { font-style: italic; color: var(--ink); }
+    figure.taxon-image .taxon-image-name { color: var(--ink); }
     figure.taxon-image figcaption a { color: var(--muted); }
 
     /* ── Misc ── */
@@ -1204,7 +1242,6 @@ app_theme <- bs_theme(
       border-radius: 2px;
       padding: 0.1rem 0.45rem;
       font-size: 0.78rem;
-      font-style: italic;
       margin: 0.1rem;
     }
     .distance-track {
@@ -1535,9 +1572,39 @@ app_top <- tagList(
           return page ? {src: page.thumbnail.source, title: page.title,
             url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(page.title.replace(/ /g, '_'))} : null;
         });
-      });
+      }).then(function(found) { return found || taxonImageFromWikidata(name); });
       taxonImageCache[key] = request;
       return request;
+    }
+    /* Fallback when the article is not about the taxon item itself (the
+       article Human belongs to the item for people, not to Homo sapiens): the
+       Wikidata item whose scientific name (P225) is exactly this name, with
+       its image (P18) and, when there is one, its English article. */
+    function taxonImageFromWikidata(name) {
+      var key = name.toLowerCase();
+      var q = new URLSearchParams({action: 'query', list: 'search', srlimit: '3',
+        srsearch: 'haswbstatement:\"P225=' + name + '\"', format: 'json', origin: '*'});
+      return fetchJson('https://www.wikidata.org/w/api.php?' + q).then(function(data) {
+        var ids = ((data && data.query && data.query.search) || []).map(function(h) { return h.title; });
+        if (!ids.length) return null;
+        var w = new URLSearchParams({action: 'wbgetentities', ids: ids.join('|'),
+          props: 'claims|sitelinks', sitefilter: 'enwiki', format: 'json', origin: '*'});
+        return fetchJson('https://www.wikidata.org/w/api.php?' + w).then(function(wd) {
+          var item = ids.map(function(id) { return wd && wd.entities && wd.entities[id]; }).find(function(e) {
+            var c = (e && e.claims) || {};
+            return (c.P225 || []).some(function(x) {
+              return x.mainsnak && x.mainsnak.datavalue && String(x.mainsnak.datavalue.value).toLowerCase() === key;
+            }) && (c.P18 || []).some(function(x) { return x.mainsnak && x.mainsnak.datavalue; });
+          });
+          if (!item) return null;
+          var file = item.claims.P18.find(function(x) { return x.mainsnak && x.mainsnak.datavalue; }).mainsnak.datavalue.value;
+          var wiki = item.sitelinks && item.sitelinks.enwiki && item.sitelinks.enwiki.title;
+          return {src: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=320',
+            title: name,
+            url: wiki ? 'https://en.wikipedia.org/wiki/' + encodeURIComponent(wiki.replace(/ /g, '_'))
+                      : 'https://www.wikidata.org/wiki/' + item.id};
+        });
+      });
     }
     function fillTaxonImage(fig) {
       fig.setAttribute('data-state', 'loading');
@@ -2333,13 +2400,16 @@ server <- function(input, output, session) {
   # taxon (see taxonImage() in the page script); the row stays hidden until
   # a picture loads. The name is the last node of the lineage, so an
   # identifier typed by the user also gets its picture.
-  taxon_images <- function(res) {
-    names <- vapply(res$lineage, function(l) if (length(l)) l[[length(l)]] else NA_character_, character(1))
-    names <- unique(names[!is.na(names)])
-    if (!length(names)) return(NULL)
+  taxon_images <- function(res, rows = seq_len(nrow(res))) {
+    rows <- rows[!is.na(rows)]
+    rows <- rows[vapply(rows, function(i) length(res$lineage[[i]]) > 0L, logical(1))]
+    if (!length(rows)) return(NULL)
+    names <- vapply(rows, function(i) { l <- res$lineage[[i]]; l[[length(l)]] }, character(1))
+    keep <- !duplicated(names)
     div(class = "taxon-images",
-        lapply(names, function(n) tags$figure(class = "taxon-image", `data-taxon` = n,
-                                               tags$figcaption(class = "taxon-image-name", n))))
+        lapply(which(keep), function(k) tags$figure(
+          class = "taxon-image", `data-taxon` = names[k],
+          tags$figcaption(class = "taxon-image-name", sci(names[k], terminal_rank(res, rows[k]))))))
   }
 
   error_notice <- function(message, title = tr()("The analysis could not be completed.")) {
@@ -2433,10 +2503,10 @@ server <- function(input, output, session) {
         "—"
       }
       tags$tr(
-        tags$td(class = "taxon-cell", res$input[[i]]),
+        tags$td(class = "taxon-cell", sci(res$input[[i]], terminal_rank(res, i))),
         tags$td(span(class = paste0("status-pill status-", status), status_label(status)),
                 if (res$input[[i]] %in% chosen) span(class = "status-chosen", tr()("chosen"))),
-        tags$td(class = "taxon-cell", if (is.na(res$resolved_name[[i]])) "—" else res$resolved_name[[i]]),
+        tags$td(class = "taxon-cell", if (is.na(res$resolved_name[[i]])) "—" else sci(res$resolved_name[[i]], terminal_rank(res, i))),
         tags$td(class = "mono", if (is.na(res$id[[i]])) "—" else res$id[[i]]),
         tags$td(class = "mono", if (is.na(res$lineage_depth[[i]])) "—" else res$lineage_depth[[i]]),
         tags$td(candidate_cell)
@@ -2491,7 +2561,8 @@ server <- function(input, output, session) {
       }
       tagList(
         if (i > 1) span(class = "lineage-arrow", `aria-hidden` = "true", "›") else NULL,
-        span(class = classes[i], role = "button", tabindex = "0",
+        span(class = paste(classes[i], if (isTRUE(name_is_italic(lineage[i], rank))) "sci"),
+             role = "button", tabindex = "0",
              `data-node` = lineage[i],
              `data-parent` = if (i > 1) lineage[i - 1] else "",
              `data-id` = if (i == length(lineage) && !is.na(terminal_id)) terminal_id else "",
@@ -2770,7 +2841,9 @@ server <- function(input, output, session) {
             ),
             column(8,
                    div(class = "result-label", tr()("Most Recent Common Ancestor")),
-                   div(class = "result-mrca", if (is.na(r$mrca)) "—" else r$mrca),
+                   div(class = "result-mrca", if (is.na(r$mrca)) "—" else
+                     sci(r$mrca, if (r$mrca_depth > 0L && "ranks" %in% names(res) &&
+                                     length(res$ranks[[1]]) >= r$mrca_depth) res$ranks[[1]][[r$mrca_depth]] else NA)),
                    div(class = "result-meta mt-1",
                        tr()("MRCA depth: %d | Depth %s: %d | Depth %s: %d",
                             r$mrca_depth, res$input[[1]], r$depth_a, res$input[[2]], r$depth_b)
@@ -2809,7 +2882,7 @@ server <- function(input, output, session) {
         classes[h] <- "lineage-node mrca"
       }
       tagList(
-        div(class = "result-label mb-1", res$input[[i]],
+        div(class = "result-label mb-1", sci(res$input[[i]], terminal_rank(res, i)),
             if (!is.na(res$id[[i]])) span(class = "metric-chip", paste("ID", res$id[[i]]))),
         div(style = "line-height: 2.2;",
             lineage_nodes(lin, classes, ranks = res$ranks[[i]], terminal_id = res$id[[i]],
@@ -2952,8 +3025,11 @@ server <- function(input, output, session) {
     matrix_dt(as.matrix(r$matrix))
   })
 
-  tree_plot <- function(tree, pal) {
+  tree_plot <- function(tree, pal, italic = logical(0)) {
     layout <- tree_layout(tree)
+    tip_face <- ifelse(is.na(italic[layout$tips$label]), name_is_italic(layout$tips$label),
+                       italic[layout$tips$label])
+    layout$tips$face <- ifelse(tip_face, "italic", "plain")
     n <- nrow(layout$tips)
     max_x <- if (layout$max_x > 0) layout$max_x else 1
     label_space <- max(nchar(layout$tips$label)) * max_x * 0.022
@@ -2963,13 +3039,13 @@ server <- function(input, output, session) {
     ggplot() +
       geom_segment(data = layout$segments, aes(x = x, xend = xend, y = y, yend = yend),
                    colour = pal$point, linewidth = 1) +
-      geom_text(data = layout$tips, aes(x = x, y = y, label = label),
+      geom_text(data = layout$tips, aes(x = x, y = y, label = label, fontface = face),
                 hjust = 0, nudge_x = -max_x * 0.015, size = max(3, 5 - n * 0.05),
-                family = "sans", fontface = "italic", colour = pal$ink) +
+                family = "sans", colour = pal$ink) +
       geom_point(data = nodes, aes(x = x, y = y),
                  colour = pal$branch, fill = pal$background, shape = 21, size = 3, stroke = 1.1) +
       geom_text(data = nodes, aes(x = x, y = y, label = label),
-                vjust = -0.8, size = 3.6, family = "sans", fontface = "italic", colour = pal$branch) +
+                vjust = -0.8, size = 3.6, family = "sans", colour = pal$branch) +
       scale_x_reverse(limits = c(max_x * 1.05, -label_space)) +
       scale_y_continuous(expand = expansion(mult = 0.06)) +
       labs(x = tr()("Taxonomic hierarchy distance"), y = NULL) +
@@ -2985,13 +3061,15 @@ server <- function(input, output, session) {
       )
   }
 
-  pcoa_plot <- function(matrix, pal) {
+  pcoa_plot <- function(matrix, pal, italic = logical(0)) {
     ord <- quietly(taxo_ordinate(matrix, k = 2))
     validate(need(!is.null(ord$points), tr()("Ordination requires a complete matrix with finite distances.")))
     df <- as.data.frame(ord$points)
     if (ncol(df) == 1L) df$V2 <- 0
     colnames(df) <- c("PC1", "PC2")
     df$Taxon <- rownames(df)
+    df$face <- ifelse(ifelse(is.na(italic[df$Taxon]), name_is_italic(df$Taxon), italic[df$Taxon]),
+                      "italic", "plain")
 
     gof_pct <- round(ord$GOF[1] * 100, 1)
     pcoa_subtitle <- tr()("Goodness-of-fit: %s%%", gof_pct)
@@ -3007,11 +3085,11 @@ server <- function(input, output, session) {
       pc2_label <- sprintf("%s (%.1f%%)", pc2_label, var_pct[2])
     }
 
-    ggplot(df, aes(x = PC1, y = PC2, label = Taxon)) +
+    ggplot(df, aes(x = PC1, y = PC2, label = Taxon, fontface = face)) +
       geom_hline(yintercept = 0, linetype = "dashed", color = pal$rule, linewidth = 0.5) +
       geom_vline(xintercept = 0, linetype = "dashed", color = pal$rule, linewidth = 0.5) +
       geom_point(color = pal$branch, fill = pal$background, shape = 21, size = 3.5, stroke = 1.4) +
-      geom_text_repel(family = "sans", fontface = "italic", color = pal$ink, size = 4.2,
+      geom_text_repel(family = "sans", color = pal$ink, size = 4.2,
                       box.padding = 0.5, point.padding = 0.3,
                       segment.color = pal$rule, segment.alpha = 0.6) +
       labs(x = pc1_label, y = pc2_label, subtitle = pcoa_subtitle) +
@@ -3035,14 +3113,14 @@ server <- function(input, output, session) {
     validate(need(is.null(tree$error),
                   paste(tr()("The classification tree could not be built:"), clean_message(tree$error %or% ""))))
     validate(need(!is.null(tree$tree), tr()("The classification tree could not be built.")))
-    tree_plot(tree$tree, plot_palette())
+    tree_plot(tree$tree, plot_palette(), italic_lookup(r$res))
   }, bg = "transparent")
 
   output$dm_pcoa <- renderPlot({
     r <- dm_result()
     req(r$matrix)
     validate(need(r$complete, tr()("Ordination requires a complete matrix with finite distances.")))
-    pcoa_plot(r$matrix, plot_palette())
+    pcoa_plot(r$matrix, plot_palette(), italic_lookup(r$res))
   }, bg = "transparent")
 
   png_handler <- function(filename, build, n_taxa) {
@@ -3055,10 +3133,10 @@ server <- function(input, output, session) {
     )
   }
   output$dm_download_tree_png <- png_handler("taxodist-tree.png",
-                                             function() tree_plot(dm_tree()$tree, plot_palette()),
+                                             function() tree_plot(dm_tree()$tree, plot_palette(), italic_lookup(dm_result()$res)),
                                              function() length(dm_result()$taxa))
   output$dm_download_pcoa_png <- png_handler("taxodist-pcoa.png",
-                                             function() pcoa_plot(dm_result()$matrix, plot_palette()),
+                                             function() pcoa_plot(dm_result()$matrix, plot_palette(), italic_lookup(dm_result()$res)),
                                              function() length(dm_result()$taxa))
 
   output$dm_download_csv <- downloadHandler(
@@ -3222,6 +3300,7 @@ server <- function(input, output, session) {
     if (!is.finite(max_dist) || max_dist <= 0) max_dist <- 1
 
     any_shallow <- any(!is.na(df$depth) & df$depth < SHALLOW_LINEAGE_GUIDE)
+    italic <- italic_lookup(r$res)
 
     rows <- lapply(seq_len(nrow(df)), function(i) {
       row <- df[i, ]
@@ -3233,8 +3312,8 @@ server <- function(input, output, session) {
 
       tags$tr(
         class = if (is_shallow) "shallow-lineage-row" else NULL,
-        tags$td(style = "font-style:italic; padding:0.4rem 0.6rem;",
-                row$taxon, tags$span(class = "warning-icon", if (is_shallow) " ⚠" else "")),
+        tags$td(style = "padding:0.4rem 0.6rem;",
+                if (isTRUE(italic[row$taxon])) tags$em(class = "sci", row$taxon) else row$taxon, tags$span(class = "warning-icon", if (is_shallow) " ⚠" else "")),
         tags$td(style = "padding:0.4rem 0.6rem; font-family:'DM Mono',monospace; font-size:0.82rem;",
                 if (is.na(row$distance)) span(class = paste0("status-pill status-", row$status), status_label(row$status))
                 else format_distance(row$distance)),
@@ -3254,15 +3333,16 @@ server <- function(input, output, session) {
     tagList(
       div(class = "result-box mb-3",
           div(class = "result-label", tr()("Closest relative to")),
-          div(style = "font-weight:700; font-size:1.3rem; font-style:italic;", r$focal$input),
+          div(style = "font-weight:600; font-size:1.3rem;", sci(r$focal$input, terminal_rank(r$res, 1L))),
           div(class = "result-meta", tr()("lineage depth: %d", r$focal$lineage_depth)),
           div(class = "result-label mt-2", tr()("is")),
-          div(class = "result-mrca", closest$taxon),
+          div(class = "result-mrca", if (isTRUE(italic[closest$taxon])) tags$em(class = "sci", closest$taxon) else closest$taxon),
           div(class = "result-meta",
               tr()("distance = %s", format_distance(closest$distance)),
               span(class = "metric-chip", metric_name(r$metric)),
               if (!is.na(closest$depth)) tr()(" | lineage depth: %d", closest$depth) else "")
       ),
+      taxon_images(r$res, c(1L, match(closest$taxon, r$res$input)[1])),
       resolution_notice(r$cand),
       audit_ui(r$res, within = r$within),
       if (any_shallow)
@@ -4139,6 +4219,7 @@ server <- function(input, output, session) {
 
     tagList(
       ambiguity_notes(res),
+      taxon_images(res, 1L),
       card(
         card_header(tr()("Lineage of %s (%d nodes)", shown, length(lin)),
                     span(class = "metric-chip", paste("ID", res$id[[1]]))),
@@ -4339,13 +4420,14 @@ server <- function(input, output, session) {
 
     kept     <- r$taxa[r$membership %in% TRUE]
     excluded <- r$taxa[r$membership %in% FALSE]
-    make_tags <- function(taxa) lapply(taxa, function(t) span(class = "taxon-tag", t))
+    italic <- italic_lookup(r$res)
+    make_tags <- function(taxa) lapply(taxa, function(t) span(class = paste("taxon-tag", if (isTRUE(italic[t])) "sci"), t))
     none <- div(class = "text-muted fst-italic small", tr()("none"))
 
     tagList(
       div(class = "result-box mb-3",
           div(class = "result-label", tr()("Clade filter")),
-          div(style = "font-weight:700; font-size:1.2rem; font-style:italic;", r$clade),
+          div(style = "font-weight:600; font-size:1.2rem;", sci(r$clade)),
           div(class = "result-meta mt-1",
               tr()("%d of %d taxa retained", length(kept), length(r$taxa)))
       ),
@@ -4483,7 +4565,7 @@ server <- function(input, output, session) {
                            tags$tbody(lapply(seq_len(nrow(changed)), function(i) {
                              row <- changed[i, ]
                              arrow <- function(a, b) paste(ifelse(is.na(a), "—", a), "→", ifelse(is.na(b), "—", b))
-                             tags$tr(tags$td(class = "taxon-cell", row$input),
+                             tags$tr(tags$td(class = "taxon-cell", sci(row$input)),
                                      tags$td(change_label(row$change)),
                                      tags$td(class = "mono", arrow(row$status_old, row$status_new)),
                                      tags$td(class = "mono", arrow(row$id_old, row$id_new)),
